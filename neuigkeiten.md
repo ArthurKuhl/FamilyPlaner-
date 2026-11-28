@@ -1,6 +1,13 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-11-28 | 🏆 Jeder bewertet selbst + Ranglisten (Medien & Gaming)
+- In jedem Medien- und Spiele-Eintrag gibt es den neuen Bereich **„👪 Jeder bewertet selbst“**: eine Sternreihe pro Person, die eigene steht oben. Kleine Kinder bewerten mit Smileys 🙁😐🙂😊😍
+- Der **Familienwert** ist der Durchschnitt aller persönlichen Bewertungen. Bisherige Bewertungen gelten weiter, bis jemand persönlich bewertet. Auf den Karten zeigen farbige Punkte, wer wie bewertet hat
+- Neuer Knopf **🏆 Rangliste** oben: Familie oder einzelne Person wählen, nach Art bzw. Plattform filtern, Siegerpodest 🥇🥈🥉
+- **🤔 Geschmäcker verschieden:** die Einträge, bei denen ihr am weitesten auseinanderliegt
+- Die Detail-Bewertung (Story, Grafik …) bleibt gemeinsam. Die Gaming-Bestenliste der Spieleabend-Siege bleibt unverändert
+
 ## 2026-11-25 | 🏡 Neues App-Symbol und schönerer Start
 - Neues App-Symbol: die Familie zu viert in einem Haus mit Herz unterm Dach, dazu Garten, Baum und Sonne
 - Der Startbildschirm ist jetzt in App-Blau statt Creme. Danach blendet die App weich ein, statt hart umzuschalten

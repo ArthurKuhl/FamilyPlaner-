@@ -265,6 +265,7 @@
 <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-storage-compat.js"></script>
 <script src="personen.js"></script>
+<script src="wertung.js"></script>
 <script src="sync.js"></script>
 <script src="fotospeicher.js"></script>
 </head>
@@ -283,6 +284,7 @@
   <div class="suchzeile" style="display:flex; align-items:center; gap:6px;">
     <input type="text" id="fSuche" placeholder="Spiel suchen ..." style="flex:1;">
     <button class="filter-chip" id="btnSortRichtung" style="flex:0 0 auto;">🔤 A–Z</button>
+    <button class="filter-chip" id="btnRangliste" style="flex:0 0 auto;" title="Rangliste">🏆</button>
   </div>
   <div class="filter-reihe" id="personFilterReihe"></div>
   <div class="filter-reihe" id="statusFilterReihe" style="margin-top:5px;"></div>
@@ -520,11 +522,15 @@
         </div>
       </div>
       <div class="feld bewertung-spalte">
-        <label>Bewertung</label>
+        <label>Bewertung im Detail</label>
         <div class="bew-zeile bew-gesamt"><span>Gesamt</span><div class="bew-sterne" id="bewGesamtSterne"></div></div>
         <div class="bew-hinweis" id="bewGesamtHinweis"></div>
         <div id="bewKriterien"></div>
       </div>
+    </div>
+    <div class="feld" id="wertungFeld">
+      <label>👪 Jeder bewertet selbst</label>
+      <div id="wertungBox"></div>
     </div>
     <details class="extra" id="spieleabendFelder">
       <summary>🎲 Für Spieleabende (Brett-/Partyspiele)</summary>
@@ -994,7 +1000,7 @@
         '<span class="mini-chip" style="background:' + plat.farbe + '22; color:' + plat.farbe + ';">' + plat.icon + ' ' + plat.label + '</span>' +
         '<span class="mini-chip" style="background:' + stat.farbe + '22; color:' + stat.farbe + ';">' + stat.icon + ' ' + stat.label + '</span>' +
       '</div>' +
-      sterneAnzeige(s.bewertung || 0) +
+      sterneAnzeige(Wertung.familie(s)) + (Wertung.anzahl(s) ? '<div style="margin-top:3px">' + Wertung.punkteHtml(s) + '</div>' : '') +
       (spielzeitGesamt(s) > 0 ? '<div class="spiel-zeit">⏱ ' + stdText(spielzeitGesamt(s)) + (zuletztGespielt(s.id) ? ' · zuletzt ' + vorTagen(zuletztGespielt(s.id)) : '') + '</div>' : '') +
       fortschrittHtml(s) +
       (s.spielerMin || s.spielerMax ? '<div class="spiel-meta">👥 ' + (s.spielerMin || '?') + (s.spielerMax && s.spielerMax !== s.spielerMin ? '–' + s.spielerMax : '') + ' Spieler' + (s.dauerMin ? ' · ⏳ ' + s.dauerMin + ' Min.' : '') + (s.alterAb ? ' · ab ' + s.alterAb : '') + '</div>' : '') +
@@ -1023,6 +1029,7 @@
 
   // --- BEARBEITEN / NEU ---
   let editPerson = 'mama', editPlattform = 'pc', editStatus = 'wunschliste';
+  let editWertungen = {};
   let editBewertung = 0;  // direkt gesetzte Gesamtbewertung (gilt nur, solange keine Einzelpunkte bewertet sind)
   let editDetail = {};    // { story: 4, grafik: 5, ... }
   let editBild = null;    // Bild im Formular; wird erst beim Speichern übernommen
@@ -1189,6 +1196,8 @@
     editPlattform = s ? s.plattform : 'pc';
     editStatus = s ? s.status : 'wunschliste';
     editDetail = Object.assign({}, (s && s.bewertungDetail) || {});
+    editWertungen = Object.assign({}, (s && s.wertungen) || {});
+    Wertung.editor(document.getElementById('wertungBox'), editWertungen);
     editBild = s ? (coverQuelle(s) || null) : null;
     document.getElementById('fSpielerMin').value = s ? (s.spielerMin || '') : '';
     document.getElementById('fSpielerMax').value = s ? (s.spielerMax || '') : '';
@@ -1240,6 +1249,7 @@
       bewertung: gesamtBewertung(bewertungDetailSauber, editBewertung),
       bewertungDetail: bewertungDetailSauber,
       bewertungManuell: editBewertung,
+      wertungen: Object.assign({}, editWertungen),
       notiz: document.getElementById('fNotiz').value.trim(),
       notizen: bearbeiteId ? ((spiele.find(s => s.id === bearbeiteId) || {}).notizen || []) : [],
       spielerMin: parseInt(document.getElementById('fSpielerMin').value, 10) || '',
@@ -1523,6 +1533,15 @@
       renderBildschirmzeit(); renderRestzeit();
     }));
   }
+  document.getElementById('btnRangliste').addEventListener('click', () => {
+    const plat = (id) => PLATTFORMEN.find(p => p.id === id) || { icon: '🎮', label: id || '' };
+    Wertung.ranglisteOeffnen({
+      titel: 'Rangliste Spiele', quer: true,
+      eintraege: spiele.map(s => ({ id: s.id, titel: s.titel, unter: plat(s.plattform).icon + ' ' + plat(s.plattform).label, bild: coverQuelle(s), icon: plat(s.plattform).icon, obj: s, gruppe: s.plattform })),
+      gruppen: PLATTFORMEN.filter(p => spiele.some(s => s.plattform === p.id)).map(p => ({ id: p.id, label: p.icon + ' ' + p.label })),
+      oeffnen: (id) => { const s = spiele.find(x => x.id === id); if (s) editModalOeffnen(s); },
+    });
+  });
   function bestenliste(spielId) {
     const st = {};
     partien.filter(pa => !spielId || pa.spielId === spielId).forEach(pa => {
@@ -1616,7 +1635,7 @@
     const gewicht = (s) => {
       const letzte = partien.filter(pa => pa.spielId === s.id).map(pa => pa.datum).sort().pop() || zuletztGespielt(s.id);
       const tage = letzte ? (Date.now() - new Date(letzte + 'T12:00')) / 864e5 : 365;
-      return (1 + (s.bewertung || 2.5)) * (tage > 30 ? 2 : 1);
+      return (1 + (Wertung.familie(s) || 2.5)) * (tage > 30 ? 2 : 1);
     };
     const g = pool.map(gewicht);
     let r = Math.random() * g.reduce((a, b) => a + b, 0), wahl = pool[0];
