@@ -390,3 +390,70 @@ function zeichneGartenCheck() {
     return r;
   };
 })();
+
+
+// ==================== 👪 Persönliche Pflanzen-Bewertung + Rangliste (v517) ====================
+// plant.wertungen = { personId: 1..5 } – zusätzlich zur gemeinsamen Detail-Bewertung (plant.bewertung).
+function gartenWertungBox(prefix) {
+  const akt = gbAktuellePflanze(prefix);
+  const inhalt = document.getElementById(prefix + 'BewertungInhalt');
+  if (!akt || !inhalt || !window.Wertung) return;
+  const plant = akt.plant;
+  const box = document.createElement('div');
+  box.className = 'gb-abschnitt';
+  box.innerHTML = '<div class="gb-unter">👪 Jeder bewertet selbst</div><div class="gw-box"></div>';
+  const ziel = inhalt.querySelector('.gb-gesamt');
+  if (ziel && ziel.nextSibling) inhalt.insertBefore(box, ziel.nextSibling); else inhalt.appendChild(box);
+  plant.wertungen = plant.wertungen || {};
+  Wertung.editor(box.querySelector('.gw-box'), plant.wertungen, () => {
+    if (!Wertung.anzahl(plant)) delete plant.wertungen;
+    saveData();
+    plant.wertungen = plant.wertungen || {};
+  });
+}
+function gartenRanglisteOeffnen() {
+  const gruppen = {};
+  Object.keys(gardens).forEach(gid => {
+    const g = gardens[gid];
+    const add = (p, art) => {
+      if (!p || !p.name) return;
+      const name = p.name.trim(), sorte = (p.variety || p.sorte || '').trim();
+      const key = name.toLowerCase() + '|' + sorte.toLowerCase();
+      const gr = gruppen[key] = gruppen[key] || { id: key, name, sorte, sym: p.sym, art, pflanzen: [] };
+      gr.pflanzen.push(p);
+    };
+    (g.beds || []).filter(b => b.kind !== 'struktur').forEach(b => (b.plants || []).forEach(p => add(p, 'beet')));
+    (g.freiPflanzen || []).forEach(p => add(p, 'frei'));
+  });
+  const eintraege = Object.values(gruppen).map(gr => {
+    const proPerson = {};
+    gr.pflanzen.forEach(p => Object.entries(p.wertungen || {}).forEach(([id, v]) => { if (v >= 1 && v <= 5) (proPerson[id] = proPerson[id] || []).push(v); }));
+    const wertungen = {};
+    Object.entries(proPerson).forEach(([id, l]) => { wertungen[id] = Math.round(l.reduce((a, b) => a + b, 0) / l.length * 10) / 10; });
+    const alt = gr.pflanzen.map(p => p.bewertung).filter(v => v > 0);
+    const stamm = PLANTS.find(x => x.name === gr.name);
+    return { id: gr.id, titel: gr.name + (gr.sorte ? ' · ' + gr.sorte : ''), unter: (stamm ? stamm.cat : (gr.art === 'frei' ? 'Baum/Strauch' : '')) + ' · ' + gr.pflanzen.length + '×', icon: gr.sym || '🌱', obj: { wertungen, bewertung: alt.length ? Math.round(alt.reduce((a, b) => a + b, 0) / alt.length * 10) / 10 : 0 }, gruppe: stamm ? stamm.cat : 'Sonstiges' };
+  });
+  const kats = [...new Set(eintraege.map(e => e.gruppe))];
+  Wertung.ranglisteOeffnen({
+    titel: 'Rangliste Pflanzen', quer: true, eintraege,
+    gruppen: kats.map(k => ({ id: k, label: k })),
+    oeffnen: (id) => gbVergleichOeffnen(id.split('|')[0]),
+  });
+}
+(function () {
+  const alt = window.gbRender;
+  if (typeof alt === 'function') window.gbRender = function (prefix) { const r = alt.apply(this, arguments); try { gartenWertungBox(prefix); } catch (e) { console.warn('Wertung', e); } return r; };
+  const altAlle = window.gbAlleBewertungen;
+  if (typeof altAlle === 'function') window.gbAlleBewertungen = function () {
+    const l = altAlle.apply(this, arguments);
+    const ids = new Set(l.map(x => x.plant));
+    // Pflanzen, die nur persönlich bewertet sind, auch im Sorten-Vergleich zeigen
+    Object.keys(gardens).forEach(gid => {
+      const g = gardens[gid];
+      (g.beds || []).filter(b => b.kind !== 'struktur').forEach(bed => (bed.plants || []).forEach(p => { if (!ids.has(p) && Wertung.anzahl(p)) l.push({ plant: p, name: p.name, sorte: p.variety, sym: p.sym, garten: g.name, ort: bed.name || 'Beet', standort: p.location }); }));
+      (g.freiPflanzen || []).forEach(fp => { if (!ids.has(fp) && Wertung.anzahl(fp)) l.push({ plant: fp, name: fp.name, sorte: fp.sorte, sym: fp.sym, garten: g.name, ort: 'Einzelpflanze', standort: fp.standort }); });
+    });
+    return l;
+  };
+})();

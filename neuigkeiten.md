@@ -1,6 +1,14 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-11-28 | 🏆 Persönliche Bewertungen überall + „Unsere Favoriten“
+- **Kochen, Ausflüge, Garten und Vorrat** haben jetzt ebenfalls „👪 Jeder bewertet selbst“ (Kinder mit Smileys) und eine **🏆 Rangliste** mit Familie/Person-Umschalter, Siegerpodest und „🤔 Geschmäcker verschieden“
+  - Kochen: 🏆 oben, Filter nach Kategorie. „Fertig gekocht!“ speichert die Bewertung der Person dieses Geräts
+  - Ausflüge: unter 📸 Erlebt, Filter nach Jahr
+  - Garten: im Bewertungs-Tab jeder Pflanze; die Rangliste fasst gleiche Pflanzen und Sorten zusammen (📊 Sorten-Vergleich → 🏆)
+  - Vorrat: 🏆 oben, inklusive der Produkt-Bewertungen beim Abhaken im Einkauf (die zählen jetzt pro Person)
+- **Neue Startseiten-Kachel „🏆 Unsere Favoriten“:** der Familien-Platz 1 aus jedem Modul. Antippen öffnet direkt die passende Rangliste
+
 ## 2026-11-28 | 🏆 Jeder bewertet selbst + Ranglisten (Medien & Gaming)
 - In jedem Medien- und Spiele-Eintrag gibt es den neuen Bereich **„👪 Jeder bewertet selbst“**: eine Sternreihe pro Person, die eigene steht oben. Kleine Kinder bewerten mit Smileys 🙁😐🙂😊😍
 - Der **Familienwert** ist der Durchschnitt aller persönlichen Bewertungen. Bisherige Bewertungen gelten weiter, bis jemand persönlich bewertet. Auf den Karten zeigen farbige Punkte, wer wie bewertet hat

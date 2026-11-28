@@ -298,6 +298,7 @@
 <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore-compat.js"></script>
 <script src="personen.js"></script>
+<script src="wertung.js"></script>
 <script src="sync.js"></script>
 <script src="lebensmittel.js"></script>
 <script src="scanner.js"></script>
@@ -929,11 +930,16 @@
   let kaufHaeufigkeit = laden(KEY_KAUFHAEUFIGKEIT, {}); // { normalisierterName: { name, anzahl } }
   let bewertungen = laden(KEY_BEWERTUNGEN, {}); // { normalisierterName: { name, sterne } }
   function bewertungHolen(name) { const e = bewertungen[preisNormName(name)]; return e ? e.sterne : 0; }
+  // 👪 v517: beim Abhaken bewertet die Person dieses Geräts; e.sterne = Familienwert
+  function bewertungIchHolen(name) { const e = bewertungen[preisNormName(name)]; return e ? Wertung.ichWert(e, 'sterne') : 0; }
   function bewertungSpeichern(name, sterne) {
     const key = preisNormName(name);
     if (!key) return;
-    if (sterne > 0) bewertungen[key] = { name, sterne };
-    else delete bewertungen[key];
+    const e = Object.assign({ name, sterne: 0 }, bewertungen[key] || {});
+    e.name = name;
+    if (Wertung.ich()) Wertung.ichSetzen(e, sterne, 'sterne'); else e.sterne = sterne || 0;
+    if (!Wertung.anzahl(e)) delete e.wertungen;
+    if (e.sterne > 0 || Wertung.anzahl(e)) bewertungen[key] = e; else delete bewertungen[key];
     speichern(KEY_BEWERTUNGEN, bewertungen);
   }
   function bewertungSterneHtml(sterne, groesse) {
@@ -1408,7 +1414,7 @@
     document.getElementById('fPreisMenge').value = (letzter && letzter.einheit && letzter.menge) ? letzter.menge : '';
     document.getElementById('fPreisNettogewicht').value = (letzter && letzter.nettogewicht) ? letzter.nettogewicht : '';
     preisEinheitFelderAktualisieren();
-    preisAbhakenBewertung = bewertungHolen(item.name);
+    preisAbhakenBewertung = bewertungIchHolen(item.name);
     preisAbhakenSterneRendern();
     document.getElementById('modalPreisAbhaken').classList.add('zeigen');
   }

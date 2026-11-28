@@ -258,6 +258,7 @@
 <header class="top">
   <div class="titel-zeile">
     <h1>🥫 Vorratskammer</h1>
+    <button class="theme-btn" id="btnRangliste" title="Rangliste">🏆</button>
     <button class="theme-btn" id="btnThemeAuswahl" title="Hintergrundmuster wählen">🎨</button>
     <button class="add-btn" id="btnNeu">＋ Neu</button>
   </div>
@@ -504,8 +505,9 @@
       <textarea id="fNotiz" placeholder="z.B. Lieblingsmarke, Aufbewahrungsort"></textarea>
     </div>
     <div class="feld">
-      <label>Bewertung</label>
-      <div class="sterne-eingabe" id="sterneEingabe"></div>
+      <label>👪 Bewertung – jeder selbst</label>
+      <div class="sterne-eingabe" id="sterneEingabe" style="display:none"></div>
+      <div id="wertungBox"></div>
     </div>
     <div class="modal-btns">
       <button class="btn btn-secondary" id="btnAbbrechen">Abbrechen</button>
@@ -586,6 +588,7 @@
 <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore-compat.js"></script>
 <script src="personen.js"></script>
+<script src="wertung.js"></script>
 <script src="sync.js"></script>
 <script src="lebensmittel.js"></script>
 <script src="scanner.js"></script>
@@ -625,7 +628,12 @@
   const KEY_VERBLEIB = 'vorratskammer_verbleib'; // [{ name, kategorie, art: 'aufgebraucht'|'weggeworfen', datum }]
   let verbleib = laden(KEY_VERBLEIB, []);
   let bearbeitenId = null;
-  let editSterne = 0;
+  let editSterne = 0, editWertungen = {};
+  function wertungZeigen(quelle) {
+    editWertungen = Object.assign({}, (quelle && quelle.wertungen) || {});
+    Wertung.editor(document.getElementById('wertungBox'), editWertungen);
+    if (!Wertung.anzahl({ wertungen: editWertungen }) && editSterne) document.getElementById('wertungBox').insertAdjacentHTML('beforeend', '<div class="wt-hinweis">Bisher gemeinsam bewertet: ' + '★'.repeat(Math.round(editSterne)) + '</div>');
+  }
   let editKategorie = 'lebensmittel';
   let editLagerort = '';
   let editCode = ''; // Strichcode des Produkts (→ Produktkarte aus planer_produkte)
@@ -712,6 +720,24 @@
     renderSterneEingabe();
   }
 
+  document.getElementById('btnRangliste').addEventListener('click', () => {
+    // Vorrat + Produkt-Bewertungen aus dem Einkauf zusammenführen (gleicher Name = ein Eintrag)
+    const map = {};
+    items.forEach(i => { const k = String(i.name || '').trim().toLowerCase(); if (k) map[k] = { id: i.id, titel: i.name, obj: i, kat: i.kategorie }; });
+    Object.entries(laden('einkauf_bewertungen', {}) || {}).forEach(([k, b]) => {
+      if (!b) return;
+      const obj = { bewertung: b.sterne, wertungen: b.wertungen || {} };
+      if (map[k]) { const o = map[k].obj; if (!Wertung.anzahl(o) && !(o.sterne > 0)) map[k].obj = obj; }
+      else map[k] = { id: 'ek:' + k, titel: b.name || k, obj, kat: 'einkauf' };
+    });
+    const eintraege = Object.values(map).map(e => { const kat = e.kat === 'einkauf' ? { icon: '🛒', label: 'Aus dem Einkauf' } : kategorieInfo(e.kat); return { id: e.id, titel: e.titel, unter: kat.icon + ' ' + kat.label, icon: kat.icon, obj: e.obj, gruppe: e.kat }; });
+    Wertung.ranglisteOeffnen({
+      titel: 'Rangliste Produkte', quer: true,
+      eintraege, alt: (o) => o.sterne !== undefined ? o.sterne : o.bewertung,
+      gruppen: [...new Set(eintraege.map(e => e.gruppe))].map(g => g === 'einkauf' ? { id: g, label: '🛒 Einkauf' } : { id: g, label: kategorieInfo(g).icon + ' ' + kategorieInfo(g).label }),
+      oeffnen: (id) => { const it = items.find(x => x.id === id); if (it) itemFormOeffnen(it.id); },
+    });
+  });
   function alleKategorien() { return KATEGORIEN_FEST.concat(kategorienEigene); }
   function kategorieInfo(id) { return alleKategorien().find(k => k.id === id) || KATEGORIEN_FEST[0]; }
 
@@ -1262,6 +1288,7 @@
     document.getElementById('fAufbrauchen').value = item ? (item.aufbrauchenBis || '') : '';
     document.getElementById('fNotiz').value = item ? (item.notiz || '') : '';
     editSterne = item ? (item.sterne || 0) : 0;
+    wertungZeigen(item);
     editKategorie = item ? item.kategorie : aktiveKategorie;
     editLagerort = item ? (item.lagerort || '') : '';
     editCode = item ? (item.code || '') : '';
@@ -1473,7 +1500,8 @@
       verfallsdatum: document.getElementById('fVerfall').value,
       aufbrauchenBis: document.getElementById('fAufbrauchen').value,
       notiz: document.getElementById('fNotiz').value.trim(),
-      sterne: editSterne,
+      sterne: Wertung.anzahl({ wertungen: editWertungen }) ? Wertung.familie({ wertungen: editWertungen }) : editSterne,
+      wertungen: Wertung.anzahl({ wertungen: editWertungen }) ? Object.assign({}, editWertungen) : undefined,
       code: editCode || undefined,
     };
     const anz = document.getElementById('fAnzahl').value, min = document.getElementById('fMinAnzahl').value;

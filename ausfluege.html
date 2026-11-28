@@ -10,6 +10,7 @@
 <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-storage-compat.js"></script>
 <script src="personen.js"></script>
+<script src="wertung.js"></script>
 <script src="sync.js"></script>
 <script src="fotospeicher.js"></script>
 <style>
@@ -314,6 +315,7 @@
   </div>
 
   <div id="ansichtErlebt" style="display:none;">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:8px;"><button type="button" class="btn btn-secondary" id="btnAusflugRangliste" style="padding:7px 14px;font-size:0.82rem;">🏆 Rangliste</button></div>
     <div class="erlebt-liste" id="erlebtListe"></div>
     <div class="leer-hinweis" id="leerHinweisErlebt" style="display:none;">
       <span class="em">📸</span>
@@ -463,10 +465,11 @@
       <label for="eDatum">Datum</label>
       <input type="date" id="eDatum">
     </div>
-    <div class="zeile" style="display:flex;gap:10px;align-items:flex-start;">
-      <div class="feld" style="flex:1;min-width:0;">
-        <label>Wie war's?</label>
-        <div class="sterne-wahl" id="eSterne"></div>
+    <div class="zeile" style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;">
+      <div class="feld" style="flex:1 1 100%;min-width:0;">
+        <label>Wie war's? – jeder bewertet selbst</label>
+        <div class="sterne-wahl" id="eSterne" style="display:none"></div>
+        <div id="eWertungBox"></div>
       </div>
       <div class="feld" style="flex:0 0 110px;">
         <label for="eKosten">Kosten (€)</label>
@@ -1550,7 +1553,7 @@
 
   let eEditId = null;
   let eFotos = [];
-  let eBewertung = 0;
+  let eBewertung = 0, eWertungen = {};
 
   function renderSterneWahl() {
     const box = document.getElementById('eSterne');
@@ -1632,6 +1635,14 @@
     sel.value = aktuelleId || '';
   }
 
+  document.getElementById('btnAusflugRangliste').addEventListener('click', () => {
+    Wertung.ranglisteOeffnen({
+      titel: 'Rangliste Ausflüge', quer: true,
+      eintraege: erlebt.map(e => { const f = sichtbareFotos(e)[0]; const j = (e.datum || '').slice(0, 4); return { id: e.id, titel: e.titel || 'Ausflug', unter: e.datum ? new Date(e.datum + 'T00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) : '', bild: f ? fotoQuelle(f) : '', icon: '🗺️', obj: e, gruppe: j }; }),
+      gruppen: [...new Set(erlebt.map(e => (e.datum || '').slice(0, 4)).filter(Boolean))].sort().reverse().map(j => ({ id: j, label: j })),
+      oeffnen: (id) => erlebtOeffnen(id),
+    });
+  });
   function erlebtOeffnen(id, vorgabe) {
     eEditId = id || null;
     const e = eEditId ? erlebt.find(x => x.id === eEditId) : null;
@@ -1650,6 +1661,9 @@
       ausflugAuswahlBefuellen(vorgabe.ausflugId || '');
     }
     renderSterneWahl();
+    eWertungen = Object.assign({}, (e && e.wertungen) || {});
+    Wertung.editor(document.getElementById('eWertungBox'), eWertungen);
+    if (!Wertung.anzahl({ wertungen: eWertungen }) && eBewertung) document.getElementById('eWertungBox').insertAdjacentHTML('beforeend', '<div class="wt-hinweis">Bisher gemeinsam bewertet: ' + '⭐'.repeat(Math.round(eBewertung)) + '</div>');
     eFotos = e && Array.isArray(e.fotos) ? e.fotos.filter(f => f && typeof f === 'object').map(f => ({ ...f })) : [];
     renderFotoGalerieEdit();
     document.getElementById('erlebtLoeschZeile').style.display = e ? '' : 'none';
@@ -1672,7 +1686,8 @@
     e.datum = document.getElementById('eDatum').value;
     e.ausflugId = document.getElementById('eAusflugLink').value;
     e.text = document.getElementById('eText').value.trim();
-    e.bewertung = eBewertung || 0;
+    e.wertungen = Object.assign({}, eWertungen);
+    e.bewertung = Wertung.anzahl(e) ? Wertung.familie(e) : (eBewertung || 0);
     const kosten = kostenZahl(document.getElementById('eKosten').value);
     if (kosten !== null) e.kosten = kosten; else delete e.kosten;
     const vorher = (e.fotos || []).filter(f => f && typeof f === 'object');

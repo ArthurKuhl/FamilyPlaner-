@@ -211,6 +211,32 @@ window.Wertung = (function () {
     zeichnen();
   }
 
+  // Hilfen für Module mit einem einzelnen Altfeld (z. B. r.bewertung, item.sterne):
+  // ich() = Person dieses Geräts (falls bekannt), abgleichen() schreibt den Familienwert ins Altfeld,
+  // damit bestehende Anzeigen/Sortierungen weiter funktionieren.
+  function ich() { const id = geraetPerson(); return id && personen().some(p => p.id === id) ? id : ''; }
+  function abgleichen(obj, feld) { if (anzahl(obj)) obj[feld] = familie(obj, 0); return obj; }
+  function ichWert(obj, feld) { const i = ich(); if (!i) return Number(obj[feld]) || 0; return von(obj, i) || (anzahl(obj) ? 0 : Math.round(Number(obj[feld]) || 0)); }
+  function ichSetzen(obj, wert, feld) {
+    const i = ich();
+    if (!i) { obj[feld] = wert || 0; return obj; }
+    obj.wertungen = Object.assign({}, obj.wertungen || {});
+    if (wert >= 1 && wert <= 5) obj.wertungen[i] = wert; else delete obj.wertungen[i];
+    return abgleichen(obj, feld);
+  }
+  // Von der Startseite („Unsere Favoriten“) aus direkt die Rangliste öffnen
+  function ankunftPruefen() {
+    let a = null;
+    try { a = JSON.parse(localStorage.getItem('planer_ranglisteOeffnen') || 'null'); } catch (e) {}
+    if (!a || !a.seite || Date.now() - (a.zeit || 0) > 20000) return;
+    if (!location.pathname.endsWith('/' + a.seite) && !location.pathname.endsWith(a.seite)) return;
+    try { localStorage.removeItem('planer_ranglisteOeffnen'); } catch (e) {}
+    setTimeout(() => {
+      if (String(a.knopf).startsWith('fn:')) { const f = window[a.knopf.slice(3)]; if (typeof f === 'function') f(); }
+      else { const b = document.querySelector(a.knopf); if (b) b.click(); }
+    }, 700);
+  }
+  if (document.readyState === 'complete') ankunftPruefen(); else window.addEventListener('load', ankunftPruefen);
   stil();
-  return { personen, person, istKind, familie, von, anzahl, liste, punkteHtml, editor, ranglisteOeffnen, zahlText, SMILEYS };
+  return { personen, person, istKind, familie, von, anzahl, liste, punkteHtml, editor, ranglisteOeffnen, zahlText, SMILEYS, ich, abgleichen, ichWert, ichSetzen };
 })();

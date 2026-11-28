@@ -242,6 +242,13 @@
   .anleitung-body { display: none; padding: 0 2px 12px 34px; font-size: 0.82rem; color: var(--bark); line-height: 1.5; }
   .anleitung-body.offen { display: block; }
 
+  .fav-zeile { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 0; border: none; border-top: 1px solid var(--parchment); background: none; font-family: inherit; text-align: left; cursor: pointer; color: var(--soil); }
+  .fav-zeile:first-child { border-top: none; }
+  .fav-icon { font-size: 1.3rem; flex-shrink: 0; width: 28px; text-align: center; }
+  .fav-text { flex: 1; min-width: 0; }
+  .fav-text small { display: block; font-size: 0.68rem; color: var(--bark); text-transform: uppercase; letter-spacing: 0.03em; font-weight: 700; }
+  .fav-text b { display: block; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fav-wert { font-weight: 800; color: #b8860b; font-size: 0.85rem; flex-shrink: 0; }
   .mini-zeile { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 0.85rem; border-top: 1px solid var(--parchment); }
   .mini-zeile:first-of-type { border-top: none; }
   .mini-zeit { font-size: 0.72rem; font-weight: 700; color: var(--bark); min-width: 46px; }
@@ -364,6 +371,7 @@
   html[data-dark="1"] .info-disclaimer { background: rgba(224,194,122,0.12); border-color: rgba(224,194,122,0.4); color: #e8d6a8; }
 </style>
 <script src="personen.js"></script>
+<script src="wertung.js"></script>
 <!-- Firebase fehlte bisher – dadurch lief der Sync hier nie -->
 <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-auth-compat.js"></script>
@@ -539,6 +547,13 @@
       <span class="kachel-pfeil">→</span>
     </div>
     <div id="gamingInfo"></div>
+  </div>
+
+  <div class="kachel" id="kachelFavoriten" style="cursor:default;display:none;">
+    <div class="kachel-kopf">
+      <div class="kachel-titel">🏆 Unsere Favoriten</div>
+    </div>
+    <div id="favoritenListe"></div>
   </div>
 
   <div class="kachel" id="kachelNotfall" style="cursor:pointer;display:none;">
@@ -2583,6 +2598,35 @@
   }
   document.getElementById('kachelKinder').addEventListener('click', () => navigiere('kinder'));
 
+  // 🏆 Unsere Favoriten: Familien-Platz 1 je Modul (v517)
+  function renderFavoriten() {
+    const kachel = document.getElementById('kachelFavoriten');
+    if (!kachel || !window.Wertung) return;
+    const versteckt = laden('planer_versteckteModule', []) || [];
+    const W = window.Wertung;
+    const bester = (liste, titelFn, altFn) => {
+      let best = null;
+      (liste || []).forEach(o => { if (!o) return; const w = W.familie(o, altFn ? altFn(o) : undefined); if (w > 0 && (!best || w > best.w || (w === best.w && W.anzahl(o) > W.anzahl(best.o)))) best = { o, w, titel: titelFn(o) }; });
+      return best;
+    };
+    const quellen = [
+      { modul: 'kochen', icon: '🍳', label: 'Lieblingsrezept', seite: 'kochen.html', knopf: '#btnRangliste', b: bester(laden('kochen_rezepte', []), r => r.titel) },
+      { modul: 'medien', icon: '📚', label: 'Lieblings-Buch, -Film oder -Serie', seite: 'medien.html', knopf: '#btnRangliste', b: bester(laden('medien_eintraege', []), e => e.titel) },
+      { modul: 'gaming', icon: '🎮', label: 'Lieblingsspiel', seite: 'gaming.html', knopf: '#btnRangliste', b: bester(laden('gaming_spiele', []), s => s.titel) },
+      { modul: 'ausfluege', icon: '🗺️', label: 'Schönster Ausflug', seite: 'ausfluege.html', knopf: '#btnAusflugRangliste', b: bester(laden('ausfluege_erlebt', []), e => e.titel) },
+      { modul: 'garten', icon: '🌱', label: 'Lieblingspflanze', seite: 'garten.html', knopf: 'fn:gartenRanglisteOeffnen', b: (() => { const g = laden('gartenplaner_v3', {}); const l = []; Object.values((g && g.gardens) || {}).forEach(x => { (x.beds || []).forEach(b => (b.plants || []).forEach(p => l.push(p))); (x.freiPflanzen || []).forEach(p => l.push(p)); }); return bester(l, p => p.name + (p.variety ? ' · ' + p.variety : '')); })() },
+      { modul: 'vorratskammer', icon: '🥫', label: 'Lieblingsprodukt', seite: 'vorratskammer.html', knopf: '#btnRangliste', b: bester(laden('vorratskammer_items', []), i => i.name, i => i.sterne) },
+    ].filter(q => q.b && !versteckt.includes(q.modul));
+    kachel.style.display = quellen.length ? '' : 'none';
+    if (!quellen.length) return;
+    const box = document.getElementById('favoritenListe');
+    box.innerHTML = quellen.map((q, i) => '<button type="button" class="fav-zeile" data-i="' + i + '"><span class="fav-icon">' + q.icon + '</span><span class="fav-text"><small>' + escapeHtml(q.label) + '</small><b>' + escapeHtml(q.b.titel || '') + '</b></span><span class="fav-wert">★ ' + W.zahlText(q.b.w) + '</span></button>').join('');
+    box.querySelectorAll('.fav-zeile').forEach(b => b.addEventListener('click', () => {
+      const q = quellen[+b.dataset.i];
+      try { localStorage.setItem('planer_ranglisteOeffnen', JSON.stringify({ seite: q.seite, knopf: q.knopf, zeit: Date.now() })); } catch (e) {}
+      navigiere(q.modul);
+    }));
+  }
   function renderGaming() {
     const kachel = document.getElementById('kachelGaming');
     const limits = laden('gaming_limits', {}) || {};
@@ -2730,7 +2774,7 @@
   window.homeAllesRendern = function () {
     begruessungAktualisieren(); ansichtSchalterRendern();
     renderHeuteZeile(); renderTermine(); renderDemnaechst(); renderEinkauf(); renderSport(); renderKochenHeute(); renderHaushalt();
-    renderFinanzen(); renderKinder(); renderGaming(); renderDieseWoche(); renderGartenTiere(); renderSaison(); renderNotfall();
+    renderFinanzen(); renderKinder(); renderGaming(); renderFavoriten(); renderDieseWoche(); renderGartenTiere(); renderSaison(); renderNotfall();
   };
   let liveTimer = null;
   function liveNeuZeichnen() { clearTimeout(liveTimer); liveTimer = setTimeout(() => { try { window.homeAllesRendern(); } catch (e) { console.warn('Übersicht: Neuzeichnen', e); } }, 300); }
@@ -2788,6 +2832,7 @@
   renderFinanzen();
   renderKinder();
   renderGaming();
+  renderFavoriten();
   renderEinkauf();
   renderHeuteZeile();
   renderSport();

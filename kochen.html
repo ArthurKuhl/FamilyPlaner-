@@ -447,6 +447,7 @@
 <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-storage-compat.js"></script>
 <script src="personen.js"></script>
+<script src="wertung.js"></script>
 <script src="terminlogik.js"></script>
 <script src="sync.js"></script>
 <script src="fotospeicher.js"></script>
@@ -461,6 +462,7 @@
 <header class="top">
   <div class="titel-zeile">
     <h1>🍳 Kochen &amp; Backen <span id="sammlungAbzeichenHeader" style="font-size:0.85rem;"></span></h1>
+    <button class="theme-btn" id="btnRangliste" title="Rangliste">🏆</button>
     <button class="theme-btn" id="btnInfosModal" title="Infos">ℹ️</button>
     <button class="theme-btn" id="btnNews" title="Aktuelle Rezept-Ideen">🌐</button>
     <button class="theme-btn" id="btnThemeAuswahl" title="Hintergrundmuster wählen">🎨</button>
@@ -795,7 +797,7 @@
       <div style="font-size:0.7rem;color:var(--bark);margin-top:4px;">Vergessen zu pausieren? Hier einfach korrigieren. Leer lassen = nicht speichern.</div>
     </div>
     <div class="feld">
-      <label>Bewertung (optional)</label>
+      <label id="kochNotizAbschlussSterneLabel">Bewertung (optional)</label>
       <div class="sterne-eingabe" id="kochNotizAbschlussSterne"></div>
     </div>
     <div class="feld">
@@ -854,8 +856,9 @@
       <select id="fKategorie"></select>
     </div>
     <div class="feld">
-      <label>Bewertung</label>
-      <div class="sterne-eingabe" id="editSterneEingabe"></div>
+      <label>👪 Bewertung – jeder selbst</label>
+      <div class="sterne-eingabe" id="editSterneEingabe" style="display:none"></div>
+      <div id="editWertungBox"></div>
     </div>
     <div class="feld">
       <label>Aufwand</label>
@@ -1083,7 +1086,12 @@
   }
   let suchtext = '';
   let bearbeiteId = null;
-  let editBewertung = 0;
+  let editBewertung = 0, editWertungen = {};
+  function editWertungZeigen(quelle) {
+    editWertungen = Object.assign({}, (quelle && quelle.wertungen) || {});
+    Wertung.editor(document.getElementById('editWertungBox'), editWertungen);
+    if (!Wertung.anzahl({ wertungen: editWertungen }) && editBewertung) document.getElementById('editWertungBox').insertAdjacentHTML('beforeend', '<div class="wt-hinweis">Bisher gemeinsam bewertet: ' + '★'.repeat(Math.round(editBewertung)) + '</div>');
+  }
   const KEY_ENTWURF = 'kochen_rezept_entwurf';
   let entwurfIntervall = null;
   // Sammelt den aktuellen Formularinhalt für die automatische Entwurfssicherung.
@@ -1098,6 +1106,7 @@
       kategorie: document.getElementById('fKategorie').value,
       aufwand: editAufwand,
       bewertung: editBewertung,
+      wertungen: Object.assign({}, editWertungen),
       zutaten: Array.from(document.querySelectorAll('#editZutatenListe .zutat-zeile')).map(z => ({
         menge: z.querySelector('.menge').value,
         einheit: z.querySelector('.einheit').value,
@@ -1138,6 +1147,7 @@
     editKategorieReiheRendern(d.kategorie || 'hauptspeise');
     editBewertung = d.bewertung || 0;
     renderEditSterneEingabe();
+    editWertungZeigen(d);
     editAufwandManuell = !!d.aufwand;
     editAufwand = d.aufwand || '';
     renderEditAufwandReihe();
@@ -2153,7 +2163,8 @@
   function kochNotizAbschlussOeffnen(r) {
     document.getElementById('kochNotizAbschlussTitel').textContent = '„' + r.titel + '“ fertig gekocht!';
     document.getElementById('fKochNotizAbschluss').value = '';
-    kochNotizAbschlussBewertung = r.bewertung || 0;
+    kochNotizAbschlussBewertung = Wertung.ichWert(r, 'bewertung');
+    document.getElementById('kochNotizAbschlussSterneLabel').textContent = Wertung.ich() ? 'Deine Bewertung (' + Wertung.person(Wertung.ich()).label + ')' : 'Bewertung (optional)';
     renderKochNotizAbschlussSterne();
     const zeitFeld = document.getElementById('kochzeitAbschlussFeld');
     zeitFeld.style.display = letzteGestoppteMinuten ? '' : 'none';
@@ -2202,8 +2213,8 @@
         const datum = formatDatumKurz(new Date().toISOString());
         r.notiz = (r.notiz ? r.notiz + '\n' : '') + '[' + datum + '] ' + text;
       }
-      if (kochNotizAbschlussBewertung !== (r.bewertung || 0)) {
-        r.bewertung = kochNotizAbschlussBewertung;
+      if (kochNotizAbschlussBewertung !== Wertung.ichWert(r, 'bewertung')) {
+        Wertung.ichSetzen(r, kochNotizAbschlussBewertung, 'bewertung');
       }
       speichernRezepte();
       renderGrid();
@@ -2472,6 +2483,14 @@
   document.getElementById('btnRezeptLinkHolen').addEventListener('click', rezeptAusLinkHolen);
   document.getElementById('fRezeptLink').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); rezeptAusLinkHolen(); } });
 
+  document.getElementById('btnRangliste').addEventListener('click', () => {
+    Wertung.ranglisteOeffnen({
+      titel: 'Rangliste Rezepte', quer: true,
+      eintraege: rezepte.map(r => { const k = KATEGORIEN.find(x => x.id === r.kategorie) || { icon: '🍽️', label: '' }; return { id: r.id, titel: r.titel, unter: k.icon + ' ' + k.label + (r.kochZaehler ? ' · ' + r.kochZaehler + '× gekocht' : ''), bild: rezeptFotoQuelle(r), icon: k.icon, obj: r, gruppe: r.kategorie }; }),
+      gruppen: KATEGORIEN.filter(k => rezepte.some(r => r.kategorie === k.id)).map(k => ({ id: k.id, label: k.icon + ' ' + k.label })),
+      oeffnen: (id) => { const r = rezepte.find(x => x.id === id); if (r) editModalOeffnen(r); },
+    });
+  });
   function editModalOeffnen(r) {
     bearbeiteId = r ? r.id : null;
     document.getElementById('editTitelKopf').textContent = r ? 'Rezept bearbeiten' : 'Neues Rezept';
@@ -2485,6 +2504,7 @@
     editKategorieReiheRendern(r ? r.kategorie : 'hauptspeise');
     editBewertung = r ? (r.bewertung || 0) : 0;
     renderEditSterneEingabe();
+    editWertungZeigen(r);
     editAufwandManuell = !!r; // bei bestehendem Rezept nicht automatisch überschreiben
     editAufwand = r ? (r.aufwand || '') : '';
     renderEditAufwandReihe();
@@ -2714,7 +2734,8 @@
       titel, kategorie: document.getElementById('fKategorie').value || 'sonstiges',
       portionenBasis, zeit, zutaten, schritte, tags,
       notiz: document.getElementById('fNotiz').value.trim(),
-      bewertung: editBewertung,
+      bewertung: Wertung.anzahl({ wertungen: editWertungen }) ? Wertung.familie({ wertungen: editWertungen }) : editBewertung,
+      wertungen: Object.assign({}, editWertungen),
       aufwand: editAufwand,
       favorit: bearbeiteId ? (rezepte.find(x => x.id === bearbeiteId)?.favorit || false) : false,
       foto: bearbeiteId ? (rezepte.find(x => x.id === bearbeiteId)?.foto || '') : '',
