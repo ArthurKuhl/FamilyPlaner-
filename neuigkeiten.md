@@ -1,6 +1,17 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-01 | ⚽ Neues Modul: Verein
+Für alle, deren Kinder im Verein spielen. Gestartet wird mit Fußball, weitere Sportarten folgen.
+- **Mannschaft pro Kind:** Verein, Altersklasse (G- bis A-Jugend, Aktive), Liga, Trikotnummer, Vereinsfarben (färben die Ansicht ein), Trainer und Trainingszeiten
+- **Spielplan:** Spiele mit Anstoß, Treffpunkt, Heim/Auswärts und Ort (mit Kartenlink). Spiele und Training landen automatisch im Familienkalender, mit Erinnerung eine Stunde vorher. Spielpläne lassen sich als .ics-Datei importieren (z. B. von fussball.de)
+- **🚗 Elternaufgaben** je Spiel: Fahrdienst, Kuchen, Trikotwäsche, Getränke
+- **🔴 Live mitzählen** am Spielfeldrand: Tor, Gegentor, Vorlage, Halbzeit, Abpfiff. Der Spielstand ist sofort für die ganze Familie sichtbar
+- **📊 Bilanz:** Siege/Unentschieden/Niederlagen, Tore, Form der letzten 5 Spiele, Heim/Auswärts und die Tore und Vorlagen des eigenen Kindes
+- **🏆 Tabelle** zum Selbstpflegen, die eigene Mannschaft ist hervorgehoben. Hinweis: Bis zur E-Jugend gibt es seit der DFB-Kinderfußball-Reform keine offiziellen Tabellen mehr
+- **⭐ Saison-Rückblick:** Pokale, Turniere, besondere Momente. Hattricks und Highlights aus den Spielen erscheinen automatisch
+- Wer das Modul nicht braucht, blendet es unter ⚙️ → Bereiche einfach aus
+
 ## 2026-11-28 | 🏆 Persönliche Bewertungen überall + „Unsere Favoriten“
 - **Kochen, Ausflüge, Garten und Vorrat** haben jetzt ebenfalls „👪 Jeder bewertet selbst“ (Kinder mit Smileys) und eine **🏆 Rangliste** mit Familie/Person-Umschalter, Siegerpodest und „🤔 Geschmäcker verschieden“
   - Kochen: 🏆 oben, Filter nach Kategorie. „Fertig gekocht!“ speichert die Bewertung der Person dieses Geräts
