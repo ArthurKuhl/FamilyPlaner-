@@ -174,6 +174,27 @@
   .plan-zeile b { font-size: 0.85rem; }
   .plan-zeile input, .mb-zeile input { width: 100%; }
   .mb-zeile { display: grid; grid-template-columns: 1fr 1fr 30px; gap: 5px; margin-bottom: 5px; }
+  /* 🎒 v519: Schule & Kita */
+  .schul-unter { font-size: 0.74rem; font-weight: 800; color: var(--bark); text-transform: uppercase; letter-spacing: .03em; margin: 10px 0 5px; }
+  .todo .t-text { cursor: pointer; }
+  .todo .t-stern { font-size: 0.78rem; font-weight: 800; color: #b8860b; flex-shrink: 0; }
+  .todo.ueber { background: rgba(179,38,30,0.12); }
+  .todo.ueber .klein { color: #b3261e; font-weight: 700; }
+  .todo.lern { background: rgba(91,139,181,0.14); }
+  .bald-liste { display: flex; flex-direction: column; gap: 5px; }
+  .bald { display: flex; align-items: center; gap: 10px; border: 1px solid var(--parchment); background: var(--white); color: var(--soil); border-radius: 12px; padding: 8px 10px; text-align: left; cursor: pointer; font-family: inherit; }
+  .bald > span:first-child { font-size: 1.4rem; }
+  .bald b { display: block; font-size: 0.88rem; }
+  .bald small { display: block; font-size: 0.74rem; color: var(--bark); }
+  .bald.arbeit { border-left: 4px solid #5b8bb5; }
+  .bald.wichtig { border-left: 4px solid #b83a2a; }
+  .schul-plus { width: 100%; margin-top: 10px; padding: 10px; }
+  .se-feld { margin-bottom: 10px; }
+  .se-feld > label { display: block; font-size: 0.7rem; font-weight: 800; color: var(--bark); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+  .se-feld input[type=text], .se-feld input[type=date], .se-feld input[type=time] { width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--parchment); background: var(--white); color: var(--soil); font-size: 0.95rem; }
+  .se-typen .knopf-klein, #seIcons .knopf-klein, #seDatumChips .knopf-klein, #seLern .knopf-klein { cursor: pointer; }
+  #modalSchulEintrag .knopf-klein.an, #modalSchule .knopf-klein.an { background: var(--moss); color: var(--on-moss, #fff); border-color: var(--moss); }
+  #modalSchulEintrag .knopf-klein:disabled { opacity: 0.45; }
   /* 👶 Kleinkind-Modus: große Bilder, Vorlesen */
   .sag { border: none; background: rgba(127,127,127,0.14); border-radius: 50%; width: 38px; height: 38px; font-size: 1.15rem; cursor: pointer; flex-shrink: 0; }
   .kleinkind .r-punkt { padding: 12px 6px; }
@@ -240,15 +261,34 @@
 </div>
 <div class="modal-bg" id="modalSchule">
   <div class="modal" role="dialog" aria-label="Stundenplan">
-    <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:1.05rem;">🎒 Stundenplan</strong><button class="knopf-klein" id="btnSchuleZu">Fertig</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:1.05rem;">🎒 Schule &amp; Kita</strong><button class="knopf-klein" id="btnSchuleZu">Fertig</button></div>
     <div class="einst-zeile" id="schuleKindWahl" style="margin:8px 0;"></div>
+    <div class="einst-zeile" id="schuleModus" style="margin:0 0 8px;"></div>
+    <div id="schulePlanBereich">
     <h3>📅 Fächer pro Tag</h3>
-    <p class="klein" style="margin-bottom:6px;">Mit Komma getrennt, z. B. „Deutsch, Mathe, Sport“. Leer lassen = kein Schulkind.</p>
+    <p class="klein" style="margin-bottom:6px;">Mit Komma getrennt, z. B. „Deutsch, Mathe, Sport“.</p>
     <div id="schulePlan"></div>
     <h3>🧺 Was muss mit?</h3>
     <div id="schuleMitbringen"></div>
     <div class="einst-zeile"><button class="knopf-klein" id="btnMbNeu">＋ Regel</button><span class="klein">z. B. Sport → Turnbeutel</span></div>
-    <p class="klein" style="margin-top:10px;">Am Nachmittag zeigen Kinderecke und Startseite, was am nächsten Schultag ansteht. Ferien und Feiertage (Baden-Württemberg) werden übersprungen.</p>
+    </div>
+    <p class="klein" style="margin-top:10px;">Hausaufgaben, Arbeiten, Material, Termine und Elternbriefe tragt ihr direkt in der Schul- bzw. Kita-Karte des Kindes ein (＋ Eintragen). Arbeiten und Termine landen im Familienkalender, Lern-Erinnerungen kommen automatisch. Ferien und Feiertage (Baden-Württemberg) werden übersprungen.</p>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalSchulEintrag">
+  <div class="modal" role="dialog" aria-label="Schule eintragen">
+    <strong style="font-size:1.05rem;" id="seTitel">＋ Eintragen</strong>
+    <div class="einst-zeile se-typen" id="seTypen" style="margin:10px 0;"></div>
+    <div id="seFachFeld" class="se-feld"><label for="seFach">Fach</label><input type="text" id="seFach" list="seFachListe" autocomplete="off" placeholder="z. B. Mathe"><datalist id="seFachListe"></datalist></div>
+    <div class="se-feld"><label for="seText" id="seTextLabel">Was?</label><input type="text" id="seText"></div>
+    <div id="seIconFeld" class="se-feld"><label>Art</label><div class="einst-zeile" id="seIcons"></div></div>
+    <div class="se-feld"><label for="seDatum" id="seDatumLabel">Bis wann?</label><div class="einst-zeile" id="seDatumChips" style="margin-bottom:6px;"></div><input type="date" id="seDatum"></div>
+    <div id="seZeitFeld" class="se-feld"><label for="seZeit">Uhrzeit (optional)</label><input type="time" id="seZeit"></div>
+    <div id="seWichtigFeld" class="se-feld"><label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:0.88rem;"><input type="checkbox" id="seWichtig" style="width:20px;height:20px;"> ⭐ Wichtig – auf der Startseite vorher ankündigen</label></div>
+    <div id="seLernFeld" class="se-feld"><label>📚 Lern-Erinnerungen</label><div class="einst-zeile" id="seLern"></div></div>
+    <div id="seNoteFeld" class="se-feld"><label for="seNote">Note (optional)</label><input type="text" id="seNote" placeholder="z. B. 2+" style="max-width:120px;"></div>
+    <div class="einst-zeile" style="justify-content:flex-end;margin-top:12px;"><button class="knopf-klein" id="seLoeschen" style="margin-right:auto;color:#b3261e;">Löschen</button><button class="knopf-klein" id="seAbbrechen">Abbrechen</button><button class="knopf-gross" id="seSpeichern" style="padding:9px 18px;">Speichern</button></div>
   </div>
 </div>
 
@@ -293,7 +333,7 @@
       <button class="knopf-klein" id="btnRoutineEigen">＋ Eigene</button>
     </div>
     <h3>🎄 Adventskalender &amp; 🎒 Schule</h3>
-    <div class="einst-zeile"><button class="knopf-klein" id="btnAdventOeffnen">🎄 Adventskalender befüllen</button><button class="knopf-klein" id="btnSchuleOeffnen">🎒 Stundenplan einstellen</button></div>
+    <div class="einst-zeile"><button class="knopf-klein" id="btnAdventOeffnen">🎄 Adventskalender befüllen</button><button class="knopf-klein" id="btnSchuleOeffnen">🎒 Schule &amp; Kita einstellen</button></div>
     <h3>📱 Kinder-Tablet</h3>
     <p class="klein" style="margin-bottom:6px;" id="tabletText"></p>
     <div class="einst-zeile"><button class="knopf-klein" id="btnTablet"></button></div>
@@ -443,7 +483,7 @@
       liste.push({ datum: e.datum, tag: isoVon(new Date(e.datum)), anzahl: n, text: (a.icon ? a.icon + ' ' : '✅ ') + a.titel, art: 'aufgabe' });
     }));
     laden(KEY_STERNE, []).filter(b => b.personId === kindId).forEach(b => {
-      const art = String(b.id || '').indexOf('st_routine_') === 0 ? 'routine' : String(b.id || '').indexOf('st_wochenziel_') === 0 ? 'wochenziel' : String(b.id || '').indexOf('st_garten_') === 0 ? 'garten' : (Number(b.anzahl) < 0 ? 'einloesen' : 'bonus');
+      const art = String(b.id || '').indexOf('st_routine_') === 0 ? 'routine' : String(b.id || '').indexOf('st_wochenziel_') === 0 ? 'wochenziel' : String(b.id || '').indexOf('st_garten_') === 0 ? 'garten' : String(b.id || '').indexOf('st_schule_') === 0 ? 'schule' : (Number(b.anzahl) < 0 ? 'einloesen' : 'bonus');
       liste.push({ datum: b.datum, tag: b.datum ? isoVon(new Date(b.datum)) : '', anzahl: Number(b.anzahl) || 0, text: b.grund || (art === 'bonus' ? '⭐ Bonus' : ''), art });
     });
     return liste.sort((x, y) => String(y.datum || '').localeCompare(String(x.datum || '')));
@@ -1450,46 +1490,218 @@
   });
 
   // ============================================================
-  // 🎒 SCHULE: Stundenplan, Mitbringen, Hausaufgaben & Elternbriefe
+  // 🎒 SCHULE & 🧸 KITA (v519): Stundenplan, Mitbringen, Hausaufgaben mit Datum,
+  // Klassenarbeiten mit Lern-Erinnerungen, Wiederholen (1/3/7/14 Tage),
+  // einmaliges Material, Schul-/Kita-Termine (→ Familienkalender), Elternbriefe.
   // ============================================================
   const SL = window.SchulLogik;
   function schulDaten() { return laden(KEY_SCHULE, {}) || {}; }
-  const TODO_TYP = { ha: '✏️', brief: '✉️', sonst: '📌' };
+  const TODO_TYP = { ha: '✏️', brief: '✉️', sonst: '📌', material: '🧺' };
+  const TERMIN_ICONS = [['🚌', 'Ausflug'], ['🥾', 'Wandertag'], ['👪', 'Elternabend'], ['📸', 'Fotograf'], ['🏮', 'Laternenfest'], ['🎉', 'Fest'], ['🩺', 'Untersuchung'], ['🏫', 'Sonstiges']];
+  let termineSyncSchule = null;
+  if (window.PlanerSync) termineSyncSchule = window.PlanerSync.starteSync({ modul: 'termine', keys: ['termine_events_v1'] });
+  function schulSpeichern(alle) { speichern(KEY_SCHULE, alle, sync); schulKalenderAbgleichen(alle); }
+  const datumText = (s) => new Date(s + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' });
+  function tageText(s) { const t = SL.tageZwischen(heuteISO(), s); return t === 0 ? 'heute' : t === 1 ? 'morgen' : t < 0 ? 'überfällig' : 'in ' + t + ' Tagen'; }
+  // ⭐ Ein Stern fürs Lernen, Wiederholen und Hausaufgaben
+  function schulStern(kindId, key, an, grund) {
+    const id = 'st_schule_' + kindId + '_' + key;
+    let liste = laden(KEY_STERNE, []);
+    if (an && !liste.some(b => b.id === id)) liste.push({ id, personId: kindId, datum: new Date().toISOString(), anzahl: 1, grund });
+    if (!an) liste = liste.filter(b => b.id !== id);
+    speichern(KEY_STERNE, liste, sync);
+  }
+  // 🗓️ Arbeiten und Termine in den Familienkalender
+  function schulKalenderAbgleichen(alle) {
+    let ev = laden('termine_events_v1', []); if (!Array.isArray(ev)) ev = [];
+    const vorher = JSON.stringify(ev);
+    ev = ev.filter(e => !(e && String(e.id || '').indexOf('t_schule_') === 0));
+    Object.keys(alle || {}).forEach(kid => {
+      const d = alle[kid] || {}, name = person(kid).label, m = SL.modus(d);
+      if (!m) return;
+      (m === 'schule' ? d.arbeiten || [] : []).forEach(a => {
+        const art = SL.ARBEIT_ARTEN[a.art] || SL.ARBEIT_ARTEN.arbeit;
+        ev.push({ id: 't_schule_' + a.id, title: art.icon + ' ' + (a.fach ? a.fach + '-' : '') + art.label + ' ' + name, date: a.datum, allDay: true, startTime: '', endTime: '', wer: kid, location: '', notes: a.thema || '', erinnerung: 0, wichtig: 3, recurrence: { freq: 'keine', until: null }, quelle: 'schule' });
+      });
+      (d.termine || []).forEach(t => {
+        const e = { id: 't_schule_' + t.id, title: (t.icon || '🏫') + ' ' + t.titel + ' (' + name + ')', date: t.datum, allDay: !t.zeit, startTime: t.zeit || '', endTime: '', wer: kid, location: t.ort || '', notes: (m === 'kita' ? 'Kita' : 'Schule'), erinnerung: t.zeit ? 60 : 0, recurrence: { freq: 'keine', until: null }, quelle: 'schule' };
+        if (t.wichtig) e.wichtig = 3;
+        ev.push(e);
+      });
+    });
+    if (JSON.stringify(ev) === vorher) return;
+    try { localStorage.setItem('termine_events_v1', JSON.stringify(ev)); } catch (e) {}
+    if (termineSyncSchule) termineSyncSchule.melde();
+  }
+
   function schuleKarteHtml(kind) {
     if (!SL) return '';
-    const alle = schulDaten(), d = alle[kind.id];
-    if (!d || !d.plan || !Object.values(d.plan).some(Boolean)) return '';
-    const v = SL.vorschau(d);
-    const todos = (d.todos || []).filter(t => !t.erledigt || t.erledigtAm === heuteISO());
-    let h = '<div class="karte"><h2>🎒 Schule' + (v ? ' <span class="klein">' + esc(v.wann) + '</span>' : '') + '</h2>';
-    if (v) {
-      h += '<div class="fach-chips">' + v.faecher.map(f => '<span>' + esc(f) + '</span>').join('') + '</div>';
-      if (v.mitbringen.length) h += '<div class="mitbringen">🧺 Nicht vergessen: ' + v.mitbringen.map(m => esc(m.text)).join(', ') + '</div>';
-    } else h += '<p class="klein">Gerade ist schulfrei. 🎉</p>';
-    h += todos.map(t => '<label class="todo' + (t.erledigt ? ' fertig' : '') + '"><input type="checkbox" data-todo="' + esc(t.id) + '"' + (t.erledigt ? ' checked' : '') + '><span class="t-text">' + (TODO_TYP[t.typ] || '📌') + ' ' + esc(t.text) + (t.bis ? ' <span class="klein">bis ' + new Date(t.bis + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' }) + '</span>' : '') + '</span></label>').join('');
-    h += '<div class="einst-zeile" style="margin-top:6px;"><select id="todoTyp" style="padding:8px;border-radius:10px;border:1px solid var(--parchment);background:var(--white);color:var(--soil);"><option value="ha">✏️ Hausaufgabe</option><option value="brief">✉️ Elternbrief</option><option value="sonst">📌 Sonstiges</option></select>' +
-      '<input type="text" id="todoText" placeholder="z. B. Mathe S. 24" style="flex:1;min-width:120px;padding:9px 10px;border-radius:10px;border:1px solid var(--parchment);background:var(--white);color:var(--soil);"><button class="knopf-gross" id="btnTodoNeu" style="padding:8px 14px;">＋</button></div></div>';
+    const alle = schulDaten(), d = alle[kind.id], m = SL.modus(d);
+    if (!m) return '';
+    const heute = heuteISO();
+    const v = m === 'schule' ? SL.vorschau(d) : null;
+    let h = '<div class="karte schul-karte"><h2>' + (m === 'kita' ? '🧸 Kita' : '🎒 Schule') + (v ? ' <span class="klein">' + esc(v.wann) + '</span>' : '') + '</h2>';
+    if (m === 'schule') {
+      if (v) {
+        h += '<div class="fach-chips">' + v.faecher.map(f => '<span>' + esc(f) + '</span>').join('') + '</div>';
+        if (v.mitbringen.length) h += '<div class="mitbringen">🧺 Nicht vergessen: ' + v.mitbringen.map(x => esc(x.text)).join(', ') + '</div>';
+      } else h += '<p class="klein">Gerade ist schulfrei. 🎉</p>';
+    } else {
+      const mat = SL.materialBis(d, SL.plus(heute, 1));
+      if (mat.length) h += '<div class="mitbringen">🧺 Nicht vergessen: ' + mat.map(x => esc(x.text) + ' <span class="klein">(' + tageText(x.bis) + ')</span>').join(', ') + '</div>';
+    }
+    // 📚 Heute lernen
+    const lernen = m === 'schule' ? SL.lernenHeute(d, heute) : [];
+    if (lernen.length) {
+      h += '<p class="schul-unter">📚 Heute lernen</p>' + lernen.map(l => '<div class="todo lern"><input type="checkbox" data-lern="' + esc(l.key) + '" aria-label="erledigt"><span class="t-text">' + esc(l.text) + (l.wann ? ' <span class="klein">' + esc(l.wann) + '</span>' : '') + (l.stufe ? ' <span class="klein">(' + l.stufe + '/' + l.stufen + ')</span>' : '') + '</span><span class="t-stern">+1 ⭐</span></div>').join('');
+    }
+    // ✏️ Offene Aufgaben (inkl. heute erledigter)
+    const todos = (d.todos || []).filter(t => (m === 'schule' || t.typ !== 'ha') && (!t.erledigt || t.erledigtAm === heute)).sort((a, b) => (a.erledigt ? 1 : 0) - (b.erledigt ? 1 : 0) || (a.bis || '9999').localeCompare(b.bis || '9999'));
+    if (todos.length) h += '<p class="schul-unter">' + (m === 'kita' ? '📌 Erledigen' : '✏️ Aufgaben') + '</p>' + todos.map(t => {
+      const ueber = !t.erledigt && t.bis && t.bis < heute;
+      return '<div class="todo' + (t.erledigt ? ' fertig' : '') + (ueber ? ' ueber' : '') + '"><input type="checkbox" data-todo="' + esc(t.id) + '"' + (t.erledigt ? ' checked' : '') + ' aria-label="erledigt"><span class="t-text" data-bearb="todo:' + esc(t.id) + '">' + (TODO_TYP[t.typ] || '📌') + ' ' + (t.fach ? '<b>' + esc(t.fach) + ':</b> ' : '') + esc(t.text) + (t.bis ? ' <span class="klein">' + (ueber ? '⚠️ war fällig ' : 'bis ') + datumText(t.bis) + '</span>' : '') + '</span>' + (t.typ === 'ha' ? '<span class="t-stern">⭐</span>' : '') + '</div>';
+    }).join('');
+    // 📝 Bald: Arbeiten & Termine
+    const arb = m === 'schule' ? SL.arbeitenBald(d, heute, 21) : [];
+    const ter = SL.termineBald(d, heute, 21);
+    if (arb.length || ter.length) {
+      h += '<p class="schul-unter">📅 Demnächst</p><div class="bald-liste">' +
+        arb.map(a => { const art = SL.ARBEIT_ARTEN[a.art] || SL.ARBEIT_ARTEN.arbeit; return '<button type="button" class="bald arbeit" data-bearb="arbeit:' + esc(a.id) + '"><span>' + art.icon + '</span><span><b>' + esc((a.fach ? a.fach + ' – ' : '') + art.label) + '</b><small>' + datumText(a.datum) + ' · ' + tageText(a.datum) + (a.thema ? ' · ' + esc(a.thema) : '') + '</small></span></button>'; }).join('') +
+        ter.map(t => '<button type="button" class="bald' + (t.wichtig ? ' wichtig' : '') + '" data-bearb="termin:' + esc(t.id) + '"><span>' + esc(t.icon || '🏫') + '</span><span><b>' + esc(t.titel) + '</b><small>' + datumText(t.datum) + (t.zeit ? ' ' + esc(t.zeit) : '') + ' · ' + tageText(t.datum) + '</small></span></button>').join('') + '</div>';
+    }
+    // Noten der letzten Arbeiten (nur Schule)
+    const noten = m === 'schule' ? (d.arbeiten || []).filter(a => a.note && a.datum < heute).sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, 3) : [];
+    if (noten.length) h += '<p class="klein" style="margin-top:6px">📊 Zuletzt: ' + noten.map(a => esc(a.fach || '') + ' ' + esc(a.note)).join(' · ') + '</p>';
+    h += '<button type="button" class="knopf-gross schul-plus" id="btnSchulEintrag">＋ ' + (m === 'kita' ? 'Für die Kita eintragen' : 'Eintragen') + '</button></div>';
     return h;
   }
   function schuleBinden(box, kind) {
     box.querySelectorAll('[data-todo]').forEach(cb => cb.addEventListener('change', () => {
       const alle = schulDaten(), d = alle[kind.id]; const t = (d.todos || []).find(x => x.id === cb.dataset.todo); if (!t) return;
       t.erledigt = cb.checked; if (cb.checked) t.erledigtAm = heuteISO(); else delete t.erledigtAm;
-      // Erledigtes nach 14 Tagen aufräumen
+      if (t.typ === 'ha') schulStern(kind.id, 'ha_' + t.id, cb.checked, '✏️ Hausaufgabe: ' + t.text);
       d.todos = d.todos.filter(x => !x.erledigt || !x.erledigtAm || x.erledigtAm >= SL.plus(heuteISO(), -14));
-      speichern(KEY_SCHULE, alle, sync); if (cb.checked) konfetti(); renderAlles();
+      schulSpeichern(alle); if (cb.checked) konfetti(); renderAlles();
     }));
-    const btn = box.querySelector('#btnTodoNeu');
-    if (!btn) return;
-    const neu = () => {
-      const text = box.querySelector('#todoText').value.trim(); if (!text) return;
-      const alle = schulDaten(), d = alle[kind.id] = alle[kind.id] || {};
-      d.todos = (d.todos || []).concat([{ id: neueId('st'), text, typ: box.querySelector('#todoTyp').value, bis: SL.naechsterSchultag(SL.plus(heuteISO(), 1), 10) || '', erledigt: false }]);
-      speichern(KEY_SCHULE, alle, sync); renderAlles();
-    };
-    btn.addEventListener('click', neu);
-    box.querySelector('#todoText').addEventListener('keydown', ev => { if (ev.key === 'Enter') neu(); });
+    box.querySelectorAll('[data-lern]').forEach(cb => cb.addEventListener('change', () => {
+      if (!cb.checked) return;
+      const alle = schulDaten(), d = alle[kind.id], key = cb.dataset.lern;
+      const l = SL.lernenHeute(d, heuteISO()).find(x => x.key === key);
+      if (key.indexOf('w|') === 0) { const [, wid, i] = key.split('|'); const w = (d.wiederholen || []).find(x => x.id === wid); if (w) { w.erledigt = (w.erledigt || []).concat([+i]); if (w.erledigt.length >= SL.WIEDERHOLEN.length) w.fertigAm = heuteISO(); } }
+      else { d.lernErledigt = d.lernErledigt || {}; d.lernErledigt[key] = heuteISO(); }
+      schulStern(kind.id, key.replace(/\|/g, '_'), true, l ? l.text : '📚 Gelernt');
+      schulSpeichern(alle); konfetti(); renderAlles();
+    }));
+    box.querySelectorAll('[data-bearb]').forEach(el => el.addEventListener('click', (e) => { e.preventDefault(); const [art, id] = el.dataset.bearb.split(':'); schulEintragOeffnen(kind, art, id); }));
+    const plus = box.querySelector('#btnSchulEintrag');
+    if (plus) plus.addEventListener('click', () => schulEintragOeffnen(kind, null, null));
   }
+
+  // ---------- ＋ Eintragen (Hausaufgabe, Arbeit, Material, Termin, Wiederholen, Brief) ----------
+  const EINTRAG_TYPEN = {
+    ha: { icon: '✏️', label: 'Hausaufgabe', schule: true, fach: true, datum: 'Bis wann?' },
+    arbeit: { icon: '📝', label: 'Klassenarbeit', schule: true, fach: true, datum: 'Wann?', arbeit: true },
+    test: { icon: '✍️', label: 'Test', schule: true, fach: true, datum: 'Wann?', arbeit: true },
+    referat: { icon: '🎤', label: 'Referat', schule: true, fach: true, datum: 'Abgabe / Vortrag', arbeit: true },
+    material: { icon: '🧺', label: 'Mitbringen', fach: false, datum: 'Bis wann?' },
+    termin: { icon: '📅', label: 'Termin', fach: false, datum: 'Wann?', termin: true },
+    wiederholen: { icon: '🔁', label: 'Wiederholen', schule: true, fach: true, datum: 'Gelernt am', wiederholen: true },
+    brief: { icon: '✉️', label: 'Elternbrief', fach: false, datum: 'Zurück bis' },
+    sonst: { icon: '📌', label: 'Sonstiges', fach: false, datum: 'Bis wann?' },
+  };
+  let se = null; // { kind, typ, art, id, lernen:Set, icon, wichtig }
+  function schulEintragOeffnen(kind, art, id) {
+    const alle = schulDaten(), d = alle[kind.id] || {}, m = SL.modus(d) || 'schule';
+    let obj = null, typ = 'ha';
+    if (art === 'todo') { obj = (d.todos || []).find(x => x.id === id); typ = obj ? obj.typ || 'sonst' : 'ha'; }
+    if (art === 'arbeit') { obj = (d.arbeiten || []).find(x => x.id === id); typ = obj ? obj.art || 'arbeit' : 'arbeit'; }
+    if (art === 'termin') { obj = (d.termine || []).find(x => x.id === id); typ = 'termin'; }
+    if (!obj && m === 'kita') typ = 'material';
+    se = { kind, art, id: obj ? obj.id : null, typ, modus: m, lernen: new Set(obj && obj.lernen ? obj.lernen : []), icon: obj && obj.icon || '🚌', wichtig: !!(obj && obj.wichtig) };
+    const f = (x) => document.getElementById(x);
+    f('seTitel').textContent = obj ? '✏️ Bearbeiten' : '＋ ' + (m === 'kita' ? 'Für die Kita' : 'Für die Schule') + ' · ' + kind.label;
+    f('seText').value = obj ? (obj.text || obj.thema || obj.titel || '') : '';
+    f('seDatum').value = obj ? (obj.bis || obj.datum || '') : '';
+    f('seZeit').value = obj && obj.zeit || '';
+    f('seNote').value = obj && obj.note || '';
+    const faecher = [...new Set(Object.values(d.plan || {}).join(',').split(',').map(x => x.trim()).filter(Boolean))];
+    f('seFachListe').innerHTML = faecher.map(x => '<option value="' + esc(x) + '">').join('');
+    f('seFach').value = obj && obj.fach || '';
+    f('seLoeschen').style.display = obj ? '' : 'none';
+    seTypRendern(!obj);
+    document.getElementById('modalSchulEintrag').classList.add('zeigen');
+  }
+  function seTypRendern(neu) {
+    const f = (x) => document.getElementById(x), t = EINTRAG_TYPEN[se.typ];
+    f('seTypen').innerHTML = Object.entries(EINTRAG_TYPEN).filter(([, x]) => se.modus === 'schule' || !x.schule).map(([id, x]) => '<button type="button" class="knopf-klein' + (id === se.typ ? ' an' : '') + '" data-typ="' + id + '"' + (se.id && !neu ? ' disabled' : '') + '>' + x.icon + ' ' + x.label + '</button>').join('');
+    f('seTypen').querySelectorAll('[data-typ]').forEach(b => b.addEventListener('click', () => { se.typ = b.dataset.typ; if (EINTRAG_TYPEN[se.typ].arbeit && !se.lernen.size) SL.ARBEIT_ARTEN[se.typ].lernen.forEach(n => se.lernen.add(n)); seTypRendern(true); }));
+    f('seFachFeld').style.display = t.fach ? '' : 'none';
+    f('seDatumLabel').textContent = t.datum;
+    f('seZeitFeld').style.display = t.termin ? '' : 'none';
+    f('seIconFeld').style.display = t.termin ? '' : 'none';
+    f('seWichtigFeld').style.display = t.termin ? '' : 'none';
+    f('seLernFeld').style.display = t.arbeit ? '' : 'none';
+    f('seNoteFeld').style.display = t.arbeit && se.id ? '' : 'none';
+    f('seText').placeholder = { ha: 'z. B. Buch S. 24, Nr. 3–5', arbeit: 'Thema, z. B. Bruchrechnen', test: 'Thema, z. B. Vokabeln Unit 4', referat: 'Thema, z. B. Igel im Winter', material: 'z. B. 5 € Ausflugsgeld, leere Klopapierrolle', termin: 'z. B. Ausflug in den Wildpark', wiederholen: 'z. B. Vokabeln Unit 3', brief: 'z. B. Einverständnis Schwimmen unterschreiben', sonst: 'Was steht an?' }[se.typ] || '';
+    f('seTextLabel').textContent = t.arbeit ? 'Thema' : t.termin ? 'Was ist los?' : 'Was?';
+    if (neu && !f('seDatum').value) f('seDatum').value = se.typ === 'wiederholen' ? heuteISO() : '';
+    // Schnellwahl fürs Datum
+    const d = schulDaten()[se.kind.id] || {}, heute = heuteISO(), fach = f('seFach').value.trim();
+    const optionen = [];
+    if (se.typ === 'wiederholen') optionen.push(['heute', heute]);
+    else {
+      const morgen = SL.naechsterSchultag(SL.plus(heute, 1), 10); if (morgen) optionen.push([SL.tageZwischen(heute, morgen) === 1 ? 'morgen' : 'nächster Schultag', morgen]);
+      if (fach && se.modus === 'schule') { const nf = SL.naechstesFach(d, fach, heute); if (nf) optionen.push(['nächstes ' + fach + ' (' + datumText(nf) + ')', nf]); }
+      optionen.push(['in 1 Woche', SL.plus(heute, 7)]);
+    }
+    f('seDatumChips').innerHTML = optionen.map(([l, v]) => '<button type="button" class="knopf-klein' + (f('seDatum').value === v ? ' an' : '') + '" data-dv="' + v + '">' + esc(l) + '</button>').join('');
+    f('seDatumChips').querySelectorAll('[data-dv]').forEach(b => b.addEventListener('click', () => { f('seDatum').value = b.dataset.dv; seTypRendern(false); }));
+    f('seLern').innerHTML = [14, 7, 3, 1].map(n => '<label class="knopf-klein' + (se.lernen.has(n) ? ' an' : '') + '"><input type="checkbox" data-lt="' + n + '"' + (se.lernen.has(n) ? ' checked' : '') + ' style="display:none">' + (n === 1 ? '1 Tag' : n === 7 ? '1 Woche' : n === 14 ? '2 Wochen' : n + ' Tage') + ' vorher</label>').join('');
+    f('seLern').querySelectorAll('[data-lt]').forEach(c => c.addEventListener('change', () => { const n = +c.dataset.lt; if (c.checked) se.lernen.add(n); else se.lernen.delete(n); seTypRendern(false); }));
+    f('seIcons').innerHTML = TERMIN_ICONS.map(([i, l]) => '<button type="button" class="knopf-klein' + (i === se.icon ? ' an' : '') + '" data-ic="' + i + '" title="' + l + '">' + i + ' ' + l + '</button>').join('');
+    f('seIcons').querySelectorAll('[data-ic]').forEach(b => b.addEventListener('click', () => { se.icon = b.dataset.ic; seTypRendern(false); }));
+    f('seWichtig').checked = se.wichtig;
+  }
+  document.getElementById('seFach').addEventListener('change', () => { if (se) seTypRendern(false); });
+  document.getElementById('seWichtig').addEventListener('change', (e) => { if (se) se.wichtig = e.target.checked; });
+  document.getElementById('seAbbrechen').addEventListener('click', () => document.getElementById('modalSchulEintrag').classList.remove('zeigen'));
+  document.getElementById('seSpeichern').addEventListener('click', () => {
+    if (!se) return;
+    const f = (x) => document.getElementById(x), t = EINTRAG_TYPEN[se.typ];
+    const text = f('seText').value.trim(), datum = f('seDatum').value, fach = f('seFach').value.trim();
+    if (!text && !(t.arbeit && fach)) { f('seText').focus(); return; }
+    if ((t.arbeit || t.termin) && !datum) { f('seDatum').focus(); return; }
+    const alle = schulDaten(), d = alle[se.kind.id] = alle[se.kind.id] || {};
+    if (t.arbeit) {
+      d.arbeiten = d.arbeiten || [];
+      let a = d.arbeiten.find(x => x.id === se.id); if (!a) { a = { id: neueId('ka') }; d.arbeiten.push(a); }
+      Object.assign(a, { art: se.typ, fach, thema: text, datum, lernen: [...se.lernen].sort((x, y) => y - x), note: f('seNote').value.trim() });
+    } else if (t.termin) {
+      d.termine = d.termine || [];
+      let x = d.termine.find(y => y.id === se.id); if (!x) { x = { id: neueId('kt') }; d.termine.push(x); }
+      Object.assign(x, { titel: text, icon: se.icon, datum, zeit: f('seZeit').value, wichtig: se.wichtig });
+    } else if (t.wiederholen) {
+      d.wiederholen = (d.wiederholen || []).concat([{ id: neueId('kw'), fach, text, start: datum || heuteISO(), erledigt: [] }]);
+    } else {
+      d.todos = d.todos || [];
+      let x = d.todos.find(y => y.id === se.id); if (!x) { x = { id: neueId('st'), erledigt: false }; d.todos.push(x); }
+      Object.assign(x, { typ: se.typ, text, fach: t.fach ? fach : '', bis: datum || (se.typ === 'ha' || se.typ === 'material' ? SL.naechsterSchultag(SL.plus(heuteISO(), 1), 10) || '' : '') });
+    }
+    // Alte Arbeiten (älter als 120 Tage) und fertige Wiederholungen aufräumen
+    d.arbeiten = (d.arbeiten || []).filter(a => a.datum >= SL.plus(heuteISO(), -120));
+    d.wiederholen = (d.wiederholen || []).filter(w => !w.fertigAm || w.fertigAm >= SL.plus(heuteISO(), -14));
+    schulSpeichern(alle);
+    document.getElementById('modalSchulEintrag').classList.remove('zeigen');
+    renderAlles();
+  });
+  document.getElementById('seLoeschen').addEventListener('click', () => {
+    if (!se || !se.id || !confirm('Eintrag löschen?')) return;
+    const alle = schulDaten(), d = alle[se.kind.id] || {};
+    ['todos', 'arbeiten', 'termine'].forEach(k => { if (d[k]) d[k] = d[k].filter(x => x.id !== se.id); });
+    schulSpeichern(alle); document.getElementById('modalSchulEintrag').classList.remove('zeigen'); renderAlles();
+  });
+
+  // ---------- Einstellungen: Schule / Kita, Stundenplan, Mitbringen ----------
   let schulKind = null;
   function schuleEditor() {
     const e = einstellungen(), kinder = e.kinder.map(person);
@@ -1498,10 +1710,14 @@
     document.getElementById('schuleKindWahl').innerHTML = kinder.map(k => '<button class="knopf-klein" data-sk="' + esc(k.id) + '" style="' + (k.id === schulKind ? 'background:var(--moss);color:var(--on-moss,#fff);border-color:var(--moss)' : '') + '">' + esc(k.label) + '</button>').join('');
     document.querySelectorAll('[data-sk]').forEach(b => b.addEventListener('click', () => { schulKind = b.dataset.sk; schuleEditor(); }));
     const alle = schulDaten(), d = alle[schulKind] || {};
+    const m = SL.modus(d);
+    document.getElementById('schuleModus').innerHTML = [['schule', '🎒 Schulkind'], ['kita', '🧸 Kita-Kind'], ['aus', '– nichts']].map(([id, l]) => '<button class="knopf-klein" data-modus="' + id + '" style="' + ((m || 'aus') === id ? 'background:var(--moss);color:var(--on-moss,#fff);border-color:var(--moss)' : '') + '">' + l + '</button>').join('');
+    document.querySelectorAll('[data-modus]').forEach(b => b.addEventListener('click', () => { const a = schulDaten(); const x = a[schulKind] = a[schulKind] || {}; x.modus = b.dataset.modus; schulSpeichern(a); schuleEditor(); renderAlles(); }));
+    document.getElementById('schulePlanBereich').style.display = m === 'kita' || m === '' && d.modus === 'aus' ? 'none' : '';
     const plan = d.plan || {}, mb = d.mitbringen || [];
     document.getElementById('schulePlan').innerHTML = [[1, 'Mo'], [2, 'Di'], [3, 'Mi'], [4, 'Do'], [5, 'Fr']].map(([n, t]) => '<div class="plan-zeile"><b>' + t + '</b><input type="text" data-wt="' + n + '" value="' + esc(plan[n] || '') + '" placeholder="z. B. Deutsch, Mathe, Sport"></div>').join('');
-    document.getElementById('schuleMitbringen').innerHTML = mb.map((m, i) => '<div class="mb-zeile"><input type="text" data-mb="' + i + '" data-mf="fach" value="' + esc(m.fach || '') + '" placeholder="Fach"><input type="text" data-mb="' + i + '" data-mf="text" value="' + esc(m.text || '') + '" placeholder="Was muss mit?"><button class="knopf-klein" data-mbweg="' + i + '" aria-label="Entfernen">✕</button></div>').join('') || '<p class="klein">Noch keine Regeln.</p>';
-    const aendern = (f) => { const a = schulDaten(); const x = a[schulKind] = a[schulKind] || {}; f(x); speichern(KEY_SCHULE, a, sync); renderAlles(); };
+    document.getElementById('schuleMitbringen').innerHTML = mb.map((x, i) => '<div class="mb-zeile"><input type="text" data-mb="' + i + '" data-mf="fach" value="' + esc(x.fach || '') + '" placeholder="Fach"><input type="text" data-mb="' + i + '" data-mf="text" value="' + esc(x.text || '') + '" placeholder="Was muss mit?"><button class="knopf-klein" data-mbweg="' + i + '" aria-label="Entfernen">✕</button></div>').join('') || '<p class="klein">Noch keine Regeln.</p>';
+    const aendern = (fn) => { const a = schulDaten(); const x = a[schulKind] = a[schulKind] || {}; fn(x); if (!x.modus && x.plan && Object.values(x.plan).some(Boolean)) x.modus = 'schule'; schulSpeichern(a); renderAlles(); };
     document.querySelectorAll('#schulePlan [data-wt]').forEach(inp => inp.addEventListener('change', () => aendern(x => { x.plan = x.plan || {}; x.plan[inp.dataset.wt] = inp.value.trim(); })));
     document.querySelectorAll('#schuleMitbringen [data-mb]').forEach(inp => inp.addEventListener('change', () => aendern(x => { x.mitbringen[+inp.dataset.mb][inp.dataset.mf] = inp.value.trim(); })));
     document.querySelectorAll('[data-mbweg]').forEach(b => b.addEventListener('click', () => { aendern(x => { x.mitbringen.splice(+b.dataset.mbweg, 1); }); schuleEditor(); }));
@@ -1512,7 +1728,7 @@
     const vorhanden = new Set((x.mitbringen || []).map(m => String(m.fach).toLowerCase()));
     const vorschlag = SL.MITBRINGEN_VORSCHLAEGE.find(([f]) => faecher.has(f.toLowerCase()) && !vorhanden.has(f.toLowerCase()));
     x.mitbringen = (x.mitbringen || []).concat([vorschlag ? { fach: vorschlag[0], text: vorschlag[1] } : { fach: '', text: '' }]);
-    speichern(KEY_SCHULE, a, sync); schuleEditor(); renderAlles();
+    schulSpeichern(a); schuleEditor(); renderAlles();
   });
   document.getElementById('btnSchuleOeffnen').addEventListener('click', () => { document.getElementById('modalEinst').classList.remove('zeigen'); schuleEditor(); document.getElementById('modalSchule').classList.add('zeigen'); });
   document.getElementById('btnSchuleZu').addEventListener('click', () => document.getElementById('modalSchule').classList.remove('zeigen'));

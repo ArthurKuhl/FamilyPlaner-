@@ -1,6 +1,16 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-03 | 🎒 Schule & Kita in der Kinderecke
+- **Schulkind oder Kita-Kind:** unter 🧒 Kinderecke → ⚙️ → „🎒 Schule & Kita einstellen“ wählbar. Kita-Kinder bekommen eine schlanke Karte ohne Hausaufgaben und Arbeiten
+- **＋ Eintragen** in der Schul-/Kita-Karte: ✏️ Hausaufgabe, 📝 Klassenarbeit, ✍️ Test, 🎤 Referat, 🧺 Mitbringen, 📅 Termin, 🔁 Wiederholen, ✉️ Elternbrief. Fürs Datum gibt es Schnellwahl wie „morgen“ oder „nächstes Englisch (Fr.)“ laut Stundenplan
+- **Klassenarbeiten** stehen im Familienkalender (als ⭐ wichtig). Vorher erscheinen automatisch Lern-Erinnerungen, z. B. 1 Woche, 3 Tage und 1 Tag vorher. Danach lässt sich die Note eintragen
+- **🔁 Wiederholen:** Gelerntes kommt nach 1, 3, 7 und 14 Tagen wieder dran
+- Lernen, Wiederholen und Hausaufgaben abhaken bringt **⭐ Sterne**. Überfälliges ist rot markiert
+- **Einmaliges Material** (z. B. „5 € Ausflugsgeld“) erscheint bei „Nicht vergessen“ zusammen mit den festen Mitbringen-Regeln
+- **Schul- und Kita-Termine** (Ausflug, Elternabend, Fotograf, Laternenfest …) landen im Familienkalender, auf Wunsch als ⭐ wichtig mit Vorankündigung
+- **Neue Startseiten-Kachel „🎒 Schule & Kita“** für Eltern: pro Kind, was überfällig, morgen fällig, heute zu lernen und demnächst dran ist
+
 ## 2026-12-01 | ⚽ Neues Modul: Verein
 Für alle, deren Kinder im Verein spielen. Gestartet wird mit Fußball, weitere Sportarten folgen.
 - **Mannschaft pro Kind:** Verein, Altersklasse (G- bis A-Jugend, Aktive), Liga, Trikotnummer, Vereinsfarben (färben die Ansicht ein), Trainer und Trainingszeiten

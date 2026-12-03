@@ -242,6 +242,13 @@
   .anleitung-body { display: none; padding: 0 2px 12px 34px; font-size: 0.82rem; color: var(--bark); line-height: 1.5; }
   .anleitung-body.offen { display: block; }
 
+  .sk-kind { padding: 8px 0; border-top: 1px solid var(--parchment); }
+  .sk-kind:first-child { border-top: none; padding-top: 2px; }
+  .sk-name { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.9rem; margin-bottom: 4px; }
+  .sk-name small { font-weight: 600; color: var(--bark); font-size: 0.72rem; }
+  .sk-zeile { font-size: 0.82rem; padding: 2px 0 2px 32px; line-height: 1.4; }
+  .sk-zeile.rot { color: #b3261e; font-weight: 700; }
+  .sk-zeile.blau { color: var(--sky); }
   .fav-zeile { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 0; border: none; border-top: 1px solid var(--parchment); background: none; font-family: inherit; text-align: left; cursor: pointer; color: var(--soil); }
   .fav-zeile:first-child { border-top: none; }
   .fav-icon { font-size: 1.3rem; flex-shrink: 0; width: 28px; text-align: center; }
@@ -531,6 +538,14 @@
       <span class="kachel-pfeil">→</span>
     </div>
     <div id="finanzenInfo"></div>
+  </div>
+
+  <div class="kachel" id="kachelSchule" style="display:none;">
+    <div class="kachel-kopf">
+      <div class="kachel-titel">🎒 Schule &amp; Kita</div>
+      <span class="kachel-pfeil">→</span>
+    </div>
+    <div id="schuleInfo"></div>
   </div>
 
   <div class="kachel" id="kachelKinder" style="display:none;">
@@ -2578,6 +2593,36 @@
   }
   document.getElementById('kachelFinanzen').addEventListener('click', () => navigiere('finanzen'));
 
+  // 🎒 Schule & Kita – Eltern-Übersicht über alle Kinder (v519)
+  function renderSchule() {
+    const kachel = document.getElementById('kachelSchule');
+    if (!kachel) return;
+    if (!modulSichtbar('kinder') || !window.SchulLogik) { kachel.style.display = 'none'; return; }
+    const SL = window.SchulLogik, alle = laden('kinder_schule', {}) || {};
+    const personen = window.PLANER_PERSONEN || [];
+    const dt = s => ausISO(s).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' });
+    const tt = s => { const t = SL.tageZwischen(SL.iso(new Date()), s); return t === 0 ? 'heute' : t === 1 ? 'morgen' : 'in ' + t + ' Tagen'; };
+    const zeilen = [];
+    Object.keys(alle).forEach(kid => {
+      const u = SL.elternUebersicht(alle[kid]); if (!u) return;
+      const p = personen.find(x => x.id === kid) || { label: kid, farbe: '#7d6339' };
+      const z = [];
+      u.ueberfaellig.forEach(t => z.push('<div class="sk-zeile rot">⚠️ ' + escapeHtml(t.text) + ' – war fällig ' + dt(t.bis) + '</div>'));
+      if (u.vorschau && u.vorschau.mitbringen.length) z.push('<div class="sk-zeile">🧺 ' + escapeHtml(u.vorschau.wann) + ': ' + escapeHtml(u.vorschau.mitbringen.map(m => m.text).join(', ')) + '</div>');
+      else if (u.modus === 'kita') { const mat = SL.materialBis(alle[kid], SL.plus(SL.iso(new Date()), 1)); if (mat.length) z.push('<div class="sk-zeile">🧺 Mitbringen: ' + escapeHtml(mat.map(m => m.text).join(', ')) + '</div>'); }
+      u.faellig.filter(t => t.typ !== 'material').forEach(t => z.push('<div class="sk-zeile">' + ({ ha: '✏️', brief: '✉️', sonst: '📌' }[t.typ] || '📌') + ' ' + escapeHtml((t.fach ? t.fach + ': ' : '') + t.text) + ' – ' + tt(t.bis) + '</div>'));
+      if (u.lernen.length) z.push('<div class="sk-zeile blau">📚 Heute lernen: ' + escapeHtml(u.lernen.map(l => l.text.replace(/^📚 Lernen für /, '').replace(/^🎤 /, '').replace(/^🔁 Wiederholen: /, '🔁 ')).join(' · ')) + '</div>');
+      u.arbeiten.forEach(a => { const art = SL.ARBEIT_ARTEN[a.art] || SL.ARBEIT_ARTEN.arbeit; z.push('<div class="sk-zeile">' + art.icon + ' ' + escapeHtml((a.fach ? a.fach + ' – ' : '') + art.label) + ' ' + tt(a.datum) + ' (' + dt(a.datum) + ')</div>'); });
+      u.termine.forEach(t => z.push('<div class="sk-zeile">' + escapeHtml((t.icon || '🏫') + ' ' + t.titel) + ' – ' + tt(t.datum) + (t.zeit ? ' ' + escapeHtml(t.zeit) : '') + '</div>'));
+      const offen = u.spaeter.filter(t => t.typ === 'brief' || t.typ === 'material').length;
+      if (offen) z.push('<div class="sk-zeile">✉️ ' + offen + ' Brief/Material offen</div>');
+      zeilen.push('<div class="sk-kind"><div class="sk-name"><span class="kind-punkt" style="background:' + escapeHtml(p.farbe || '#7d6339') + '">' + escapeHtml((p.label || '?').charAt(0)) + '</span>' + escapeHtml(p.label) + ' <small>' + (u.modus === 'kita' ? '🧸 Kita' : '🎒 Schule') + '</small></div>' +
+        (z.length ? z.join('') : '<div class="sk-zeile" style="color:var(--bark)">✓ Nichts offen</div>') + '</div>');
+    });
+    kachel.style.display = zeilen.length ? '' : 'none';
+    document.getElementById('schuleInfo').innerHTML = zeilen.join('');
+  }
+  document.getElementById('kachelSchule').addEventListener('click', () => navigiere('kinder'));
   function renderKinder() {
     const kachel = document.getElementById('kachelKinder');
     const kinderIds = ((laden('kinder_einstellungen', {}) || {}).kinder || []);
@@ -2774,7 +2819,7 @@
   window.homeAllesRendern = function () {
     begruessungAktualisieren(); ansichtSchalterRendern();
     renderHeuteZeile(); renderTermine(); renderDemnaechst(); renderEinkauf(); renderSport(); renderKochenHeute(); renderHaushalt();
-    renderFinanzen(); renderKinder(); renderGaming(); renderFavoriten(); renderDieseWoche(); renderGartenTiere(); renderSaison(); renderNotfall();
+    renderFinanzen(); renderSchule(); renderKinder(); renderGaming(); renderFavoriten(); renderDieseWoche(); renderGartenTiere(); renderSaison(); renderNotfall();
   };
   let liveTimer = null;
   function liveNeuZeichnen() { clearTimeout(liveTimer); liveTimer = setTimeout(() => { try { window.homeAllesRendern(); } catch (e) { console.warn('Übersicht: Neuzeichnen', e); } }, 300); }
@@ -2833,6 +2878,7 @@
   renderKinder();
   renderGaming();
   renderFavoriten();
+  renderSchule();
   renderEinkauf();
   renderHeuteZeile();
   renderSport();
