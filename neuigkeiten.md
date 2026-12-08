@@ -1,6 +1,16 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-08 | 🧮 Anbaurechner im Garten
+Unter 📅 Planen & Ernten → **Anbaurechner**: Wie viel von welchem Gemüse braucht euer Haushalt?
+- Erwachsene und Kinder einstellen (Kinder zählen halb). Je Gemüse wählt ihr ein Ziel: 🥗 Naschen, 🍅 Saison oder 🫙 Vorrat
+- Ergebnis für über 40 Gemüse, Kräuter und Beeren: Anzahl Pflanzen bzw. Reihenmeter, Fläche in m², erwartete Ernte in kg und Erntezeitraum, dazu Saatgut oder Jungpflanze und wie anspruchsvoll der Anbau ist
+- **🔁 Folgesaaten** z. B. für Salat, Radieschen und Bohnen: gestaffelt säen, damit nicht alles auf einmal reif wird
+- **📏 Abgleich mit euren Beeten:** braucht ihr mehr Platz als da ist, zeigt der Rechner, was am meisten Fläche kostet und was in Kübel passt
+- **🧒 Kinder-Naschbeet** per Schalter
+- Übernehmen mit einem Tipp: in den **Plan für nächstes Jahr** (dort mit 🧮 markiert), **Saatgut und Jungpflanzen auf die Einkaufsliste**, **Folgesaaten als Erinnerung in den Kalender**
+- Alle Werte sind Richtwerte aus Gartenratgebern; die echte Ernte schwankt um etwa ±30 %
+
 ## 2026-12-03 | 🎒 Schule & Kita in der Kinderecke
 - **Schulkind oder Kita-Kind:** unter 🧒 Kinderecke → ⚙️ → „🎒 Schule & Kita einstellen“ wählbar. Kita-Kinder bekommen eine schlanke Karte ohne Hausaufgaben und Arbeiten
 - **＋ Eintragen** in der Schul-/Kita-Karte: ✏️ Hausaufgabe, 📝 Klassenarbeit, ✍️ Test, 🎤 Referat, 🧺 Mitbringen, 📅 Termin, 🔁 Wiederholen, ✉️ Elternbrief. Fürs Datum gibt es Schnellwahl wie „morgen“ oder „nächstes Englisch (Fr.)“ laut Stundenplan

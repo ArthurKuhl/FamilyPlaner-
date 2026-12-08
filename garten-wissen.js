@@ -2534,8 +2534,9 @@ function jahresplanBeet(bed, ziel, lieblinge, saatSet) {
       const z = zehrerVon(p.name), fam = getFamily(p.name);
       if (fam && gesperrt[fam]) return null;
       if (zielStufe && z && z !== zielStufe) return null;
-      let punkte = (lieblinge[p.name] || 0) * 3 + (saatSet.has(p.name) ? 4 : 0) + (z === zielStufe ? 2 : 0) + (SOWING[p.name] ? 1 : 0);
-      return { name: p.name, sym: p.sym, punkte, saat: saatSet.has(p.name), oft: (lieblinge[p.name] || 0) >= 2, z };
+      const anbau = typeof anbauNamen === 'function' && anbauNamen().has(p.name);
+      let punkte = (lieblinge[p.name] || 0) * 3 + (saatSet.has(p.name) ? 4 : 0) + (z === zielStufe ? 2 : 0) + (SOWING[p.name] ? 1 : 0) + (anbau ? 6 : 0);
+      return { name: p.name, sym: p.sym, punkte, saat: saatSet.has(p.name), oft: (lieblinge[p.name] || 0) >= 2, z, anbau };
     }).filter(Boolean).sort((a, b) => b.punkte - a.punkte || a.name.localeCompare(b.name, 'de')).slice(0, 10);
   return { vorjahr, dauer, gesperrt, vorStufe, zielStufe, kandidaten };
 }
@@ -2571,6 +2572,7 @@ function jahresplanRendern() {
   const vorgemerkt = beete.reduce((n, b) => n + (b.jahresplan && b.jahresplan.jahr === ziel ? b.jahresplan.pflanzen.length : 0), 0);
   let html = `<h2 style="margin-bottom:4px">🗺️ Plan für ${ziel}</h2>
     <p style="font-size:0.78rem;color:var(--bark);margin-bottom:6px">Vorschläge je Beet nach Fruchtfolge (keine Pflanzenfamilie innerhalb von ${FRUCHTFOLGE_WARNING_YEARS} Jahren) und Zehrer-Folge: Stark- → Mittel- → Schwachzehrer → Gründüngung/Kompost. Bevorzugt Pflanzen, die ihr schon angebaut habt oder als Saatgut da habt. Antippen merkt sie vor.</p>
+    ${(() => { try { const ab = anbauNamen(); if (!ab.size) return ''; const verteilt = new Set(); beete.forEach(b => { if (b.jahresplan && b.jahresplan.jahr === ziel) b.jahresplan.pflanzen.forEach(n => verteilt.add(n)); }); const offen = [...ab].filter(n => !verteilt.has(n)); return '<div class="jp-summe">🧮 Aus dem Anbaurechner: ' + ab.size + ' Gemüse' + (offen.length ? ' – noch keinem Beet zugeordnet: ' + offen.map(escapeHtml).join(', ') : ' – alle verteilt ✓') + '</div>'; } catch (e) { return ''; } })()}
     <div class="jp-summe">${vorgemerkt ? '📌 ' + vorgemerkt + ' Pflanze(n) für ' + ziel + ' vorgemerkt – sie erscheinen auch in der Monatsvorschau (Push).' : 'Noch nichts vorgemerkt.'}</div>`;
   if (!beete.length) html += '<div class="empty-state">Noch keine Beete angelegt.</div>';
   beete.forEach(bed => {
@@ -2590,13 +2592,13 @@ function jahresplanRendern() {
         <div class="bed-zeile">🔄 Dauerkultur (${[...new Set(a.dauer.map(p => p.name))].map(escapeHtml).join(', ')}) – hier ist kein Fruchtwechsel nötig.</div></div>`;
       return;
     }
-    const chips = a.kandidaten.map(k => `<button type="button" class="jp-chip${plan.includes(k.name) ? ' an' : ''}" onclick="jahresplanUmschalten('${bed.id}', ${jsAttrStr(k.name).replace(/"/g, '&quot;')})">${k.sym} ${escapeHtml(k.name)}${k.saat ? ' 🌰' : ''}${k.oft ? ' ⭐' : ''}</button>`).join('');
+    const chips = a.kandidaten.map(k => `<button type="button" class="jp-chip${plan.includes(k.name) ? ' an' : ''}" onclick="jahresplanUmschalten('${bed.id}', ${jsAttrStr(k.name).replace(/"/g, '&quot;')})">${k.sym} ${escapeHtml(k.name)}${k.anbau ? ' 🧮' : ''}${k.saat ? ' 🌰' : ''}${k.oft ? ' ⭐' : ''}</button>`).join('');
     const extra = plan.filter(n => !a.kandidaten.some(k => k.name === n)).map(n => `<button type="button" class="jp-chip an" onclick="jahresplanUmschalten('${bed.id}', ${jsAttrStr(n).replace(/"/g, '&quot;')})">${escapeHtml(n)}</button>`).join('');
     html += `<div class="jp-beet" style="border-left-color:${bed.color || '#7a9e72'}">
       <div class="jp-kopf">${escapeHtml(bed.name || 'Beet')}${plan.length ? ` <span class="jp-tag an">📌 ${plan.length}</span>` : ''}</div>${info}
       <div class="jp-chips">${chips}${extra}</div></div>`;
   });
-  html += `<div class="lex-hinweis">🌰 = Saatgut vorhanden · ⭐ = habt ihr schon öfter angebaut · Zehrer-Stufen und Familien aus dem Pflanzenlexikon</div>`;
+  html += `<div class="lex-hinweis">🧮 = aus dem Anbaurechner · 🌰 = Saatgut vorhanden · ⭐ = habt ihr schon öfter angebaut · Zehrer-Stufen und Familien aus dem Pflanzenlexikon</div>`;
   box.innerHTML = html;
 }
 
@@ -2814,6 +2816,7 @@ function hubRendern(bereich) {
         ${hubKachel('🌾', 'Jetzt pflanzen & ernten', 'Was in diesem Monat dran ist', 'openNowOverview()')}
         ${hubKachel('🔄', 'Fruchtfolge', 'Was stand in welchem Beet – Anbau-Historie', 'openRotationTimeline()')}
         ${hubKachel('🩺', 'Garten-Check', 'Wie gut passen Beete, Standort und Natur? Note mit Tipps', "showView('gartencheck')", (() => { try { const c = gartenCheck(); return c.gesamt !== null ? { text: c.gesamt + ' Punkte', ruhig: c.gesamt >= 70 } : null; } catch (e) { return null; } })())}
+        ${hubKachel('🧮', 'Anbaurechner', 'Wie viel Gemüse für euren Haushalt? Pflanzen, Fläche, Ernte und Folgesaaten', "showView('anbau')", (() => { try { const n = anbauNamen().size; return n ? { text: n + ' Gemüse', ruhig: true } : null; } catch (e) { return null; } })())}
         ${hubKachel('🗺️', 'Plan für ' + jahresplanZieljahr(), 'Was kommt in welches Beet? Vorschläge nach Fruchtfolge', 'jahresplanOeffnen()', (() => { const n = getCurrentBeds().reduce((s, b) => s + (b.jahresplan && b.jahresplan.jahr === jahresplanZieljahr() ? b.jahresplan.pflanzen.length : 0), 0); return n ? { text: n + ' vorgemerkt', ruhig: true } : ([8, 9, 10, 11, 0, 1, 2].includes(new Date().getMonth()) ? { text: 'jetzt planen' } : null); })())}
       </div>
       <div class="hub-titel">Drinnen &amp; Balkon</div><div class="hub-grid">
