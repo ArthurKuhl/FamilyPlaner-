@@ -1048,6 +1048,17 @@ const STAUDEN = [
     bodenText: 'Nährstoffreich, feucht', pflege: 'Mehrmals im Jahr abschneiden – die Blätter sind super Mulch und Jauche', besonderheit: 'Hummeln lieben die Glöckchen. Tiefe Pfahlwurzel – einmal gepflanzt, bleibt er.' },
   { name: 'Rasen-Schmiele', sym: '🌾', latein: 'Deschampsia cespitosa', hoehe: 80, abstand: 40, bluete: [6, 8], farbe: '#b8a86a', licht: 'SH', wasser: 'v', boden: ['feucht', 'normal'], heimisch: true, gras: true,
     bodenText: 'Frisch bis feucht', pflege: 'Im Frühjahr zurückschneiden', besonderheit: 'Feine, schimmernde Blütenschleier im Gegenlicht.' },
+  // ---- v521: Öko-Wert-Ergänzungen ----
+  { name: 'Sauerampfer', sym: '🌿', latein: 'Rumex acetosa', hoehe: 60, abstand: 25, bluete: [5, 7], farbe: '#b0563a', licht: 'S', wasser: 'm', boden: ['normal', 'feucht'], heimisch: true,
+    bodenText: 'Frisch, nährstoffreich, gern etwas sauer', pflege: 'Blütenstände früh abschneiden, wenn du die Blätter ernten willst – oder für die Falter stehen lassen', besonderheit: 'Windblütig, aber Raupenfutter für Kleinen Feuerfalter und Dukatenfalter. Junge Blätter essbar (in Maßen – Oxalsäure).' },
+  { name: 'Kartäuser-Nelke', sym: '🌸', latein: 'Dianthus carthusianorum', hoehe: 40, abstand: 20, bluete: [6, 9], farbe: '#c8286e', licht: 'V', wasser: 'w', boden: ['trocken'], heimisch: true,
+    bodenText: 'Mager, kalkhaltig, sandig-steinig', pflege: 'Nicht düngen; Samen ausreifen lassen, sie sät sich mäßig aus', besonderheit: 'Heimische Wildnelke – die tiefen Blüten sind Tankstelle für Tagfalter wie Schwalbenschwanz und Widderchen.' },
+  { name: 'Bartnelke', sym: '🌸', latein: 'Dianthus barbatus', hoehe: 45, abstand: 25, bluete: [6, 7], farbe: '#d23c6a', licht: 'S', wasser: 'm', boden: ['normal', 'trocken'], heimisch: false,
+    bodenText: 'Durchlässig, normal, gern kalkhaltig', pflege: 'Zweijährig: im Sommer säen, blüht im Folgejahr. Samen ausfallen lassen', besonderheit: 'Ungefüllte Sorten werden von Faltern besucht – gefüllte kaum.' },
+  { name: 'Schneeheide', sym: '🌸', latein: 'Erica carnea', hoehe: 25, abstand: 35, bluete: [1, 4], farbe: '#d65a9a', licht: 'S', wasser: 'm', boden: ['normal', 'trocken'], heimisch: false,
+    bodenText: 'Durchlässig, verträgt Kalk (anders als Besenheide)', pflege: 'Nach der Blüte leicht einkürzen, damit sie kompakt bleibt', besonderheit: 'Eine der ersten Bienenweiden des Jahres – Hummelköniginnen tanken hier im Februar/März.' },
+  { name: 'Blauschwingel', sym: '🌾', latein: 'Festuca glauca', hoehe: 25, abstand: 25, bluete: [6, 7], farbe: '#8aa8b8', licht: 'V', wasser: 'w', boden: ['trocken'], heimisch: false, gras: true,
+    bodenText: 'Sehr durchlässig, mager, steinig', pflege: 'Alle 3–4 Jahre teilen, sonst vergreist er in der Mitte', besonderheit: 'Windblütiges Ziergras – für Insekten fast ohne Nutzen. Ökologisch besser: heimischer Schafschwingel (Festuca ovina).' },
 ];
 const BLUETEZEIT = {};
 const BLUEH_FARBEN = {}; // Blütenfarbe für Pflanzen ohne STAUDEN_INFO
@@ -1882,3 +1893,153 @@ const HEILKRAEUTER = [
   { name: 'Echter Thymian', icon: '🌿', erkennung: 'Winzige, ovale Blätter an holzigen Trieben, kriechender bis aufrechter Wuchs, würziger Duft.', sammelzeit: 'Vor und während der Blüte, Mai bis August.', verwendung: 'Traditionell als Tee oder Gewürz bei Erkältungsbeschwerden/Husten.', verwechslung: 'Zahlreiche Thymian-Unterarten mit ähnlicher Wirkung, kaum gefährliche Verwechslungspartner.' },
   { name: 'Wermut', icon: '🌿', erkennung: 'Silbrig-graue, fein gefiederte, filzig behaarte Blätter, kleine gelbliche Kugelblüten, sehr bitterer Geschmack und intensiver Geruch.', sammelzeit: 'Blätter vor der Blüte, Sommer.', verwendung: 'Traditionell als sehr bitterer Tee/Magenbitter im Zusammenhang mit der Verdauung fettreicher Speisen bekannt.', verwechslung: '⚠️ Enthält Thujon, das in größeren Mengen oder bei dauerhaftem Konsum nervenschädigend wirken kann – nur sparsam und nicht dauerhaft verwenden, in der Schwangerschaft meiden.' },
 ];
+
+// ==================== 🐝 ÖKOLOGISCHER WERT (v521) ====================
+// Richtwerte für Südwestdeutschland (Baden-Württemberg, Weinbauklima ~ Zone 7b).
+// w = Öko-Wert 1–5 · g = Wert bei gefüllter Blüte (nur wo die Blütenform den Unterschied macht)
+// b = Bienen/Hummeln (Nektar & Pollen) 0–3 · f = Schmetterlinge & Raupenfutter 0–3 · v = Vögel (Futter, Nistplatz) 0–3
+// h = heimisch: 'ja' | 'teils' (Wildform/einzelne Arten heimisch) | 'nein' · tx = kurze Begründung · alt = ökologisch bessere Alternative
+// Pflanzen ohne Eintrag werden aus heimisch/Blütezeit/Tierlexikon geschätzt (in der App als „geschätzt“ markiert).
+
+// --- Heimische Gehölze ---
+PLANTS.push(
+  { sym: '🌳', name: 'Faulbaum', cat: 'Blumen', perennial: true, gehoelz: true },
+  { sym: '🌲', name: 'Eibe', cat: 'Blumen', perennial: true, gehoelz: true },
+  { sym: '🌹', name: 'Hundsrose', cat: 'Obst', perennial: true, gehoelz: true },
+);
+Object.assign(SPACING, { 'Faulbaum': 150, 'Eibe': 80, 'Hundsrose': 150 });
+Object.assign(PFLANZEN_BEDINGUNGEN, {
+  'Faulbaum': ['SH', 'm', 'W', 'Frisch bis feucht, gern etwas sauer – kommt aber mit fast jedem Gartenboden zurecht', 'Sonne bis Halbschatten, völlig winterhart · heimische Wildpflanze', 'Beeren giftig – mit kleinen Kindern nicht direkt an den Spielbereich pflanzen'],
+  'Eibe': ['HS', 'm', 'W', 'Frisch, gern kalkhaltig; keine Staunässe', 'Sonne bis tiefer Schatten, sehr schnittverträglich · heimische Wildpflanze', 'Sehr giftig (außer dem roten Samenmantel) – nicht in Kinderreichweite'],
+  'Hundsrose': ['S', 'w', 'W', 'Anspruchslos, auch mager und kalkhaltig', 'Sonnig, windfest, völlig winterhart · heimische Wildpflanze', 'Nur alle paar Jahre alte Triebe bodennah auslichten – Hagebutten nicht abschneiden'],
+});
+Object.assign(PLANT_STECKBRIEFE, {
+  'Faulbaum': { standort: 'Sonne bis Halbschatten', boden: 'Frisch bis feucht, anspruchslos', aussaat: 'Pflanzen Oktober–März (wurzelnackt) oder ganzjährig im Container', ernte: '–', pflege: 'Kaum Schnitt nötig; wächst locker 2–4 m hoch', besonderheit: 'DIE Raupenpflanze des Zitronenfalters. Blüht unscheinbar, aber von Mai bis September – Bienen lieben das. Beeren (giftig für Menschen) fressen Drosseln.' },
+  'Eibe': { standort: 'Sonne bis tiefer Schatten', boden: 'Frisch, gern kalkhaltig', aussaat: 'Pflanzen im Frühherbst oder Frühjahr', ernte: '–', pflege: 'Sehr schnittverträglich – ideal als dichte Hecke', besonderheit: 'Immergrünes Nist- und Wintergehölz. Amseln und Drosseln fressen den roten Samenmantel. Nadeln und Samen sind sehr giftig.' },
+  'Hundsrose': { standort: 'Sonnig', boden: 'Anspruchslos, auch mager', aussaat: 'Pflanzen Oktober–März', ernte: 'Hagebutten Sept.–Nov. (nach dem ersten Frost süßer)', pflege: 'Alle paar Jahre auslichten', besonderheit: 'Ungefüllte Blüten voller Pollen, Hagebutten für Vögel bis in den Winter – über 100 Insektenarten leben an Wildrosen.' },
+});
+Object.assign(BLUETEZEIT, { 'Faulbaum': [5, 9], 'Hundsrose': [6, 6], 'Fetthenne': BLUETEZEIT['Fetthenne'] || [8, 10] });
+Object.assign(BLUEH_FARBEN, { 'Faulbaum': '#e8ead0', 'Hundsrose': '#f5c6d4' });
+Object.assign(RUECKSCHNITT, {
+  'Faulbaum': { monate: [11, 2], hinweis: 'Nur bei Bedarf auslichten – nicht zur Flugzeit der Zitronenfalter-Raupen (Mai–Juli) schneiden.' },
+  'Eibe': { monate: [6, 8], hinweis: 'Hecke im Sommer schneiden (nach der Brutzeit prüfen, ob Nester drin sind).' },
+  'Hundsrose': { monate: [2, 3], hinweis: 'Alle 3–4 Jahre die ältesten Triebe bodennah entfernen; Hagebutten hängen lassen.' },
+});
+Object.assign(CARE_INFO, {
+  'Faulbaum': { waterDays: 7, fertilizeDays: 0, harvestDays: 0 },
+  'Eibe': { waterDays: 7, fertilizeDays: 0, harvestDays: 0 },
+  'Hundsrose': { waterDays: 7, fertilizeDays: 0, harvestDays: 0 },
+});
+Object.assign(PFLANZEN_BEDINGUNGEN_ALIAS, { 'heckenrose': 'Hundsrose', 'wildrose': 'Hundsrose', 'hagebutte': 'Hundsrose', 'taxus': 'Eibe', 'karthäusernelke': 'Kartäuser-Nelke', 'kartäusernelke': 'Kartäuser-Nelke', 'erica': 'Schneeheide', 'winterheide': 'Schneeheide', 'ampfer': 'Sauerampfer', 'garten-eibisch': 'Hibiskus', 'eibisch': 'Hibiskus', 'sedum': 'Fetthenne' });
+
+const OEKO_WERT = {
+  // aus der Frage vom Dezember 2026
+  'Faulbaum': { w: 5, b: 3, f: 3, v: 2, h: 'ja', tx: 'Raupenpflanze des Zitronenfalters, blüht Mai–September für Bienen, Beeren für Drosseln.' },
+  'Schafgarbe': { w: 5, b: 3, f: 2, v: 1, h: 'ja', tx: 'Flache Blütenteller für Wildbienen, Schwebfliegen und Käfer; Futter für viele Nachtfalter-Raupen.' },
+  'Sauerampfer': { w: 4, b: 0, f: 3, v: 1, h: 'ja', tx: 'Windblütig, aber Raupenfutter für Kleinen Feuerfalter und Dukatenfalter; Samen für Vögel.' },
+  'Fetthenne': { w: 4, b: 3, f: 2, v: 0, h: 'teils', tx: 'Wichtige Spätsommer-Tankstelle (Aug–Okt) für Tagpfauenauge, Admiral und Bienen.' },
+  'Eibe': { w: 3, b: 1, f: 0, v: 3, h: 'ja', tx: 'Dichtes, immergrünes Nist- und Wintergehölz; Drosseln fressen den roten Samenmantel. Windbestäubt.' },
+  'Rose': { w: 4, g: 1, b: 2, f: 1, v: 2, h: 'teils', tx: 'Ungefüllt: Pollen für Bienen und Hagebutten für Vögel. Gefüllte Edel- und Beetrosen bieten fast nichts.', alt: 'Hundsrose' },
+  'Hundsrose': { w: 5, b: 3, f: 2, v: 3, h: 'ja', tx: 'Pollenreiche Blüten, Hagebutten bis in den Winter, über 100 Insektenarten leben an Wildrosen.' },
+  'Kartäuser-Nelke': { w: 4, b: 1, f: 3, v: 0, h: 'ja', tx: 'Heimische Wildnelke – Nektar für Tagfalter mit langem Rüssel.' },
+  'Bartnelke': { w: 3, g: 1, b: 1, f: 2, v: 0, h: 'nein', tx: 'Ungefüllt von Faltern besucht, gefüllte Sorten kaum.', alt: 'Kartäuser-Nelke' },
+  'Gartennelke': { w: 2, g: 1, b: 1, f: 1, v: 0, h: 'nein', tx: 'Gefüllte Gartennelken bieten kaum Nektar.', alt: 'Kartäuser-Nelke' },
+  'Grasnelke': { w: 3, b: 2, f: 2, v: 0, h: 'teils', tx: 'Lange Blütezeit, gern von Bienen und kleinen Faltern besucht.' },
+  'Schneeheide': { w: 3, b: 3, f: 0, v: 0, h: 'nein', tx: 'Nicht heimisch (Alpen), aber eine der ersten Futterquellen (Jan–Apr) für Hummelköniginnen.' },
+  'Strandflieder': { w: 3, b: 3, f: 2, v: 0, h: 'nein', tx: 'Staudiger Strandflieder wird gut von Bienen und Faltern besucht; Herkunft Küste/Steppe.' },
+  'Hibiskus': { w: 2, g: 1, b: 2, f: 0, v: 0, h: 'nein', tx: 'Ungefüllte Sorten bieten im Spätsommer Pollen und Nektar, gefüllte fast nichts.', alt: 'Moschus-Malve' },
+  'Löwenmäulchen': { w: 2, b: 2, f: 0, v: 0, h: 'nein', tx: 'Nur kräftige Hummeln können die Blüte öffnen – für andere Insekten wenig Nutzen.', alt: 'Echtes Leinkraut' },
+  'Blauschwingel': { w: 1, b: 0, f: 1, v: 0, h: 'nein', tx: 'Windblütiges Ziergras – für Insekten fast ohne Nutzen, höchstens als Versteck.', alt: 'Schafschwingel' },
+  // Blumen
+  'Sonnenblume': { w: 4, g: 1, b: 3, f: 1, v: 3, h: 'nein', tx: 'Pollen und Nektar im Hochsommer, Samen für Meisen und Stieglitze. Pollenlose Schnittsorten meiden.' },
+  'Margerite': { w: 4, b: 3, f: 1, v: 0, h: 'ja', tx: 'Heimische Wiesenblume, Landeplatz für viele Insekten.' },
+  'Kornblume': { w: 4, b: 3, f: 1, v: 1, h: 'ja', tx: 'Reichlich Nektar, Samen für Stieglitze.' },
+  'Klatschmohn': { w: 4, b: 3, f: 0, v: 1, h: 'ja', tx: 'Kein Nektar, aber sehr viel Pollen – Hummeln und Wildbienen lieben ihn.' },
+  'Dahlie': { w: 3, g: 1, b: 3, f: 1, v: 0, h: 'nein', tx: 'Ungefüllte Dahlien sind im Spätsommer Bienenmagnete, gefüllte bieten nichts.' },
+  'Ringelblume': { w: 3, g: 2, b: 2, f: 1, v: 0, h: 'nein', tx: 'Lange Blüte bis in den Herbst, lockt Schwebfliegen ins Gemüsebeet.' },
+  'Zinnie': { w: 2, g: 1, b: 2, f: 2, v: 0, h: 'nein', tx: 'Ungefüllte Zinnien werden von Faltern besucht.' },
+  'Kapuzinerkresse': { w: 2, b: 1, f: 2, v: 0, h: 'nein', tx: 'Hummeln besuchen die Blüten; Raupenfutter für Kohlweißlinge.' },
+  'Stiefmütterchen': { w: 2, b: 1, f: 1, v: 0, h: 'teils', tx: 'Zuchtformen wenig wertvoll – das Wilde Stiefmütterchen ist heimisch.' },
+  'Pfingstrose': { w: 2, g: 1, b: 2, f: 0, v: 0, h: 'nein', tx: 'Ungefüllte Sorten haben viel Pollen, gefüllte kaum.' },
+  'Zierkirsche (Kirschblüte)': { w: 3, g: 1, b: 3, f: 0, v: 1, h: 'nein', tx: 'Ungefüllt eine frühe Bienenweide; die meisten Zierkirschen sind aber gefüllt.', alt: 'Vogelkirsche oder Felsenbirne' },
+  'Hortensie': { w: 1, b: 1, f: 0, v: 0, h: 'nein', tx: 'Die großen Ballblüten sind steril – kaum Nahrung.', alt: 'Rispenhortensie oder Wasserdost' },
+  'Studentenblume (Tagetes)': { w: 1, g: 1, b: 1, f: 0, v: 0, h: 'nein', tx: 'Meist gefüllt, kaum Nektar – nützlich eher gegen Nematoden im Boden.' },
+  'Geranie': { w: 1, b: 0, f: 0, v: 0, h: 'nein', tx: 'Balkon-Pelargonien bieten Insekten fast nichts.' },
+  'Petunie': { w: 1, b: 0, f: 1, v: 0, h: 'nein', tx: 'Höchstens nachts für Schwärmer interessant.' },
+  'Tulpe': { w: 1, b: 1, f: 0, v: 0, h: 'nein', tx: 'Etwas Pollen im Frühjahr, sonst wenig.', alt: 'Krokus oder Wildtulpe' },
+  'Narzisse': { w: 1, b: 0, f: 0, v: 0, h: 'nein', tx: 'Für Insekten kaum nutzbar.', alt: 'Krokus oder Traubenhyazinthe' },
+  // Kräuter
+  'Oregano': { w: 5, b: 3, f: 3, v: 0, h: 'ja', tx: 'Heimischer Dost – einer der besten Schmetterlingsmagnete.' },
+  'Thymian': { w: 4, b: 3, f: 2, v: 0, h: 'teils', tx: 'Bienen- und Falterweide; der Sand-/Feldthymian ist heimisch.' },
+  'Lavendel': { w: 4, b: 3, f: 2, v: 0, h: 'nein', tx: 'Nicht heimisch, aber Hummeln, Wollbienen und Falter fliegen darauf.' },
+  'Salbei': { w: 4, b: 3, f: 1, v: 0, h: 'nein', tx: 'Hummelpflanze; der Wiesen-Salbei ist die heimische Verwandte.' },
+  'Borretsch': { w: 4, b: 3, f: 0, v: 0, h: 'nein', tx: 'Füllt sich ständig mit Nektar nach – Dauerbuffet für Hummeln.' },
+  'Schnittlauch': { w: 3, b: 3, f: 1, v: 0, h: 'teils', tx: 'Blüten stehen lassen – Wildbienen lieben sie.' },
+  'Minze': { w: 3, b: 2, f: 1, v: 0, h: 'teils', tx: 'Blühende Minze zieht viele kleine Insekten an.' },
+  'Rosmarin': { w: 3, b: 3, f: 0, v: 0, h: 'nein', tx: 'Frühe Nahrung im März/April.' },
+  'Bohnenkraut': { w: 3, b: 3, f: 1, v: 0, h: 'nein', tx: 'Kleine Blüten, viel besucht.' },
+  'Majoran': { w: 3, b: 3, f: 1, v: 0, h: 'nein', tx: 'Blüht er, kommen Bienen und Falter.' },
+  'Zitronenmelisse': { w: 3, b: 3, f: 0, v: 0, h: 'nein', tx: 'Der Name „Melisse“ kommt von Biene – gute Nektarpflanze.' },
+  'Dill': { w: 3, b: 2, f: 3, v: 0, h: 'nein', tx: 'Raupenfutter für den Schwalbenschwanz, Dolden für Schwebfliegen.' },
+  'Fenchel': { w: 3, b: 2, f: 3, v: 0, h: 'nein', tx: 'Raupenfutter für den Schwalbenschwanz, Dolden für Schwebfliegen.' },
+  'Petersilie': { w: 2, b: 1, f: 2, v: 0, h: 'nein', tx: 'Schwalbenschwanz-Raupen fressen daran.' },
+  'Karotte': { w: 2, b: 1, f: 2, v: 0, h: 'teils', tx: 'Raupenfutter für den Schwalbenschwanz; blühend sehr wertvoll (Wilde Möhre).' },
+  'Basilikum': { w: 1, b: 1, f: 0, v: 0, h: 'nein', tx: 'Wird meist vor der Blüte geerntet.' },
+  // Obst & Beeren
+  'Weißdorn': { w: 5, b: 3, f: 2, v: 3, h: 'ja', tx: 'Blüte für Bienen, Beeren für Vögel, dornig-sicherer Nistplatz.' },
+  'Schlehe': { w: 5, b: 3, f: 3, v: 3, h: 'ja', tx: 'Frühe Blüte, Raupenfutter für viele Falter, dichter Nistplatz.' },
+  'Brombeere': { w: 5, b: 3, f: 2, v: 3, h: 'ja', tx: 'Lange Blüte, Beeren für Vögel, Überwinterungsplatz für Falter.' },
+  'Himbeere': { w: 4, b: 3, f: 1, v: 2, h: 'ja', tx: 'Viel Nektar für Hummeln und Wildbienen.' },
+  'Apfelbaum': { w: 4, b: 3, f: 1, v: 2, h: 'teils', tx: 'Frühjahrsblüte, Fallobst für Vögel und Igel.' },
+  'Birnbaum': { w: 4, b: 3, f: 1, v: 2, h: 'teils', tx: 'Frühjahrsblüte, Fallobst.' },
+  'Kirschbaum': { w: 4, b: 3, f: 1, v: 3, h: 'teils', tx: 'Frühe Blüte, Kirschen für Stare und Amseln.' },
+  'Pflaumenbaum': { w: 4, b: 3, f: 1, v: 2, h: 'teils', tx: 'Frühe Blüte, Fallobst für Falter im Herbst.' },
+  'Zwetschge': { w: 4, b: 3, f: 1, v: 2, h: 'teils', tx: 'Frühe Blüte, Fallobst für Falter im Herbst.' },
+  'Mirabelle': { w: 4, b: 3, f: 1, v: 2, h: 'teils', tx: 'Frühe Blüte, Fallobst.' },
+  'Felsenbirne': { w: 4, b: 3, f: 1, v: 3, h: 'teils', tx: 'Frühe Blüte und Beeren für Vögel; die Gewöhnliche Felsenbirne ist heimisch.' },
+  'Johannisbeere': { w: 3, b: 2, f: 1, v: 2, h: 'teils', tx: 'Frühe Blüte für Hummeln, Beeren für Vögel.' },
+  'Stachelbeere': { w: 3, b: 2, f: 1, v: 1, h: 'ja', tx: 'Frühe Blüte für Hummeln.' },
+  'Heidelbeere': { w: 3, b: 2, f: 1, v: 2, h: 'teils', tx: 'Glockenblüten für Hummeln; Kulturheidelbeeren stammen aus Nordamerika.' },
+  'Erdbeere': { w: 2, b: 2, f: 0, v: 1, h: 'teils', tx: 'Etwas Pollen und Nektar im Mai/Juni.' },
+  'Japanische Quitte': { w: 2, b: 2, f: 0, v: 1, h: 'nein', tx: 'Frühe Blüte für Hummeln.' },
+  'Feige': { w: 1, b: 0, f: 0, v: 1, h: 'nein', tx: 'Bei uns ohne Bestäuber – kaum ökologischer Nutzen.' },
+  'Granatapfel': { w: 1, b: 1, f: 0, v: 0, h: 'nein', tx: 'Kübelpflanze ohne nennenswerten Nutzen für heimische Tiere.' },
+  // Gemüse (blühend)
+  'Zucchini': { w: 2, b: 2, f: 0, v: 0, h: 'nein', tx: 'Große Blüten, früh am Morgen voller Hummeln.' },
+  'Kürbis': { w: 2, b: 2, f: 0, v: 0, h: 'nein', tx: 'Große Blüten, früh am Morgen voller Hummeln.' },
+  'Bohnen': { w: 2, b: 2, f: 0, v: 0, h: 'nein', tx: 'Hummeln besuchen die Blüten.' },
+  'Artischocke': { w: 3, b: 3, f: 1, v: 1, h: 'nein', tx: 'Einige Köpfe aufblühen lassen – Hummelmagnet.' },
+};
+// Namen, die über Teile auf einen Eintrag passen (z. B. „Rose 'Gloria Dei'“ → Rose)
+const OEKO_ALIAS = [
+  [/kartäuser|karthäuser|heidenelke|karthäusernelke/, 'Kartäuser-Nelke'], [/bartnelke/, 'Bartnelke'], [/grasnelke/, 'Grasnelke'], [/nelke/, 'Gartennelke'],
+  [/hundsrose|heckenrose|wildrose|hagebutte|bibernellrose|weinrose/, 'Hundsrose'], [/^((edel|beet|kletter|strauch|zwerg|bodendecker|englische|duft)[- ]?)?rosen?\b/, 'Rose'],
+  [/eibe|taxus/, 'Eibe'], [/faulbaum|frangula/, 'Faulbaum'], [/schneeheide|winterheide|erica/, 'Schneeheide'],
+  [/sauerampfer|ampfer/, 'Sauerampfer'], [/fetthenne|sedum|mauerpfeffer/, 'Fetthenne'], [/schafgarbe|achillea/, 'Schafgarbe'],
+  [/blauschwingel/, 'Blauschwingel'], [/strandflieder|limonium/, 'Strandflieder'], [/hibiskus|eibisch/, 'Hibiskus'], [/löwenm[aä]ul/, 'Löwenmäulchen'],
+];
+
+// Tierlexikon: Futterpflanzen ergänzen
+(function oekoTiereErgaenzen() {
+  const add = (id, namen) => { const t = TIERE.find(x => x.id === id); if (t) namen.forEach(n => { if (!t.pflanzen.includes(n)) t.pflanzen.push(n); }); };
+  add('amsel', ['Eibe', 'Faulbaum', 'Hundsrose']);
+  add('rotkehlchen', ['Eibe']);
+  add('zitronenfalter', ['Faulbaum']);
+  add('honigbiene', ['Faulbaum', 'Schneeheide']);
+  add('erdhummel', ['Schneeheide']);
+  add('gartenhummel', ['Löwenmäulchen']);
+  add('blattschneiderbiene', ['Hundsrose']);
+  add('taubenschwaenzchen', ['Kartäuser-Nelke']);
+  add('schwalbenschwanz', ['Kartäuser-Nelke']);
+  if (!TIERE.some(t => t.id === 'feuerfalter')) {
+    const i = TIERE.findIndex(t => t.id === 'schwalbenschwanz');
+    TIERE.splice(i >= 0 ? i + 1 : TIERE.length, 0, { id: 'feuerfalter', icon: '🦋', name: 'Kleiner Feuerfalter', latein: 'Lycaena phlaeas', kat: 'falter', aufwand: 1, monate: [4, 5, 6, 7, 8, 9, 10],
+      kurz: 'Kleiner, kupferrot leuchtender Falter magerer, sonniger Stellen.',
+      wusstest: 'Die Männchen verteidigen einen Sitzplatz in der Sonne und jagen sogar viel größere Falter weg. Pro Jahr fliegen bis zu drei Generationen.',
+      nahrung: 'Raupen: Blätter von Sauerampfer und Kleinem Ampfer. Falter: Nektar von Schafgarbe, Thymian, Oregano, Flockenblumen und Kartäuser-Nelke.',
+      wohnung: 'Raupen überwintern am Boden an den Ampferpflanzen – deshalb nicht alles abmähen.',
+      pflanzen: ['Sauerampfer', 'Schafgarbe', 'Thymian', 'Oregano', 'Flockenblume'],
+      tun: ['Ein paar Sauerampfer-Pflanzen an einer sonnigen, mageren Stelle wachsen lassen', 'Eine Ecke der Wiese nur ein- bis zweimal im Jahr mähen'],
+      meiden: ['Ampfer flächig ausstechen oder spritzen'], projekte: ['bluehwiese', 'wildeEcke'] });
+  }
+})();

@@ -1,6 +1,14 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-11 | 🐝 Ökologischer Wert für Pflanzen
+- Jede Pflanze zeigt im Pflanzenpanel und im Lexikon ihren Öko-Wert (1–5 🐝) mit Aufschlüsselung: heimisch, Bienen, Falter/Raupen, Vögel – Richtwerte für Südwestdeutschland
+- Bei Rosen, Nelken, Hibiskus, Dahlien & Co. lässt sich „ungefüllt / gefüllt“ einstellen – der Wert passt sich an
+- „Wer profitiert?“ zeigt die passenden Tiere, schwache Pflanzen bekommen eine ökologisch bessere Alternative
+- Neu im Katalog: Faulbaum, Eibe, Hundsrose, Sauerampfer, Schneeheide, Kartäuser-Nelke, Bartnelke, Blauschwingel; im Tierlexikon der Kleine Feuerfalter
+- Karte: neue Ebene „🐝 Öko-Wert“ färbt die Pflanzen ein; Faulbaum zusätzlich in der Giftig-Ebene
+- Lexikon: Filter „🐝 Hoher Öko-Wert“; Garten-Check rechnet den Naturgarten-Wert jetzt mit dem Öko-Wert der Pflanzen
+
 ## 2026-12-08 | 🧮 Anbaurechner im Garten
 Unter 📅 Planen & Ernten → **Anbaurechner**: Wie viel von welchem Gemüse braucht euer Haushalt?
 - Erwachsene und Kinder einstellen (Kinder zählen halb). Je Gemüse wählt ihr ein Ziel: 🥗 Naschen, 🍅 Saison oder 🫙 Vorrat
