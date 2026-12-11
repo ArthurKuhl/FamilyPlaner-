@@ -20,7 +20,7 @@
 // ============================================================
 const { onSchedule } = require('firebase-functions/v2/scheduler');
 const { onRequest } = require('firebase-functions/v2/https');
-const { initializeApp } = require('firebase-admin/app');
+const { initializeApp, applicationDefault } = require('firebase-admin/app');
 const { getAuth } = require('firebase-admin/auth');
 const dns = require('node:dns').promises;
 const net = require('node:net');
@@ -750,12 +750,44 @@ async function bildAlsDaten(adresse) {
   } catch (e) { return ''; }
 }
 
+
+// ---------- 🌐 Übersetzen (Google Cloud Translation, einmalig „Cloud Translation API“ im Projekt aktivieren) ----------
+// Bis 500.000 Zeichen im Monat kostenlos – ein Rezept hat etwa 1.000–3.000.
+function wohlDeutsch(t) {
+  const w = String(t || '').toLowerCase().match(/\p{L}+/gu) || [];
+  if (w.length < 6) return true;
+  const de = w.filter(x => ['und', 'die', 'der', 'mit', 'den', 'das', 'in', 'zu', 'für', 'ein', 'eine', 'auf', 'bis', 'von', 'im', 'mehl', 'zucker', 'minuten'].includes(x)).length;
+  return de / w.length > 0.08 && !/[Ѐ-ӿ]/.test(t);
+}
+async function uebersetzen(text) {
+  if (!text || wohlDeutsch(text)) return { text, sprache: 'de' };
+  const { access_token: token } = await applicationDefault().getAccessToken();
+  const antwort = await fetch('https://translation.googleapis.com/language/translate/v2', {
+    method: 'POST', signal: AbortSignal.timeout(10000),
+    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'x-goog-user-project': process.env.GCLOUD_PROJECT || process.env.GCP_PROJECT || '' },
+    body: JSON.stringify({ q: text.slice(0, 6000), target: 'de', format: 'text' }),
+  });
+  const d = await antwort.json().catch(() => ({}));
+  if (!antwort.ok) throw new Error((d.error && d.error.message) || ('Übersetzung: ' + antwort.status));
+  const t = d.data && d.data.translations && d.data.translations[0];
+  return { text: t ? t.translatedText : text, sprache: (t && t.detectedSourceLanguage) || '' };
+}
+async function textUebersetzt(text) {
+  try { const u = await uebersetzen(text); return { text: u.text, original: u.sprache && u.sprache !== 'de' ? text : '', sprache: u.sprache }; }
+  catch (e) { console.warn('uebersetzen', e && e.message); return { text, original: '', sprache: '', uebersetzungFehler: /has not been used|disabled|PERMISSION_DENIED|403/i.test(String(e && e.message)) ? 'api' : 'fehler' }; }
+}
+
 exports.rezeptImport = onRequest({ region: 'europe-west3', memory: '256MiB', invoker: 'public', cors: true, maxInstances: 3, timeoutSeconds: 30 }, async (req, res) => {
   try {
     const kopf = req.get('Authorization') || '';
     if (!kopf.startsWith('Bearer ')) { res.status(401).json({ fehler: 'Nicht angemeldet' }); return; }
     await getAuth().verifyIdToken(kopf.slice(7));
   } catch (err) { res.status(401).json({ fehler: 'Anmeldung ungültig' }); return; }
+  // Nur übersetzen (eingefügter Text in einer anderen Sprache)
+  if (req.method === 'POST' && req.body && typeof req.body.text === 'string' && !req.body.url) {
+    res.json(Object.assign({ sozial: true, plattform: '' }, await textUebersetzt(req.body.text.slice(0, 6000))));
+    return;
+  }
   const adresse = String((req.method === 'POST' ? (req.body && req.body.url) : req.query.url) || '').trim();
   if (!/^https?:\/\//i.test(adresse) || adresse.length > 2000) { res.status(400).json({ fehler: 'Bitte einen Link mit https:// einfügen.' }); return; }
   try {
@@ -765,7 +797,8 @@ exports.rezeptImport = onRequest({ region: 'europe-west3', memory: '256MiB', inv
       const { url } = await sicherHolen(adresse, { nurUrl: true, ua: BROWSER_UA });
       plattform = plattformVon(new URL(url).hostname);
       const s = plattform === 'tiktok' ? await tiktokText(url) : await instagramText(url);
-      res.json({ sozial: true, plattform, text: s.text.slice(0, 6000), autor: s.autor.slice(0, 60), bildDaten: await bildAlsDaten(s.bild), quelle: url.split('?')[0] });
+      const ue = await textUebersetzt(s.text.slice(0, 6000));
+      res.json(Object.assign({ sozial: true, plattform, autor: s.autor.slice(0, 60), bildDaten: await bildAlsDaten(s.bild), quelle: url.split('?')[0] }, ue));
       return;
     }
     const { html, url } = await sicherHolen(adresse);
