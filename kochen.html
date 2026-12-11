@@ -2580,11 +2580,29 @@
     if (d.sozial && !nZ) {
       status.innerHTML = '💡 In der Beschreibung' + (von ? ' (' + escapeHtml(von) + ')' : '') + ' steht kein Rezept. Du kannst es trotzdem als <b>Rezept-Idee</b> speichern – mit Vorschaubild und „▶️ Video ansehen“ – und die Zutaten beim Anschauen ergänzen.';
     } else {
-      status.textContent = '✓ Übernommen' + (von ? ' von ' + von : '') + ' – ' + nZ + ' Zutaten, ' + nS + ' Schritte. Bitte kurz prüfen und speichern.';
+      status.textContent = '✓ Übernommen' + (von ? ' von ' + von : '') + ' – ' + nZ + ' Zutaten, ' + nS + ' Schritte.' + uebersetzHinweis(d) + ' Bitte kurz prüfen und speichern.';
     }
   }
-  function rezeptTextUebernehmen() {
-    const text = document.getElementById('fRezeptText').value;
+  const SPRACHEN = { ru: 'Russischen', uk: 'Ukrainischen', en: 'Englischen', kk: 'Kasachischen', tr: 'Türkischen', pl: 'Polnischen', it: 'Italienischen', fr: 'Französischen', es: 'Spanischen' };
+  function uebersetzHinweis(d) {
+    if (d && d.sprache && d.sprache !== 'de' && d.original) return ' 🌐 Aus dem ' + (SPRACHEN[d.sprache] || 'Original') + ' übersetzt.';
+    if (d && d.uebersetzungFehler === 'api') return ' ⚠ Übersetzung noch nicht eingerichtet (Cloud Translation API im Google-Cloud-Projekt aktivieren).';
+    return '';
+  }
+  async function rezeptTextUebernehmen() {
+    let text = document.getElementById('fRezeptText').value;
+    let ue = null;
+    if (window.RezeptText.hatKyrillisch(text) && window.PlanerSync && typeof firebase !== 'undefined' && navigator.onLine) {
+      const status = document.getElementById('linkImportStatus');
+      status.textContent = '⏳ Wird übersetzt …';
+      try {
+        await window.PlanerSync.authBereit();
+        const token = await firebase.auth().currentUser.getIdToken();
+        const antwort = await fetch(REZEPT_IMPORT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ text }) });
+        ue = await antwort.json().catch(() => null);
+        if (antwort.ok && ue && ue.text) text = ue.text;
+      } catch (e) { ue = null; }
+    }
     const status = document.getElementById('linkImportStatus');
     if (!text.trim()) { status.textContent = '⚠ Bitte zuerst Text einfügen.'; return; }
     const t = window.RezeptText.zerlegen(text);
@@ -2592,7 +2610,7 @@
     const link = (text.match(/https?:\/\/\S+/) || [])[0];
     if (link && !editQuelle) { editQuelle = { url: link, plattform: plattformAusUrl(link), autor: '' }; editQuelleAnzeigen(); }
     status.textContent = t.zutaten.length || t.schritte.length
-      ? '✓ Erkannt: ' + t.zutaten.length + ' Zutaten, ' + t.schritte.length + ' Schritte. Bitte kurz prüfen – Mengen und Einheiten lassen sich direkt korrigieren.'
+      ? '✓ Erkannt: ' + t.zutaten.length + ' Zutaten, ' + t.schritte.length + ' Schritte.' + uebersetzHinweis(ue) + ' Bitte kurz prüfen – Mengen und Einheiten lassen sich direkt korrigieren.'
       : '⚠ Im Text wurden keine Zutaten erkannt. Steht z. B. „Zutaten:“ davor, klappt es meist besser.';
     document.getElementById('rezeptTextBox').style.display = 'none';
   }

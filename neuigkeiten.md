@@ -1,6 +1,11 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-11 | 🌐 Rezept-Import: Übersetzung & bessere Erkennung
+- Russische (und andere fremdsprachige) Rezepte aus TikTok, Instagram oder eingefügtem Text werden automatisch ins Deutsche übersetzt
+- Erkennung versteht jetzt Abschnitte wie „Teig:“, „Creme:“, „Füllung:“, Mengen hinter der Zutat („Mehl 430 g“), Angaben wie „Sahne 33 % 430 ml“, „Salz eine Prise“ und „Maisstärke 30 g + Wasser 30 g“
+- Lange Absätze werden für den Koch-Modus in handliche Schritte geteilt, der Abschnitt steht davor („Creme: …“)
+
 ## 2026-12-11 | 🎵 Rezepte aus TikTok & Instagram
 - Link von TikTok oder Instagram einfügen und „Holen“: Die Beschreibung unter dem Video wird gelesen, Titel, Zutaten (mit Menge & Einheit), Schritte, Portionen und Zeit werden erkannt – Vorschaubild inklusive
 - „📋 Rezepttext einfügen“: beliebigen Text (Instagram-Beschreibung, WhatsApp, Text aus einem Screenshot) einfügen – das Formular füllt sich von selbst; „📥 Aus Zwischenablage“ übernimmt Link oder Text mit einem Tipp
