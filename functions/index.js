@@ -592,7 +592,8 @@ function privateAdresse(ip) {
   if (v.startsWith('::ffff:')) return privateAdresse(v.slice(7));
   return v === '::1' || v === '::' || v.startsWith('fc') || v.startsWith('fd') || v.startsWith('fe80');
 }
-async function sicherHolen(adresse) {
+// opt: { nurUrl } → nur Weiterleitungen auflösen · { bild } → Binärdaten (max. 1,5 MB) · { ua, accept } → eigene Kopfzeilen
+async function sicherHolen(adresse, opt = {}) {
   let url = new URL(adresse);
   for (let sprung = 0; sprung < 5; sprung++) {
     if (!/^https?:$/.test(url.protocol)) throw new Error('Nur http/https-Links');
@@ -601,13 +602,16 @@ async function sicherHolen(adresse) {
     if (!ips.length || ips.some(x => privateAdresse(x.address))) throw new Error('Adresse nicht erlaubt');
     const antwort = await fetch(url, {
       redirect: 'manual', signal: AbortSignal.timeout(10000),
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Familienplaner-Rezeptimport/1.0)', 'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'de-DE,de;q=0.9' },
+      headers: { 'User-Agent': opt.ua || 'Mozilla/5.0 (compatible; Familienplaner-Rezeptimport/1.0)', 'Accept': opt.accept || (opt.bild ? 'image/*' : 'text/html,application/xhtml+xml'), 'Accept-Language': 'de-DE,de;q=0.9' },
     });
     if (antwort.status >= 300 && antwort.status < 400 && antwort.headers.get('location')) { url = new URL(antwort.headers.get('location'), url); continue; }
+    if (opt.nurUrl) { try { antwort.body && antwort.body.cancel(); } catch (e) { /* egal */ } return { html: '', url: url.toString() }; }
     if (!antwort.ok) throw new Error('Seite antwortet mit ' + antwort.status);
-    // höchstens 3 MB lesen
+    // höchstens 3 MB lesen (Bilder 1,5 MB)
+    const grenze = opt.bild ? 1.5 * 1024 * 1024 : 3 * 1024 * 1024;
     const leser = antwort.body.getReader(); const stuecke = []; let groesse = 0;
-    for (;;) { const { done, value } = await leser.read(); if (done) break; groesse += value.length; if (groesse > 3 * 1024 * 1024) { leser.cancel(); break; } stuecke.push(value); }
+    for (;;) { const { done, value } = await leser.read(); if (done) break; groesse += value.length; if (groesse > grenze) { leser.cancel(); if (opt.bild) throw new Error('Bild zu groß'); break; } stuecke.push(value); }
+    if (opt.bild) return { daten: Buffer.concat(stuecke), typ: (antwort.headers.get('content-type') || '').split(';')[0], url: url.toString() };
     return { html: Buffer.concat(stuecke).toString('utf8'), url: url.toString() };
   }
   throw new Error('Zu viele Weiterleitungen');
@@ -658,6 +662,94 @@ function schritteListe(anl) {
   return aus;
 }
 
+
+// ---------- 📱 TikTok, Instagram & andere Seiten ohne Rezept-Daten: Beschreibungstext holen ----------
+// Die App macht daraus mit rezepttext.js ein Rezept. Steht nichts drin, wird es eine „Rezept-Idee“ mit Video-Link.
+const BROWSER_UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36';
+function textMitZeilen(t) {
+  return String(t || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li)>/gi, '\n').replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, '&')
+    .replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+function metaWert(html, schluessel) {
+  const re1 = new RegExp('<meta[^>]+(?:property|name)=["\']' + schluessel + '["\'][^>]*content=["\']([^"\']*)["\']', 'i');
+  const re2 = new RegExp('<meta[^>]+content=["\']([^"\']*)["\'][^>]*(?:property|name)=["\']' + schluessel + '["\']', 'i');
+  const m = re1.exec(html) || re2.exec(html);
+  return m ? textMitZeilen(m[1]) : '';
+}
+function plattformVon(host) {
+  const h = String(host || '').toLowerCase();
+  if (/(^|\.)tiktok\.com$/.test(h)) return 'tiktok';
+  if (/(^|\.)instagram\.com$|(^|\.)instagr\.am$/.test(h)) return 'instagram';
+  if (/(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(h)) return 'youtube';
+  if (/(^|\.)facebook\.com$|(^|\.)fb\.watch$/.test(h)) return 'facebook';
+  if (/(^|\.)pinterest\.[a-z.]+$|(^|\.)pin\.it$/.test(h)) return 'pinterest';
+  return 'web';
+}
+async function jsonHolen(adresse) {
+  const { html } = await sicherHolen(adresse, { accept: 'application/json', ua: BROWSER_UA });
+  return JSON.parse(html);
+}
+async function tiktokText(url) {
+  const sauber = url.split('?')[0];
+  const erg = { text: '', autor: '', bild: '' };
+  try {
+    const o = await jsonHolen('https://www.tiktok.com/oembed?url=' + encodeURIComponent(sauber));
+    erg.text = String(o.title || ''); erg.autor = o.author_unique_id ? '@' + o.author_unique_id : (o.author_name || ''); erg.bild = o.thumbnail_url || '';
+  } catch (e) { console.warn('tiktok oembed', e && e.message); }
+  if (!erg.text) { // Ersatz: Daten aus der Videoseite
+    try {
+      const { html } = await sicherHolen(sauber, { ua: BROWSER_UA });
+      const m = /<script[^>]+id=["']__UNIVERSAL_DATA_FOR_REHYDRATION__["'][^>]*>([\s\S]*?)<\/script>/i.exec(html);
+      if (m) {
+        const d = JSON.parse(m[1]);
+        const item = d && d.__DEFAULT_SCOPE__ && d.__DEFAULT_SCOPE__['webapp.video-detail'] && d.__DEFAULT_SCOPE__['webapp.video-detail'].itemInfo && d.__DEFAULT_SCOPE__['webapp.video-detail'].itemInfo.itemStruct;
+        if (item) { erg.text = item.desc || ''; erg.autor = erg.autor || (item.author && item.author.uniqueId ? '@' + item.author.uniqueId : ''); erg.bild = erg.bild || (item.video && (item.video.cover || item.video.originCover)) || ''; }
+      }
+      if (!erg.text) erg.text = metaWert(html, 'og:description') || metaWert(html, 'description');
+      if (!erg.bild) erg.bild = metaWert(html, 'og:image');
+    } catch (e) { console.warn('tiktok seite', e && e.message); }
+  }
+  return erg;
+}
+async function instagramText(url) {
+  const erg = { text: '', autor: '', bild: '' };
+  const code = /instagram\.com\/(?:[\w.]+\/)?(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/i.exec(url);
+  if (code) {
+    try { // die öffentliche Einbettungs-Seite enthält die Beschreibung auch ohne Anmeldung
+      const { html } = await sicherHolen('https://www.instagram.com/p/' + code[1] + '/embed/captioned/', { ua: BROWSER_UA });
+      const cap = /<div class=["']Caption["'][^>]*>([\s\S]*?)<div class=["']CaptionComments/i.exec(html) || /<div class=["']Caption["'][^>]*>([\s\S]*?)<\/div>/i.exec(html);
+      if (cap) {
+        const autorM = /class=["']CaptionUsername["'][^>]*>([^<]+)</i.exec(cap[1]);
+        if (autorM) erg.autor = '@' + autorM[1].trim();
+        erg.text = textMitZeilen(cap[1].replace(/<a[^>]+class=["']CaptionUsername["'][^>]*>[^<]*<\/a>/i, ''));
+      }
+      const img = /class=["']EmbeddedMediaImage["'][^>]*src=["']([^"']+)["']/i.exec(html) || /<img[^>]+src=["']([^"']+)["'][^>]*class=["']EmbeddedMediaImage/i.exec(html);
+      if (img) erg.bild = textMitZeilen(img[1]);
+    } catch (e) { console.warn('instagram embed', e && e.message); }
+  }
+  if (!erg.text) {
+    try {
+      const { html } = await sicherHolen(url, { ua: BROWSER_UA });
+      const og = metaWert(html, 'og:description') || metaWert(html, 'og:title');
+      const m = /:\s*["“]([\s\S]+)["”]\s*\.?$/.exec(og);
+      erg.text = m ? m[1] : og;
+      erg.bild = erg.bild || metaWert(html, 'og:image');
+      const a = /^([\w.]+) on Instagram|-\s*([\w.]+) am /i.exec(og); if (a && !erg.autor) erg.autor = '@' + (a[1] || a[2]);
+    } catch (e) { console.warn('instagram seite', e && e.message); }
+  }
+  return erg;
+}
+async function bildAlsDaten(adresse) {
+  if (!/^https:\/\//i.test(adresse || '')) return '';
+  try {
+    const { daten, typ } = await sicherHolen(adresse, { bild: true, ua: BROWSER_UA });
+    if (!/^image\/(jpeg|png|webp|gif)$/.test(typ) || !daten.length) return '';
+    return 'data:' + typ + ';base64,' + daten.toString('base64');
+  } catch (e) { return ''; }
+}
+
 exports.rezeptImport = onRequest({ region: 'europe-west3', memory: '256MiB', invoker: 'public', cors: true, maxInstances: 3, timeoutSeconds: 30 }, async (req, res) => {
   try {
     const kopf = req.get('Authorization') || '';
@@ -667,9 +759,24 @@ exports.rezeptImport = onRequest({ region: 'europe-west3', memory: '256MiB', inv
   const adresse = String((req.method === 'POST' ? (req.body && req.body.url) : req.query.url) || '').trim();
   if (!/^https?:\/\//i.test(adresse) || adresse.length > 2000) { res.status(400).json({ fehler: 'Bitte einen Link mit https:// einfügen.' }); return; }
   try {
+    let plattform = plattformVon(new URL(adresse).hostname);
+    // TikTok/Instagram: Kurzlinks auflösen, dann Beschreibung lesen (die Videoseiten selbst enthalten kein Rezept)
+    if (plattform === 'tiktok' || plattform === 'instagram') {
+      const { url } = await sicherHolen(adresse, { nurUrl: true, ua: BROWSER_UA });
+      plattform = plattformVon(new URL(url).hostname);
+      const s = plattform === 'tiktok' ? await tiktokText(url) : await instagramText(url);
+      res.json({ sozial: true, plattform, text: s.text.slice(0, 6000), autor: s.autor.slice(0, 60), bildDaten: await bildAlsDaten(s.bild), quelle: url.split('?')[0] });
+      return;
+    }
     const { html, url } = await sicherHolen(adresse);
     const r = rezeptAusJsonLd(html);
-    if (!r) { res.status(422).json({ fehler: 'Auf dieser Seite wurde kein Rezept gefunden. Viele große Rezeptseiten funktionieren, kleine Blogs manchmal nicht.' }); return; }
+    if (!r) {
+      // Kein Rezept-Format: Seitentitel und Beschreibung zurückgeben – die App liest daraus, was geht
+      const text = [metaWert(html, 'og:title') || textMitZeilen((/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html) || [])[1]), metaWert(html, 'og:description') || metaWert(html, 'description')].filter(Boolean).join('\n');
+      if (!text) { res.status(422).json({ fehler: 'Auf dieser Seite wurde kein Rezept gefunden. Viele große Rezeptseiten funktionieren, kleine Blogs manchmal nicht.' }); return; }
+      res.json({ sozial: true, plattform: plattformVon(new URL(url).hostname), text: text.slice(0, 6000), autor: '', bildDaten: await bildAlsDaten(metaWert(html, 'og:image')), quelle: url });
+      return;
+    }
     const portionen = parseInt(String(Array.isArray(r.recipeYield) ? r.recipeYield[0] : r.recipeYield || '').match(/\d+/) || '', 10) || 4;
     const zeit = isoDauerMinuten(r.totalTime) || (isoDauerMinuten(r.prepTime) + isoDauerMinuten(r.cookTime)) || 30;
     let bild = r.image; if (Array.isArray(bild)) bild = bild[0]; if (bild && typeof bild === 'object') bild = bild.url;
