@@ -39,6 +39,8 @@
   function ohneEmoji(s) { return s.replace(EMOJI, ' ').replace(/\s{2,}/g, ' ').trim(); }
   function zeileSauber(s) { return ohneEmoji(s).replace(BULLET, '').trim(); }
   function mengeSauber(m) { return String(m || '').replace(/^(ca\.?|~)\s*/i, '').replace(/\s+/g, '').replace('.', ','); }
+  // Übersetzungsfehler „3,2 °C Milch“ (gemeint: 3,2 % Fett) geradebiegen
+  function nameSauber(n) { return String(n || '').replace(/(\d+[,.]\d)\s*°\s?C\b/g, '$1 %').trim(); }
   function einheitSauber(e) { if (!e) return ''; const k = e.toLowerCase().replace(/\s+/g, ' '); return EINHEIT_NORM[k] || EINHEIT_NORM[k.replace(/\s/g, '')] || e; }
 
   // Einzeiler („Zutaten: 200g Mehl, 2 Eier … Zubereitung: …“) in Zeilen aufbrechen
@@ -64,8 +66,8 @@
     if (!s || s.length > 80) return null;
     if (/[.!?]$/.test(s) && s.length > 30) return null;
     let m = RE_VORNE.exec(s);
-    if (m && m[3] && !/^\d/.test(m[3]) && !/^\d{1,2}[.)]\s/.test(s) && !(SCHRITT_VERB.test(m[3]) && m[3].split(/\s+/).length > 3)) {
-      return { menge: mengeSauber(m[1]), einheit: einheitSauber(m[2]), name: m[3].replace(/^[\s:,-]+/, '').trim() };
+    if (m && m[3] && (m[2] ? /\p{L}/u.test(m[3]) : !/^\d/.test(m[3])) && !/^\d{1,2}[.)]\s/.test(s) && !(SCHRITT_VERB.test(m[3]) && m[3].split(/\s+/).length > 3)) {
+      return { menge: mengeSauber(m[1]), einheit: einheitSauber(m[2]), name: nameSauber(m[3].replace(/^[\s:,-]+/, '')) };
     }
     m = RE_HINTEN.exec(s);
     if (m && new RegExp('\\d\\s*(?:' + EINH_RE + ')(?!\\p{L})', 'iu').test(m[1])) m = null; // „Eigelb 10 Stk. … ~150 g“ → vordere Menge zählt
