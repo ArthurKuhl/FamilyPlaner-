@@ -1603,6 +1603,7 @@
       const sichtbareModule = moduleInGespeicherterReihenfolge().filter(mod => !versteckt.includes(mod.id));
       let start = sichtbareModule.length ? sichtbareModule[0].id : 'home';
       let startAktion = '';
+      let startText = '';
       try {
         // App-Shortcuts (Homescreen-Icon lange gedrückt halten) übergeben den Ziel-Bereich
         // per URL-Parameter – hat Vorrang vor dem zuletzt geöffneten Bereich.
@@ -1611,6 +1612,9 @@
         if (bereichParam && MODULE.some(m => m.id === bereichParam) && !versteckt.includes(bereichParam)) {
           start = bereichParam;
           startAktion = params.get('aktion') || '';
+          // 📤 Android-Teilen-Menü (share_target im Manifest): geteilter Link/Text → Kochen-Import
+          if (startAktion === 'import') startText = [params.get('title'), params.get('text'), params.get('url')].filter(Boolean).join('\n').slice(0, 8000);
+          if (params.has('aktion')) try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
         } else {
           let startModul = '';
           try { startModul = localStorage.getItem('planer_startModul') || ''; } catch (e) {}
@@ -1622,7 +1626,7 @@
           }
         }
       } catch (e) {}
-      bereichLaden(start, { schreiben: false, aktion: startAktion });
+      bereichLaden(start, { schreiben: false, aktion: startAktion, text: startText });
     }
 
     // Erlaubt Modulen (z.B. der Startseite), per Kachel-Klick zu einem anderen Bereich zu wechseln

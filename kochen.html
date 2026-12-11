@@ -242,6 +242,19 @@
   .link-import-zeile input { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--parchment); border-radius: var(--radius-sm); font-size: 0.85rem; background: var(--white); color: var(--soil); }
   .link-import-zeile button { border: none; border-radius: var(--radius-sm); padding: 8px 14px; font-weight: 700; background: var(--moss); color: var(--on-moss, #fff); cursor: pointer; font-family: inherit; }
   .link-import-status { font-size: 0.75rem; margin-top: 6px; line-height: 1.4; }
+  .link-import-mehr { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .link-import-mehr button { flex: 1; border: 1px solid var(--parchment); background: var(--white); color: var(--soil); border-radius: var(--radius-sm); padding: 7px 8px; font-size: 0.76rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .link-import-text { margin-top: 6px; display: flex; flex-direction: column; gap: 6px; }
+  .link-import-text textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--parchment); border-radius: var(--radius-sm); font: inherit; font-size: 0.82rem; resize: vertical; background: var(--white); color: var(--soil); }
+  .link-import-text button { align-self: flex-end; border: none; border-radius: var(--radius-sm); padding: 8px 14px; font-weight: 700; background: var(--moss); color: var(--on-moss, #fff); cursor: pointer; }
+  .link-import-quelle { margin-top: 8px; font-size: 0.74rem; display: flex; align-items: center; gap: 8px; }
+  .link-import-quelle img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; }
+  .quelle-box { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; font-size: 0.78rem; color: var(--bark); }
+  .quelle-video { display: inline-flex; align-items: center; gap: 4px; border-radius: var(--radius-pill); padding: 6px 12px; font-weight: 700; font-size: 0.78rem; text-decoration: none; background: #111; color: #fff; }
+  .quelle-link { color: var(--moss-text, var(--moss)); font-weight: 600; text-decoration: none; }
+  .rezept-karte .idee-abzeichen { position: absolute; top: 8px; right: 38px; font-size: 0.62rem; font-weight: 700; background: #f3c74a; color: #4a3a10; border-radius: 999px; padding: 2px 7px; }
+  .rezept-karte .plattform-abzeichen { position: absolute; bottom: auto; top: 34px; left: 8px; font-size: 0.62rem; font-weight: 700; background: rgba(0,0,0,0.65); color: #fff; border-radius: 999px; padding: 2px 6px; }
+  .kochmodus-video { text-decoration: none; font-size: 0.78rem; font-weight: 700; background: #111; color: #fff; border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
   .unterliste-titel { font-size: 0.72rem; font-weight: 700; color: var(--bark); text-transform: uppercase; letter-spacing: 0.03em; margin: 16px 0 6px; }
   .zutat-zeile, .schritt-zeile { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; }
   .zutat-zeile input.menge { width: 60px; flex: 0 0 60px; }
@@ -453,6 +466,7 @@
 <script src="fotospeicher.js"></script>
 <script src="malfilter.js"></script>
 <script src="lebensmittel.js"></script>
+<script src="rezepttext.js"></script>
 </head>
 <body>
 <div class="deko-rand links" aria-hidden="true"></div>
@@ -678,6 +692,7 @@
     <h2 id="detailTitel"></h2>
     <div class="detail-position-anzeige" id="detailPositionAnzeige"></div>
     <div class="detail-meta-reihe" id="detailMeta"></div>
+    <div class="quelle-box" id="detailQuelle" style="display:none;"></div>
     <div class="geschmack-reihe" id="detailGeschmack"></div>
     <div class="vorb-hinweis" id="detailVorbereitung" style="display:none;"></div>
     <div class="portionen-steuerung">
@@ -733,6 +748,7 @@
   <div class="modal">
     <div class="kochmodus-kopf">
       <h2 id="kochmodusTitel"></h2>
+      <a class="kochmodus-video" id="kochmodusVideo" href="#" target="_blank" rel="noopener" style="display:none;">▶️ Video</a>
       <div class="stoppuhr-gruppe">
         <button type="button" id="btnStoppuhr" title="Gesamte Kochzeit – antippen zum Pausieren">⏱ 00:00</button>
         <button type="button" id="btnStoppuhrReset" title="Stoppuhr neu starten" aria-label="Stoppuhr neu starten">↺</button>
@@ -842,10 +858,19 @@
     <div class="link-import" id="linkImportBox">
       <div class="link-import-titel">🔗 Rezept aus dem Internet übernehmen</div>
       <div class="link-import-zeile">
-        <input type="url" id="fRezeptLink" placeholder="Link einfügen, z.B. von chefkoch.de" inputmode="url" autocomplete="off">
+        <input type="url" id="fRezeptLink" placeholder="Link von Chefkoch, TikTok, Instagram …" inputmode="url" autocomplete="off">
         <button type="button" id="btnRezeptLinkHolen">Holen</button>
       </div>
+      <div class="link-import-mehr">
+        <button type="button" id="btnRezeptAblage">📥 Aus Zwischenablage</button>
+        <button type="button" id="btnRezeptTextZeigen">📋 Rezepttext einfügen</button>
+      </div>
+      <div class="link-import-text" id="rezeptTextBox" style="display:none;">
+        <textarea id="fRezeptText" rows="6" placeholder="Beschreibung aus TikTok/Instagram, WhatsApp oder Text aus einem Screenshot hier einfügen – Titel, Zutaten und Schritte werden erkannt."></textarea>
+        <button type="button" id="btnRezeptTextUebernehmen">Übernehmen</button>
+      </div>
       <div class="link-import-status" id="linkImportStatus"></div>
+      <div class="link-import-quelle" id="editQuelleAnzeige" style="display:none;"></div>
     </div>
     <div class="feld">
       <label for="fTitel">Titel</label>
@@ -1463,6 +1488,7 @@
     return gefiltert;
   }
 
+  const PLATTFORMEN = { tiktok: ['🎵', 'TikTok'], instagram: ['📸', 'Instagram'], youtube: ['▶️', 'YouTube'], facebook: ['📘', 'Facebook'], pinterest: ['📌', 'Pinterest'], web: ['🔗', ''] };
   function renderGrid() {
     const box = document.getElementById('rezeptGrid');
     box.innerHTML = '';
@@ -1494,6 +1520,8 @@
     karte.innerHTML =
       '<button class="herz' + (r.favorit ? ' aktiv' : '') + '" data-id="' + r.id + '">' + (r.favorit ? '♥' : '♡') + '</button>' +
       (abzeichenIcon ? '<span class="meilenstein-abzeichen" title="' + (r.kochZaehler || 0) + '× gekocht">' + abzeichenIcon + '</span>' : '') +
+      (r.idee ? '<span class="idee-abzeichen">💡 Idee</span>' : '') +
+      (istVideoQuelle(r.quelle) ? '<span class="plattform-abzeichen">' + (PLATTFORMEN[r.quelle.plattform] || PLATTFORMEN.web)[0] + ' ' + (PLATTFORMEN[r.quelle.plattform] || PLATTFORMEN.web)[1] + '</span>' : '') +
       (rezeptFotoQuelle(r) ? '<img class="rezept-foto-thumb" src="' + rezeptFotoQuelle(r) + '" alt="" loading="lazy">' : '<div class="rezept-kat-icon">' + kat.icon + '</div>') +
       '<div class="rezept-titel">' + escapeHtml(r.titel) + '</div>' +
       '<div class="rezept-meta">' + (function () { const info = kochzeitInfo(r); return info
@@ -1737,6 +1765,16 @@
     herz.textContent = r.favorit ? '♥' : '♡';
     herz.classList.toggle('aktiv', !!r.favorit);
     renderDetailFoto(r);
+    (function () {
+      const box = document.getElementById('detailQuelle');
+      const q = r.quelle;
+      if (!q || !q.url) { box.style.display = 'none'; box.innerHTML = ''; return; }
+      const p = PLATTFORMEN[q.plattform] || PLATTFORMEN.web;
+      box.style.display = '';
+      box.innerHTML = (istVideoQuelle(q) ? '<a class="quelle-video" href="' + escapeHtml(q.url) + '" target="_blank" rel="noopener">▶️ Video ansehen</a>' : '') +
+        '<span>' + p[0] + ' ' + escapeHtml(quelleName(q)) + '</span>' + (istVideoQuelle(q) ? '' : ' <a class="quelle-link" href="' + escapeHtml(q.url) + '" target="_blank" rel="noopener">Originalrezept ↗</a>') +
+        (r.idee ? '<span style="width:100%;font-size:0.72rem;">💡 Rezept-Idee – Zutaten und Schritte über ✏️ ergänzen, während das Video läuft.</span>' : '');
+    })();
     document.getElementById('detailNotizBox').style.display = r.notiz ? '' : 'none';
     document.getElementById('detailNotizBox').textContent = r.notiz || '';
     renderDetailPortionenAbhaengig(r);
@@ -2087,9 +2125,15 @@
   function kochmodusOeffnen() {
     try { const t = document.getElementById('tempStatus'); if (t) { clearTimeout(t._timeout); t.style.opacity = '0'; t.style.pointerEvents = 'none'; } } catch (e) {} // alte Meldung nicht über den Koch-Knöpfen stehen lassen
     const r = rezepte.find(x => x.id === detailId);
-    if (!r || !r.schritte.length) { alert('Für dieses Rezept sind keine Zubereitungsschritte hinterlegt.'); return; }
+    if (!r || !r.schritte.length) {
+      if (r && istVideoQuelle(r.quelle) && confirm('Für dieses Rezept sind noch keine Schritte hinterlegt. Das Video öffnen?')) window.open(r.quelle.url, '_blank', 'noopener');
+      else if (!(r && istVideoQuelle(r.quelle))) alert('Für dieses Rezept sind keine Zubereitungsschritte hinterlegt.');
+      return;
+    }
     kochmodusSchrittIndex = 0;
     document.getElementById('kochmodusTitel').textContent = r.titel;
+    const kmVideo = document.getElementById('kochmodusVideo');
+    if (istVideoQuelle(r.quelle)) { kmVideo.href = r.quelle.url; kmVideo.style.display = ''; } else kmVideo.style.display = 'none';
     document.getElementById('kochmodusZutatenListe').style.display = 'none';
     document.getElementById('btnKochmodusZutaten').textContent = '🥕 Zutaten anzeigen';
     kochmodusTimerBeenden(); // sauberer Start ohne laufenden Timer von einem vorherigen Rezept
@@ -2459,27 +2503,129 @@
       const antwort = await fetch(REZEPT_IMPORT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ url: link }) });
       const d = await antwort.json().catch(() => ({}));
       if (!antwort.ok) throw new Error(d.fehler || ('Fehler ' + antwort.status));
-      if (d.titel) document.getElementById('fTitel').value = d.titel;
-      if (d.portionen) document.getElementById('fPortionen').value = d.portionen;
-      if (d.zeit) document.getElementById('fZeit').value = d.zeit;
-      if (d.zutaten && d.zutaten.length) {
-        const box = document.getElementById('editZutatenListe'); box.innerHTML = '';
-        d.zutaten.forEach(z => box.appendChild(zutatZeileErstellen(z)));
-      }
-      if (d.schritte && d.schritte.length) {
-        const box = document.getElementById('editSchritteListe'); box.innerHTML = '';
-        d.schritte.forEach((t, i) => box.appendChild(schrittZeileErstellen(t, i + 1)));
-      }
-      if (d.tags && d.tags.length && !document.getElementById('fTags').value.trim()) document.getElementById('fTags').value = d.tags.join(', ');
-      let quelle = ''; try { quelle = new URL(d.quelle || link).hostname.replace(/^www\./, ''); } catch (e) {}
-      const notiz = document.getElementById('fNotiz');
-      notiz.value = [notiz.value.trim(), d.beschreibung, 'Quelle: ' + (d.quelle || link)].filter(Boolean).join('\n\n');
-      editAufwandManuell = false; aufwandVorschlagAnwenden();
-      status.textContent = '✓ Übernommen' + (quelle ? ' von ' + quelle : '') + ' – ' + (d.zutaten || []).length + ' Zutaten, ' + (d.schritte || []).length + ' Schritte. Bitte kurz prüfen und speichern.';
+      importAnwenden(d, link);
     } catch (e) {
       status.textContent = '⚠ ' + (/Failed to fetch|NetworkError/i.test(e.message) ? 'Der Rezept-Dienst ist nicht erreichbar (ist die Server-Funktion schon hochgeladen?).' : e.message);
     } finally { knopf.disabled = false; }
   }
+
+  // ---------- 📱 Gemeinsames Übernehmen (Rezeptseite, TikTok/Instagram-Beschreibung, eingefügter Text) ----------
+  let editQuelle = null;     // { url, plattform, autor } – wird mit dem Rezept gespeichert
+  let editImportFoto = '';   // Vorschaubild aus dem Import (wird beim Speichern zum Rezeptfoto, falls keins da ist)
+  function plattformAusUrl(u) {
+    let h = ''; try { h = new URL(u).hostname.toLowerCase(); } catch (e) { return 'web'; }
+    if (/tiktok\.com$/.test(h)) return 'tiktok'; if (/instagram\.com$|instagr\.am$/.test(h)) return 'instagram';
+    if (/youtube\.com$|youtu\.be$/.test(h)) return 'youtube'; if (/facebook\.com$|fb\.watch$/.test(h)) return 'facebook'; if (/pinterest\.|pin\.it$/.test(h)) return 'pinterest';
+    return 'web';
+  }
+  function quelleName(q) {
+    if (!q || !q.url) return '';
+    const p = PLATTFORMEN[q.plattform] || PLATTFORMEN.web;
+    let host = ''; try { host = new URL(q.url).hostname.replace(/^www\./, ''); } catch (e) {}
+    return (p[1] || host) + (q.autor ? ' · ' + q.autor : '');
+  }
+  function istVideoQuelle(q) { return !!(q && q.url && ['tiktok', 'instagram', 'youtube', 'facebook'].includes(q.plattform)); }
+  function editQuelleAnzeigen() {
+    const el = document.getElementById('editQuelleAnzeige');
+    if (!editQuelle || !editQuelle.url) { el.style.display = 'none'; el.innerHTML = ''; return; }
+    const p = PLATTFORMEN[editQuelle.plattform] || PLATTFORMEN.web;
+    el.style.display = '';
+    el.innerHTML = (editImportFoto ? '<img src="' + editImportFoto + '" alt="">' : '') + '<span>' + p[0] + ' Quelle: <b>' + escapeHtml(quelleName(editQuelle)) + '</b></span>' +
+      ' <a class="quelle-link" href="' + escapeHtml(editQuelle.url) + '" target="_blank" rel="noopener">öffnen ↗</a>';
+  }
+  function bildVerkleinern(daten) {
+    return new Promise((ok) => {
+      if (!daten) { ok(''); return; }
+      const img = new Image();
+      img.onload = () => {
+        try { const scale = Math.min(1, 640 / img.width); const c = document.createElement('canvas'); c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', 0.75)); } catch (e) { ok(''); }
+      };
+      img.onerror = () => ok('');
+      img.src = daten;
+    });
+  }
+  function formularFuellen(r) {
+    if (r.titel) document.getElementById('fTitel').value = r.titel;
+    if (r.portionen) document.getElementById('fPortionen').value = r.portionen;
+    if (r.zeit) document.getElementById('fZeit').value = r.zeit;
+    if (r.zutaten && r.zutaten.length) {
+      const box = document.getElementById('editZutatenListe'); box.innerHTML = '';
+      r.zutaten.forEach(z => box.appendChild(zutatZeileErstellen(z)));
+    }
+    if (r.schritte && r.schritte.length) {
+      const box = document.getElementById('editSchritteListe'); box.innerHTML = '';
+      r.schritte.forEach((t, i) => box.appendChild(schrittZeileErstellen(t, i + 1)));
+    }
+    if (r.tags && r.tags.length && !document.getElementById('fTags').value.trim()) document.getElementById('fTags').value = r.tags.join(', ');
+    if (r.beschreibung) { const notiz = document.getElementById('fNotiz'); if (!notiz.value.includes(r.beschreibung)) notiz.value = [notiz.value.trim(), r.beschreibung].filter(Boolean).join('\n\n'); }
+    editAufwandManuell = false; aufwandVorschlagAnwenden();
+  }
+  async function importAnwenden(d, link) {
+    const status = document.getElementById('linkImportStatus');
+    const url = d.quelle || link;
+    const plattform = d.plattform || plattformAusUrl(url);
+    editQuelle = { url, plattform, autor: d.autor || '' };
+    if (d.bildDaten) editImportFoto = await bildVerkleinern(d.bildDaten);
+    let r = d;
+    if (d.sozial) {
+      const t = window.RezeptText.zerlegen(d.text || '');
+      r = { titel: t.titel, portionen: t.portionen, zeit: t.zeit, zutaten: t.zutaten, schritte: t.schritte, tags: t.tags, beschreibung: t.hinweise.join(' ') };
+      if (!r.titel) r.titel = (PLATTFORMEN[plattform] || PLATTFORMEN.web)[1] ? 'Video-Rezept' + (d.autor ? ' von ' + d.autor : '') : '';
+    }
+    formularFuellen(r);
+    editQuelleAnzeigen();
+    const nZ = (r.zutaten || []).length, nS = (r.schritte || []).length;
+    const von = quelleName(editQuelle);
+    if (d.sozial && !nZ) {
+      status.innerHTML = '💡 In der Beschreibung' + (von ? ' (' + escapeHtml(von) + ')' : '') + ' steht kein Rezept. Du kannst es trotzdem als <b>Rezept-Idee</b> speichern – mit Vorschaubild und „▶️ Video ansehen“ – und die Zutaten beim Anschauen ergänzen.';
+    } else {
+      status.textContent = '✓ Übernommen' + (von ? ' von ' + von : '') + ' – ' + nZ + ' Zutaten, ' + nS + ' Schritte. Bitte kurz prüfen und speichern.';
+    }
+  }
+  function rezeptTextUebernehmen() {
+    const text = document.getElementById('fRezeptText').value;
+    const status = document.getElementById('linkImportStatus');
+    if (!text.trim()) { status.textContent = '⚠ Bitte zuerst Text einfügen.'; return; }
+    const t = window.RezeptText.zerlegen(text);
+    formularFuellen({ titel: t.titel, portionen: t.portionen, zeit: t.zeit, zutaten: t.zutaten, schritte: t.schritte, tags: t.tags, beschreibung: t.hinweise.join(' ') });
+    const link = (text.match(/https?:\/\/\S+/) || [])[0];
+    if (link && !editQuelle) { editQuelle = { url: link, plattform: plattformAusUrl(link), autor: '' }; editQuelleAnzeigen(); }
+    status.textContent = t.zutaten.length || t.schritte.length
+      ? '✓ Erkannt: ' + t.zutaten.length + ' Zutaten, ' + t.schritte.length + ' Schritte. Bitte kurz prüfen – Mengen und Einheiten lassen sich direkt korrigieren.'
+      : '⚠ Im Text wurden keine Zutaten erkannt. Steht z. B. „Zutaten:“ davor, klappt es meist besser.';
+    document.getElementById('rezeptTextBox').style.display = 'none';
+  }
+  async function ausZwischenablage() {
+    const status = document.getElementById('linkImportStatus');
+    let text = '';
+    try { text = await navigator.clipboard.readText(); } catch (e) { status.textContent = '⚠ Kein Zugriff auf die Zwischenablage – bitte lange ins Feld tippen und „Einfügen“ wählen.'; return; }
+    text = String(text || '').trim();
+    if (!text) { status.textContent = 'ℹ️ Die Zwischenablage ist leer.'; return; }
+    teilenVerarbeiten(text);
+  }
+  // Link → holen, sonst Text auslesen
+  function teilenVerarbeiten(text) {
+    text = String(text || '').trim();
+    const link = (text.match(/https?:\/\/\S+/) || [])[0];
+    const ohneLink = text.replace(/https?:\/\/\S+/g, '').trim();
+    if (link && ohneLink.length < 160) { document.getElementById('fRezeptLink').value = link; rezeptAusLinkHolen(); return; }
+    document.getElementById('fRezeptText').value = text;
+    rezeptTextUebernehmen();
+  }
+  document.getElementById('btnRezeptTextZeigen').addEventListener('click', () => {
+    const box = document.getElementById('rezeptTextBox');
+    box.style.display = box.style.display === 'none' ? '' : 'none';
+    if (box.style.display !== 'none') document.getElementById('fRezeptText').focus();
+  });
+  document.getElementById('btnRezeptTextUebernehmen').addEventListener('click', rezeptTextUebernehmen);
+  document.getElementById('btnRezeptAblage').addEventListener('click', ausZwischenablage);
+  // Aus dem Teilen-Menü (Android) oder per Kurzbefehl: index.html übergibt den geteilten Text
+  window.addEventListener('message', (e) => {
+    if (e.origin !== window.location.origin || !e.data || e.data.type !== 'shortcutAktion' || e.data.aktion !== 'import') return;
+    editModalOeffnen(null);
+    if (e.data.text) teilenVerarbeiten(e.data.text);
+  });
   document.getElementById('btnRezeptLinkHolen').addEventListener('click', rezeptAusLinkHolen);
   document.getElementById('fRezeptLink').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); rezeptAusLinkHolen(); } });
 
@@ -2521,6 +2667,12 @@
     document.getElementById('linkImportBox').style.display = r ? 'none' : '';
     document.getElementById('fRezeptLink').value = '';
     document.getElementById('linkImportStatus').textContent = '';
+    document.getElementById('fRezeptText').value = '';
+    document.getElementById('rezeptTextBox').style.display = 'none';
+    editQuelle = r && r.quelle ? Object.assign({}, r.quelle) : null;
+    editImportFoto = '';
+    editQuelleAnzeigen();
+    if (r && r.quelle) document.getElementById('linkImportBox').style.display = 'none';
     document.getElementById('modalEdit').classList.add('zeigen');
     document.getElementById('modalDetail').classList.remove('zeigen');
     if (!r) aufwandVorschlagAnwenden();
@@ -2723,8 +2875,9 @@
     const schritte = Array.from(document.querySelectorAll('#editSchritteListe .schritt-zeile textarea'))
       .map(t => t.value.trim()).filter(Boolean);
 
-    if (!zutaten.length) { alert('Bitte mindestens eine Zutat eingeben.'); return; }
-    if (!schritte.length) { alert('Bitte mindestens einen Zubereitungsschritt eingeben.'); return; }
+    const alsIdee = istVideoQuelle(editQuelle) && (!zutaten.length || !schritte.length);
+    if (!zutaten.length && !alsIdee) { alert('Bitte mindestens eine Zutat eingeben.'); return; }
+    if (!schritte.length && !alsIdee) { alert('Bitte mindestens einen Zubereitungsschritt eingeben.'); return; }
 
     const tags = document.getElementById('fTags').value.split(',')
       .map(t => t.trim().toLowerCase()).filter(Boolean);
@@ -2747,7 +2900,10 @@
       meilensteineGekocht: bearbeiteId ? (rezepte.find(x => x.id === bearbeiteId)?.meilensteineGekocht || []) : [],
       geschmack: bearbeiteId ? (rezepte.find(x => x.id === bearbeiteId)?.geschmack || undefined) : undefined,
       kochzeiten: bearbeiteId ? (rezepte.find(x => x.id === bearbeiteId)?.kochzeiten || undefined) : undefined,
+      quelle: editQuelle && editQuelle.url ? Object.assign({}, editQuelle) : undefined,
+      idee: alsIdee || undefined,
     };
+    if (!neu.foto && !neu.fotoUrl && editImportFoto) { neu.foto = editImportFoto; neu.fotoGeteilt = true; }
     const vorbText = document.getElementById('fVorbText').value.trim();
     if (vorbText) neu.vorbereitung = { text: vorbText, stunden: Math.max(1, Math.min(72, parseInt(document.getElementById('fVorbStunden').value, 10) || 12)) };
     const warNeu = !bearbeiteId;

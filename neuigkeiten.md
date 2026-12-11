@@ -1,6 +1,13 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-11 | 🎵 Rezepte aus TikTok & Instagram
+- Link von TikTok oder Instagram einfügen und „Holen“: Die Beschreibung unter dem Video wird gelesen, Titel, Zutaten (mit Menge & Einheit), Schritte, Portionen und Zeit werden erkannt – Vorschaubild inklusive
+- „📋 Rezepttext einfügen“: beliebigen Text (Instagram-Beschreibung, WhatsApp, Text aus einem Screenshot) einfügen – das Formular füllt sich von selbst; „📥 Aus Zwischenablage“ übernimmt Link oder Text mit einem Tipp
+- Steht kein Rezept im Text, lässt sich das Video als 💡 Rezept-Idee speichern – Zutaten später beim Anschauen ergänzen
+- Jedes Rezept merkt sich seine Quelle (z. B. TikTok · @name) mit „▶️ Video ansehen“ – auch im Koch-Modus
+- Android: Der Familienplaner erscheint im Teilen-Menü von TikTok & Instagram und öffnet direkt den Import
+
 ## 2026-12-11 | 📋 Beet-Steckbrief: Standort, Erde & passende Pflanzen
 - Jedes Beet bekommt einen Steckbrief: Sonne, Ausrichtung, Erde (lehmig, sandig, mager, humos), Feuchte, Kalk, Erdtiefe und Art (Gartenbeet, Hochbeet, Kübel) – schon beim Anlegen unter „➕ Neu“ oder später im Beet
 - „🌱 Was passt in dieses Beet?“ sortiert alle Pflanzen nach Eignung, mit ✅/⚠️/❌ für Licht, Erde, Feuchte, Kalk, Tiefe und Wärme, dazu Filter (Gemüse, Kräuter, Blumen, Obst, heimisch, 🐝 4+) und „＋ Ins Beet“
