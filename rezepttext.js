@@ -50,6 +50,11 @@
       .replace(/\s*(?:[•▪✅✔️➡️👉🔸🔹▫️◾️]|\s-\s)\s*/gu, '\n')
       .replace(/\s+(?=\d{1,2}[.)]\s+[A-ZÄÖÜ])/g, '\n')
       .replace(/\s+(?=\d️⃣)/gu, '\n');
+    // Fließtext ohne Umbrüche (z. B. übersetzt): vor „Teig:“, „Vanillecreme:“ … und an Satzenden trennen
+    if (t.split('\n').filter(z => z.trim()).length < 5 && t.length > 150) {
+      t = t.replace(/(^|[\s.!?])([A-ZÄÖÜА-ЯЁ][\p{L}\-]*(?:\s[\p{L}\-]+){0,2}):\s+/gu, (m, vor, kopf) => vor + '\n' + kopf + ':\n')
+        .replace(/(?<=[.!?])\s+(?=[A-ZÄÖÜА-ЯЁ])/gu, '\n');
+    }
     return t.split('\n');
   }
 
@@ -90,11 +95,16 @@
   function zutatenAusZeile(roh, lose) {
     const s = zeileSauber(roh);
     // „Maisstärke 30 g + Wasser 30 g“ → zwei Zutaten
-    if (/\s\+\s/.test(s)) { const teile = s.split(/\s+\+\s+/).map(t => zutatLesen(t, false)); if (teile.every(Boolean)) return teile; }
+    const teil = (t, l) => {
+      if (/\s\+\s/.test(t)) { const tt = t.split(/\s+\+\s+/).map(x => zutatLesen(x, false)); if (tt.every(Boolean)) return tt; }
+      const z = zutatLesen(t, l); return z ? [z] : null;
+    };
     // „200 g Mehl, 2 Eier, 1 Prise Salz“ in einer Zeile
-    if (s.length > 40 && s.includes(',') && !/\d,\d/.test(s)) { const teile = s.split(/\s*,\s*/).map(t => zutatLesen(t, true)); if (teile.filter(Boolean).length >= 2 && teile.every(Boolean)) return teile; }
-    const z = zutatLesen(roh, lose);
-    return z ? [z] : null;
+    if (s.length > 25 && /,\s/.test(s)) {
+      const teile = s.replace(/[.;]$/, '').split(/\s*,\s+/).map(t => teil(t, true));
+      if (teile.length >= 2 && teile.every(Boolean)) return teile.flat();
+    }
+    return teil(s, lose);
   }
 
   function zerlegen(text) {
@@ -108,7 +118,7 @@
     if (zeit) erg.zeit = parseInt(zeit[1], 10);
 
     const zeilen = inZeilen(roh).map(z => z.trim());
-    let abschnitt = '', abschnittSchritt = false, letzteArt = null, modus = null;
+    let abschnitt = '', abschnittSchritt = false, letzteArt = null, modus = null, ersterKopf = '';
     const vorZutaten = [], vorRoh = [];
     const schrittDazu = (t) => {
       t = ohneEmoji(t).replace(BULLET, '').replace(SCHRITTNR, '').trim();
@@ -130,16 +140,25 @@
       }
       if (KOPF_SCHRITTE.test(sauber)) { modus = 'schritte'; abschnitt = ''; const rest = sauber.replace(KOPF_SCHRITTE, '').trim(); if (rest.length > 3) schrittDazu(rest); return; }
       const ab = ABSCHNITT.exec(sauber);
-      if (ab) { abschnitt = ab[1].trim(); abschnittSchritt = false; letzteArt = 'k'; if (modus === 'schritte' && !/(teig|creme|füllung|soße|sauce|тесто|крем|начинка)/i.test(abschnitt)) modus = null; return; }
+      if (ab) {
+        let kopf = ab[1].trim();
+        if (!ersterKopf && !erg.zutaten.length && !vorZutaten.length) {
+          // „Beeren-Napoleon-Teig:“ (Titel + Abschnitt zusammengezogen) → Titel „Beeren-Napoleon“, Abschnitt „Teig“
+          const tk = /^(.*\S)[-\s](teig|creme|füllung|soße|sauce|boden|belag|тесто|крем)$/iu.exec(kopf);
+          if (tk && tk[1].length >= 3) { ersterKopf = tk[1]; kopf = tk[2][0].toUpperCase() + tk[2].slice(1); } else ersterKopf = kopf;
+        }
+        abschnitt = kopf; abschnittSchritt = false; letzteArt = 'k'; if (modus === 'schritte' && !/(teig|creme|füllung|soße|sauce|тесто|крем|начинка)/i.test(abschnitt)) modus = null; return; }
       // Zutat? (in Zutatenlisten auch ohne Menge)
       const lose = modus === 'zutaten' || letzteArt === 'z' || letzteArt === 'k';
       const istSchrittig = (/[.!?]$/.test(sauber) && sauber.length > 30) || sauber.length > 80 || SCHRITTNR.test(ohneEmoji(zeile).replace(BULLET, ''));
-      const zs = istSchrittig ? null : zutatenAusZeile(zeile, lose && modus !== 'schritte');
+      const liste = /,\s/.test(sauber) ? zutatenAusZeile(zeile, false) : null; // „430 g Mehl, 250 g Butter, …“
+      const zs = liste && liste.length >= 2 ? liste : istSchrittig ? null : zutatenAusZeile(zeile, lose && modus !== 'schritte');
       if (zs && (modus !== 'schritte' || zs[0].menge)) { zs.forEach(z => erg.zutaten.push(z)); letzteArt = 'z'; if (modus === null && erg.zutaten.length >= 2) modus = 'gemischt'; return; }
       // Schritt?
       if (erg.zutaten.length || modus === 'schritte' || abschnitt) { schrittDazu(zeile); return; }
       vorZutaten.push(sauber); vorRoh.push(zeile);
     });
+    if (!vorZutaten.length && ersterKopf) { vorZutaten.push(ersterKopf); vorRoh.push(ersterKopf); }
     // Titel: erste sinnvolle Zeile vor den Zutaten
     const titelZeile = vorZutaten.find(z => z.length >= 3 && !/^(werbung|anzeige|ad|unbezahlte werbung)\b/i.test(z) && !/^(тгк|tgk|telegram)\b/i.test(z));
     if (titelZeile) {

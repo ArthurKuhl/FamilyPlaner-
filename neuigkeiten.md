@@ -1,6 +1,10 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-11 | 🎵 TikTok-Rezepte: Zutaten statt Riesen-Titel
+- Die Beschreibung wird jetzt bevorzugt mit Zeilenumbrüchen abgerufen und Zeile für Zeile übersetzt – die Zutatenliste bleibt erhalten
+- Kommt der Text doch als Fließtext, erkennt die App Abschnitte („Teig:“, „Vanillecreme:“), Zutatenlisten mit Kommas und Sätze als Schritte
+
 ## 2026-12-11 | 🎵 TikTok-Import zuverlässiger
 - Die Beschreibung wird jetzt auf mehreren Wegen abgerufen (oEmbed, Einbettungs-Seite, Videoseite)
 - Klappt es trotzdem nicht, zeigt die App einen Tipp (Screenshot + Google Lens → „📋 Rezepttext einfügen“) und kleine Technik-Infos zur Fehlersuche
