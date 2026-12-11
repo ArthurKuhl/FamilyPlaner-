@@ -9,6 +9,7 @@ on:
       - 'functions/**'
       - 'firebase.json'
       - '.github/workflows/firebase-functions.yml'
+      - '.github/scripts/**'
   workflow_dispatch:
 
 jobs:
@@ -21,10 +22,14 @@ jobs:
           node-version: 22
       - name: Abhängigkeiten installieren
         run: npm install --prefix functions
+      - name: Firebase-CLI installieren (mit Fix für firebase-tools #11709)
+        run: |
+          npm install --no-audit --no-fund --prefix "$RUNNER_TEMP/ft" firebase-tools@latest
+          node .github/scripts/firebase-tools-fix.js "$RUNNER_TEMP/ft/node_modules/firebase-tools/lib/gcp/cloudfunctionsv2.js"
       - name: Zu Firebase hochladen
         env:
           SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
           printf '%s' "$SA_JSON" > "$RUNNER_TEMP/sa.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
-          npx --yes firebase-tools@latest deploy --only functions --project familyplaner-733de --non-interactive --force
+          "$RUNNER_TEMP/ft/node_modules/.bin/firebase" deploy --only functions --project familyplaner-733de --non-interactive --force
