@@ -1,6 +1,13 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-11 | 📋 Beet-Steckbrief: Standort, Erde & passende Pflanzen
+- Jedes Beet bekommt einen Steckbrief: Sonne, Ausrichtung, Erde (lehmig, sandig, mager, humos), Feuchte, Kalk, Erdtiefe und Art (Gartenbeet, Hochbeet, Kübel) – schon beim Anlegen unter „➕ Neu“ oder später im Beet
+- „🌱 Was passt in dieses Beet?“ sortiert alle Pflanzen nach Eignung, mit ✅/⚠️/❌ für Licht, Erde, Feuchte, Kalk, Tiefe und Wärme, dazu Filter (Gemüse, Kräuter, Blumen, Obst, heimisch, 🐝 4+) und „＋ Ins Beet“
+- Warnungen für Pflanzen, die schon im Beet stehen (z. B. Lavendel in Lehm, Heidelbeere auf Kalk, Möhren in flacher Erde) – jeweils mit Abhilfe
+- Bodentipps je Erdart und eine Anleitung zur Fingerprobe und zum Kalk-Test
+- Garten-Check bewertet den Standort jetzt mit Erde und Tiefe; der Anbaurechner zeigt je Gemüse das am besten passende Beet
+
 ## 2026-12-11 | 🐝 Ökologischer Wert für Pflanzen
 - Jede Pflanze zeigt im Pflanzenpanel und im Lexikon ihren Öko-Wert (1–5 🐝) mit Aufschlüsselung: heimisch, Bienen, Falter/Raupen, Vögel – Richtwerte für Südwestdeutschland
 - Bei Rosen, Nelken, Hibiskus, Dahlien & Co. lässt sich „ungefüllt / gefüllt“ einstellen – der Wert passt sich an
