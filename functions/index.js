@@ -691,25 +691,41 @@ async function jsonHolen(adresse) {
   const { html } = await sicherHolen(adresse, { accept: 'application/json', ua: BROWSER_UA });
   return JSON.parse(html);
 }
-async function tiktokText(url) {
-  const sauber = url.split('?')[0];
+const DESKTOP_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
+// JSON-String an einer Stelle wie "desc":"…" sicher auslesen
+function jsonFeld(html, feld) {
+  const m = new RegExp('"' + feld + '"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"').exec(html || '');
+  if (!m) return '';
+  try { return JSON.parse('"' + m[1] + '"'); } catch (e) { return ''; }
+}
+async function tiktokText(url, diag) {
   const erg = { text: '', autor: '', bild: '' };
-  try {
-    const o = await jsonHolen('https://www.tiktok.com/oembed?url=' + encodeURIComponent(sauber));
-    erg.text = String(o.title || ''); erg.autor = o.author_unique_id ? '@' + o.author_unique_id : (o.author_name || ''); erg.bild = o.thumbnail_url || '';
-  } catch (e) { console.warn('tiktok oembed', e && e.message); }
-  if (!erg.text) { // Ersatz: Daten aus der Videoseite
+  const id = (/\/(?:video|v|photo)\/(\d{8,})/.exec(url) || [])[1] || '';
+  const nutzer = (/tiktok\.com\/@([\w.\-]+)/.exec(url) || [])[1] || '';
+  diag.id = id; diag.nutzer = nutzer;
+  // 1) oEmbed – mit verschiedenen Schreibweisen der Adresse
+  const kandidaten = [...new Set([url.split('?')[0], id && nutzer ? `https://www.tiktok.com/@${nutzer}/video/${id}` : '', id ? `https://www.tiktok.com/@_/video/${id}` : ''].filter(Boolean))];
+  for (const k of kandidaten) {
     try {
-      const { html } = await sicherHolen(sauber, { ua: BROWSER_UA });
-      const m = /<script[^>]+id=["']__UNIVERSAL_DATA_FOR_REHYDRATION__["'][^>]*>([\s\S]*?)<\/script>/i.exec(html);
-      if (m) {
-        const d = JSON.parse(m[1]);
-        const item = d && d.__DEFAULT_SCOPE__ && d.__DEFAULT_SCOPE__['webapp.video-detail'] && d.__DEFAULT_SCOPE__['webapp.video-detail'].itemInfo && d.__DEFAULT_SCOPE__['webapp.video-detail'].itemInfo.itemStruct;
-        if (item) { erg.text = item.desc || ''; erg.autor = erg.autor || (item.author && item.author.uniqueId ? '@' + item.author.uniqueId : ''); erg.bild = erg.bild || (item.video && (item.video.cover || item.video.originCover)) || ''; }
-      }
-      if (!erg.text) erg.text = metaWert(html, 'og:description') || metaWert(html, 'description');
-      if (!erg.bild) erg.bild = metaWert(html, 'og:image');
-    } catch (e) { console.warn('tiktok seite', e && e.message); }
+      const o = await jsonHolen('https://www.tiktok.com/oembed?url=' + encodeURIComponent(k));
+      if (o && o.title) { erg.text = String(o.title); erg.autor = o.author_unique_id ? '@' + o.author_unique_id : (o.author_name || ''); erg.bild = o.thumbnail_url || ''; diag.oembed = 'ok'; break; }
+      diag.oembed = 'leer';
+    } catch (e) { diag.oembed = String(e && e.message).slice(0, 80); }
+  }
+  // 2) Einbettungs-Seite / Videoseite: "desc" aus den eingebetteten Daten
+  const seiten = [id ? `https://www.tiktok.com/embed/v2/${id}` : '', id ? `https://www.tiktok.com/@${nutzer || '_'}/video/${id}` : url.split('?')[0]].filter(Boolean);
+  for (const seite of seiten) {
+    if (erg.text) break;
+    try {
+      const { html } = await sicherHolen(seite, { ua: DESKTOP_UA });
+      const text = jsonFeld(html, 'desc') || jsonFeld(html, 'videoDesc') || '';
+      if (text) { erg.text = text; diag.seite = 'ok ' + seite.split('/')[3]; }
+      else diag.seite = 'ohne Text (' + html.length + ' Zeichen)';
+      erg.autor = erg.autor || (jsonFeld(html, 'uniqueId') ? '@' + jsonFeld(html, 'uniqueId') : '');
+      erg.bild = erg.bild || jsonFeld(html, 'cover') || jsonFeld(html, 'originCover') || metaWert(html, 'og:image');
+      const og = metaWert(html, 'og:description');
+      if (!erg.text && og && !/^TikTok|make your day/i.test(og)) erg.text = og;
+    } catch (e) { diag.seite = String(e && e.message).slice(0, 80); }
   }
   return erg;
 }
@@ -794,11 +810,13 @@ exports.rezeptImport = onRequest({ region: 'europe-west3', memory: '256MiB', inv
     let plattform = plattformVon(new URL(adresse).hostname);
     // TikTok/Instagram: Kurzlinks auflösen, dann Beschreibung lesen (die Videoseiten selbst enthalten kein Rezept)
     if (plattform === 'tiktok' || plattform === 'instagram') {
-      const { url } = await sicherHolen(adresse, { nurUrl: true, ua: BROWSER_UA });
+      const { url } = await sicherHolen(adresse, { nurUrl: true, ua: DESKTOP_UA });
       plattform = plattformVon(new URL(url).hostname);
-      const s = plattform === 'tiktok' ? await tiktokText(url) : await instagramText(url);
+      const diag = { url: url.split('?')[0].slice(0, 120) };
+      const s = plattform === 'tiktok' ? await tiktokText(url, diag) : await instagramText(url);
+      if (!s.text) console.warn('rezeptImport ohne Text', JSON.stringify(diag));
       const ue = await textUebersetzt(s.text.slice(0, 6000));
-      res.json(Object.assign({ sozial: true, plattform, autor: s.autor.slice(0, 60), bildDaten: await bildAlsDaten(s.bild), quelle: url.split('?')[0] }, ue));
+      res.json(Object.assign({ sozial: true, plattform, autor: s.autor.slice(0, 60), bildDaten: await bildAlsDaten(s.bild), quelle: url.split('?')[0], diag: s.text ? undefined : diag }, ue));
       return;
     }
     const { html, url } = await sicherHolen(adresse);
