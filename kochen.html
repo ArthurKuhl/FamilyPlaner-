@@ -2578,7 +2578,12 @@
     const nZ = (r.zutaten || []).length, nS = (r.schritte || []).length;
     const von = quelleName(editQuelle);
     if (d.sozial && !nZ) {
-      status.innerHTML = '💡 In der Beschreibung' + (von ? ' (' + escapeHtml(von) + ')' : '') + ' steht kein Rezept. Du kannst es trotzdem als <b>Rezept-Idee</b> speichern – mit Vorschaubild und „▶️ Video ansehen“ – und die Zutaten beim Anschauen ergänzen.';
+      const leer = !String(d.text || '').trim();
+      status.innerHTML = (leer
+        ? '💡 Die Beschreibung ließ sich nicht abrufen' + (von ? ' (' + escapeHtml(von) + ')' : '') + '. Tipp: In TikTok einen Screenshot der Beschreibung machen, mit Google Lens den Text kopieren und über „📋 Rezepttext einfügen“ übernehmen.'
+        : '💡 In der Beschreibung' + (von ? ' (' + escapeHtml(von) + ')' : '') + ' steht kein Rezept.') +
+        ' Du kannst es auch als <b>Rezept-Idee</b> speichern – mit „▶️ Video ansehen“ – und die Zutaten beim Anschauen ergänzen.' +
+        (d.diag ? '<br><small style="opacity:.6">Technik: ' + escapeHtml(Object.entries(d.diag).map(([k, v]) => k + '=' + v).join(' · ')) + '</small>' : '');
     } else {
       status.textContent = '✓ Übernommen' + (von ? ' von ' + von : '') + ' – ' + nZ + ' Zutaten, ' + nS + ' Schritte.' + uebersetzHinweis(d) + ' Bitte kurz prüfen und speichern.';
     }
