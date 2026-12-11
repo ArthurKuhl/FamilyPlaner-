@@ -703,29 +703,34 @@ async function tiktokText(url, diag) {
   const id = (/\/(?:video|v|photo)\/(\d{8,})/.exec(url) || [])[1] || '';
   const nutzer = (/tiktok\.com\/@([\w.\-]+)/.exec(url) || [])[1] || '';
   diag.id = id; diag.nutzer = nutzer;
-  // 1) oEmbed – mit verschiedenen Schreibweisen der Adresse
-  const kandidaten = [...new Set([url.split('?')[0], id && nutzer ? `https://www.tiktok.com/@${nutzer}/video/${id}` : '', id ? `https://www.tiktok.com/@_/video/${id}` : ''].filter(Boolean))];
-  for (const k of kandidaten) {
-    try {
-      const o = await jsonHolen('https://www.tiktok.com/oembed?url=' + encodeURIComponent(k));
-      if (o && o.title) { erg.text = String(o.title); erg.autor = o.author_unique_id ? '@' + o.author_unique_id : (o.author_name || ''); erg.bild = o.thumbnail_url || ''; diag.oembed = 'ok'; break; }
-      diag.oembed = 'leer';
-    } catch (e) { diag.oembed = String(e && e.message).slice(0, 80); }
-  }
-  // 2) Einbettungs-Seite / Videoseite: "desc" aus den eingebetteten Daten
+  const zeilenZahl = (t) => (String(t || '').match(/\n/g) || []).length;
+  // 1) Einbettungs-Seite / Videoseite: "desc" aus den eingebetteten Daten (mit Zeilenumbrüchen)
   const seiten = [id ? `https://www.tiktok.com/embed/v2/${id}` : '', id ? `https://www.tiktok.com/@${nutzer || '_'}/video/${id}` : url.split('?')[0]].filter(Boolean);
   for (const seite of seiten) {
-    if (erg.text) break;
+    if (zeilenZahl(erg.text) >= 2) break;
     try {
       const { html } = await sicherHolen(seite, { ua: DESKTOP_UA });
       const text = jsonFeld(html, 'desc') || jsonFeld(html, 'videoDesc') || '';
-      if (text) { erg.text = text; diag.seite = 'ok ' + seite.split('/')[3]; }
+      if (text && zeilenZahl(text) >= zeilenZahl(erg.text)) { erg.text = text; diag.seite = 'ok ' + seite.split('/')[3] + ' (' + zeilenZahl(text) + ' Zeilen)'; }
       else diag.seite = 'ohne Text (' + html.length + ' Zeichen)';
       erg.autor = erg.autor || (jsonFeld(html, 'uniqueId') ? '@' + jsonFeld(html, 'uniqueId') : '');
       erg.bild = erg.bild || jsonFeld(html, 'cover') || jsonFeld(html, 'originCover') || metaWert(html, 'og:image');
-      const og = metaWert(html, 'og:description');
-      if (!erg.text && og && !/^TikTok|make your day/i.test(og)) erg.text = og;
     } catch (e) { diag.seite = String(e && e.message).slice(0, 80); }
+  }
+  // 2) oEmbed – liefert Ersteller und Vorschaubild, den Text oft nur ohne Zeilenumbrüche
+  const kandidaten = [...new Set([url.split('?')[0], id && nutzer ? `https://www.tiktok.com/@${nutzer}/video/${id}` : '', id ? `https://www.tiktok.com/@_/video/${id}` : ''].filter(Boolean))];
+  for (const k of kandidaten) {
+    if (erg.autor && erg.bild && erg.text) break;
+    try {
+      const o = await jsonHolen('https://www.tiktok.com/oembed?url=' + encodeURIComponent(k));
+      if (o && o.title) {
+        if (!erg.text || zeilenZahl(o.title) > zeilenZahl(erg.text)) erg.text = String(o.title);
+        erg.autor = erg.autor || (o.author_unique_id ? '@' + o.author_unique_id : (o.author_name || ''));
+        erg.bild = erg.bild || o.thumbnail_url || '';
+        diag.oembed = 'ok (' + zeilenZahl(o.title) + ' Zeilen)'; break;
+      }
+      diag.oembed = 'leer';
+    } catch (e) { diag.oembed = String(e && e.message).slice(0, 80); }
   }
   return erg;
 }
@@ -777,16 +782,20 @@ function wohlDeutsch(t) {
 }
 async function uebersetzen(text) {
   if (!text || wohlDeutsch(text)) return { text, sprache: 'de' };
+  const zeilen = text.slice(0, 6000).split('\n').slice(0, 120);
   const { access_token: token } = await applicationDefault().getAccessToken();
   const antwort = await fetch('https://translation.googleapis.com/language/translate/v2', {
     method: 'POST', signal: AbortSignal.timeout(10000),
     headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'x-goog-user-project': process.env.GCLOUD_PROJECT || process.env.GCP_PROJECT || '' },
-    body: JSON.stringify({ q: text.slice(0, 6000), target: 'de', format: 'text' }),
+    // Zeile für Zeile übersetzen, damit Zeilenumbrüche (Zutatenliste!) erhalten bleiben
+    body: JSON.stringify({ q: zeilen.map(z => z.trim()).filter(Boolean), target: 'de', format: 'text' }),
   });
   const d = await antwort.json().catch(() => ({}));
   if (!antwort.ok) throw new Error((d.error && d.error.message) || ('Übersetzung: ' + antwort.status));
-  const t = d.data && d.data.translations && d.data.translations[0];
-  return { text: t ? t.translatedText : text, sprache: (t && t.detectedSourceLanguage) || '' };
+  const tr = (d.data && d.data.translations) || [];
+  let i = 0;
+  const ergebnis = zeilen.map(z => z.trim() ? ((tr[i++] || {}).translatedText || z) : '').join('\n');
+  return { text: ergebnis, sprache: (tr[0] && tr[0].detectedSourceLanguage) || '' };
 }
 async function textUebersetzt(text) {
   try { const u = await uebersetzen(text); return { text: u.text, original: u.sprache && u.sprache !== 'de' ? text : '', sprache: u.sprache }; }
@@ -816,7 +825,7 @@ exports.rezeptImport = onRequest({ region: 'europe-west3', memory: '256MiB', inv
       const s = plattform === 'tiktok' ? await tiktokText(url, diag) : await instagramText(url);
       if (!s.text) console.warn('rezeptImport ohne Text', JSON.stringify(diag));
       const ue = await textUebersetzt(s.text.slice(0, 6000));
-      res.json(Object.assign({ sozial: true, plattform, autor: s.autor.slice(0, 60), bildDaten: await bildAlsDaten(s.bild), quelle: url.split('?')[0], diag: s.text ? undefined : diag }, ue));
+      res.json(Object.assign({ sozial: true, plattform, autor: s.autor.slice(0, 60), bildDaten: await bildAlsDaten(s.bild), quelle: url.split('?')[0], diag }, ue));
       return;
     }
     const { html, url } = await sicherHolen(adresse);
