@@ -159,6 +159,15 @@
   .opt-reihe { display: flex; gap: 6px; flex-wrap: wrap; }
   .opt { padding: 6px 12px; border-radius: var(--radius-pill); font-size: 0.75rem; font-weight: 600; border: 1px solid var(--parchment); background: var(--white); color: var(--bark); cursor: pointer; }
   .opt.aktiv { color: var(--on-moss, var(--white)); border-color: transparent; background: var(--moss); }
+  .opt:disabled { opacity: 0.4; cursor: default; }
+  .skizze-reihe { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .skizze-zoomwert { font-size: 0.72rem; font-weight: 700; color: var(--bark); min-width: 42px; text-align: center; }
+  .skizze-auswahlinfo { font-size: 0.72rem; font-weight: 700; color: #c46b41; margin-right: 4px; }
+  .skizze-hg-menue { border: 1px solid var(--parchment); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; background: var(--white); display: flex; flex-direction: column; gap: 8px; }
+  .skizze-hg-titel { font-size: 0.76rem; font-weight: 700; color: var(--soil); }
+  .skizze-hg-fotos { display: flex; gap: 6px; overflow-x: auto; }
+  .skizze-hg-fotos img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 1px solid var(--parchment); flex: none; }
+  .skizze-hg-deck { font-size: 0.72rem; color: var(--bark); display: flex; align-items: center; gap: 6px; }
   .opt.aktiv[style*="background"] { color: #fff; } /* Personenfarbe als Hintergrund: weiße Schrift */
 
   .ez-info { font-size: 0.82rem; color: var(--text-light, #888); margin: -4px 0 4px; }
@@ -569,12 +578,12 @@
       <label for="fSkizzeName">Name (optional)</label>
       <input type="text" id="fSkizzeName" placeholder="z.B. Grundriss, Seitenansicht...">
     </div>
-    <div id="skizzeToolbar" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px"></div>
-    <div id="skizzeAuswahlleiste" style="display:none;gap:6px;margin-bottom:8px"></div>
+    <div id="skizzeToolbar" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px"></div>
+    <div id="skizzeAuswahlleiste" style="display:none;gap:6px;margin-bottom:8px;flex-wrap:wrap;align-items:center"></div>
     <div style="border:1px solid var(--parchment);border-radius:8px;overflow:hidden;touch-action:none">
-      <canvas id="skizzeCanvas" width="800" height="500" style="width:100%;height:auto;display:block;background:#fff;cursor:crosshair"></canvas>
+      <canvas id="skizzeCanvas" width="800" height="500" style="width:100%;height:auto;display:block;background:#fff;cursor:crosshair;touch-action:none"></canvas>
     </div>
-    <p style="font-size:0.65rem;color:var(--bark);opacity:0.75;margin-top:6px">Grobe Skizze – kein Maßstab, kein CAD-Ersatz. Ideal für schnelle Ideen-/Grundriss-Notizen.</p>
+    <p style="font-size:0.65rem;color:var(--bark);opacity:0.75;margin-top:6px">Zwei Finger: zoomen &amp; verschieben · Auswählen: Rahmen um mehrere Formen ziehen, an den Ecken die Größe ändern, am ↻-Griff drehen · 📏 Maßstab: Längen &amp; Flächen werden angezeigt.</p>
     <div class="modal-btns">
       <button class="btn btn-secondary" id="btnSkizzeAbbrechen">Abbrechen</button>
       <button class="btn btn-primary" id="btnSkizzeSpeichern">💾 Speichern</button>
@@ -1407,7 +1416,10 @@
     (entfernt.fotos || []).forEach(f => cloudFotoSpaeterLoeschen(f));
   });
 
-  // --- SKIZZEN (grobe 2D-Zeichnungen pro Projekt) ---
+  // --- SKIZZEN (2D-Zeichnungen pro Projekt) ---
+  // Formen: { type: freehand|line|rect|circle|text|dim|eraser, points:[{x,y}], color, width, rot?, fill?, dash?, text?, size? }
+  // Weltkoordinaten = 800×500-Grundfläche; Ansicht (Zoom/Verschieben) nur für die Anzeige.
+  // Skizze: { id, name, shapes, thumb, massstab? (cm je Kästchen), hintergrund? { src, deck } }
   let skizzeProjektId = null;
   let skizzeBearbeiteId = null;
   let skizzeShapes = [];
@@ -1415,59 +1427,86 @@
   let skizzeFarbe = '#3a2e1f';
   let skizzeStrichstaerke = 3;
   let skizzeRasterAn = false;
+  let skizzeEinrasten = true;
+  let skizzeFuellung = false;
+  let skizzeGestrichelt = false;
+  let skizzeMassstab = 0;          // cm je Rasterkästchen (0 = kein Maßstab)
+  let skizzeHintergrund = null;    // { src, deck }
+  let skizzeHgBild = null;         // geladenes Image
   let skizzeZeichnung = null;
-  let skizzeZeichnet = false;
-  let skizzeAusgewaehlt = null;
-  let skizzeZiehStart = null;
-  let skizzeZiehtGerade = false;
+  let skizzeAuswahl = [];          // ausgewählte Formen
+  let skizzeAktion = null;         // { art: 'ziehen'|'drehen'|'groesse'|'rahmen'|'zeichnen', … }
+  let skizzeVerlauf = [], skizzeWiederholen = [];
+  const skizzeAnsicht = { z: 1, ox: 0, oy: 0 };
+  const skizzeZeiger = new Map(); // aktive Finger (für Zwei-Finger-Zoom)
+  let skizzePinch = null;
+  const SKIZZE_RASTER = 25;
 
   const skizzeCanvas = document.getElementById('skizzeCanvas');
   const skizzeCtx = skizzeCanvas.getContext('2d');
+  const skizzeEbene = document.createElement('canvas');
+  skizzeEbene.width = skizzeCanvas.width; skizzeEbene.height = skizzeCanvas.height;
+  const skizzeEbeneCtx = skizzeEbene.getContext('2d');
 
-  function skizzeCanvasPos(e) {
+  // ---------- Koordinaten ----------
+  function skizzeBildschirmPos(e) {
     const rect = skizzeCanvas.getBoundingClientRect();
-    const scaleX = skizzeCanvas.width / rect.width;
-    const scaleY = skizzeCanvas.height / rect.height;
-    return { x: (e.clientX - rect.left) * scaleX, y: (e.clientY - rect.top) * scaleY };
+    return { x: (e.clientX - rect.left) * skizzeCanvas.width / rect.width, y: (e.clientY - rect.top) * skizzeCanvas.height / rect.height };
   }
-
-  function skizzeZeichneRaster() {
-    if (!skizzeRasterAn) return;
-    skizzeCtx.save();
-    skizzeCtx.strokeStyle = 'rgba(58,46,31,0.12)';
-    skizzeCtx.lineWidth = 1;
-    const step = 25;
-    for (let x = 0; x <= skizzeCanvas.width; x += step) { skizzeCtx.beginPath(); skizzeCtx.moveTo(x, 0); skizzeCtx.lineTo(x, skizzeCanvas.height); skizzeCtx.stroke(); }
-    for (let y = 0; y <= skizzeCanvas.height; y += step) { skizzeCtx.beginPath(); skizzeCtx.moveTo(0, y); skizzeCtx.lineTo(skizzeCanvas.width, y); skizzeCtx.stroke(); }
-    skizzeCtx.restore();
+  // Canvas ist 800 px breit, wird aber kleiner angezeigt → Griffe/Beschriftungen entsprechend größer zeichnen
+  function skizzeUi() { const w = skizzeCanvas.getBoundingClientRect().width; return w ? Math.max(1, skizzeCanvas.width / w) : 1; }
+  function skizzeWelt(p) { return { x: (p.x - skizzeAnsicht.ox) / skizzeAnsicht.z, y: (p.y - skizzeAnsicht.oy) / skizzeAnsicht.z }; }
+  function skizzeCanvasPos(e) { return skizzeWelt(skizzeBildschirmPos(e)); }
+  function skizzeRaste(p) {
+    if (!skizzeEinrasten || !skizzeRasterAn) return p;
+    return { x: Math.round(p.x / SKIZZE_RASTER) * SKIZZE_RASTER, y: Math.round(p.y / SKIZZE_RASTER) * SKIZZE_RASTER };
   }
+  function skizzeDreh(p, c, w) { const cs = Math.cos(w), sn = Math.sin(w); const dx = p.x - c.x, dy = p.y - c.y; return { x: c.x + dx * cs - dy * sn, y: c.y + dx * sn + dy * cs }; }
 
-  function skizzeZeichneShape(s) {
-    skizzeCtx.lineWidth = s.width;
-    skizzeCtx.lineCap = 'round';
-    skizzeCtx.lineJoin = 'round';
-    skizzeCtx.strokeStyle = (s.type === 'eraser') ? '#ffffff' : s.color;
-    skizzeCtx.fillStyle = s.color;
-    if (s.type === 'freehand' || s.type === 'eraser') {
-      skizzeCtx.beginPath();
-      s.points.forEach((pt, i) => { if (i === 0) skizzeCtx.moveTo(pt.x, pt.y); else skizzeCtx.lineTo(pt.x, pt.y); });
-      skizzeCtx.stroke();
-    } else if (s.type === 'line') {
-      skizzeCtx.beginPath(); skizzeCtx.moveTo(s.points[0].x, s.points[0].y); skizzeCtx.lineTo(s.points[1].x, s.points[1].y); skizzeCtx.stroke();
-    } else if (s.type === 'rect') {
-      const [a, b] = s.points;
-      skizzeCtx.strokeRect(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(b.x - a.x), Math.abs(b.y - a.y));
-    } else if (s.type === 'circle') {
-      const [a, b] = s.points;
-      const rx = Math.abs(b.x - a.x) / 2, ry = Math.abs(b.y - a.y) / 2;
-      const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
-      skizzeCtx.beginPath(); skizzeCtx.ellipse(cx, cy, Math.max(rx, 1), Math.max(ry, 1), 0, 0, Math.PI * 2); skizzeCtx.stroke();
-    } else if (s.type === 'text') {
-      skizzeCtx.font = (s.width * 6 + 10) + 'px sans-serif';
-      skizzeCtx.fillText(s.text || '', s.points[0].x, s.points[0].y);
+  // ---------- Maße ----------
+  function skizzeLaengeText(px) {
+    if (!skizzeMassstab) return '';
+    const cm = px / SKIZZE_RASTER * skizzeMassstab;
+    return cm >= 100 ? (cm / 100).toLocaleString('de-DE', { maximumFractionDigits: 2 }) + ' m' : Math.round(cm) + ' cm';
+  }
+  function skizzeFlaecheText(wPx, hPx) {
+    if (!skizzeMassstab) return '';
+    const m2 = (wPx / SKIZZE_RASTER * skizzeMassstab / 100) * (hPx / SKIZZE_RASTER * skizzeMassstab / 100);
+    return m2.toLocaleString('de-DE', { maximumFractionDigits: 2 }) + ' m²';
+  }
+  function skizzeMassText(s) {
+    if (s.type === 'line' || s.type === 'dim') return skizzeLaengeText(Math.hypot(s.points[1].x - s.points[0].x, s.points[1].y - s.points[0].y));
+    if (s.type === 'rect' || s.type === 'circle') {
+      const w = Math.abs(s.points[1].x - s.points[0].x), h = Math.abs(s.points[1].y - s.points[0].y);
+      if (!skizzeMassstab) return '';
+      if (s.type === 'circle') return 'Ø ' + skizzeLaengeText(w) + (Math.abs(w - h) > 1 ? ' × ' + skizzeLaengeText(h) : '');
+      return skizzeLaengeText(w) + ' × ' + skizzeLaengeText(h) + ' = ' + skizzeFlaecheText(w, h);
     }
+    return '';
   }
 
+  // ---------- Geometrie ----------
+  function skizzeTextGroesse(s) { return s.size || (s.width * 6 + 10); }
+  function skizzeLokaleBounds(s) {
+    if (s.type === 'text') {
+      const g = skizzeTextGroesse(s);
+      skizzeCtx.save(); skizzeCtx.font = g + 'px sans-serif'; const w = skizzeCtx.measureText(s.text || '').width; skizzeCtx.restore();
+      return { minX: s.points[0].x, minY: s.points[0].y - g, maxX: s.points[0].x + Math.max(w, 4), maxY: s.points[0].y + g * 0.25 };
+    }
+    const xs = s.points.map(p => p.x), ys = s.points.map(p => p.y);
+    return { minX: Math.min(...xs), minY: Math.min(...ys), maxX: Math.max(...xs), maxY: Math.max(...ys) };
+  }
+  function skizzeMitte(s) { const b = skizzeLokaleBounds(s); return { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 }; }
+  // Eckpunkte des (gedrehten) Rahmens in Weltkoordinaten
+  function skizzeRahmenEcken(s, pad) {
+    const b = skizzeLokaleBounds(s), c = skizzeMitte(s), r = s.rot || 0;
+    pad = pad == null ? Math.max(6 * skizzeUi() / skizzeAnsicht.z, s.width / 2 + 4) : pad;
+    return [[b.minX - pad, b.minY - pad], [b.maxX + pad, b.minY - pad], [b.maxX + pad, b.maxY + pad], [b.minX - pad, b.maxY + pad]].map(([x, y]) => skizzeDreh({ x, y }, c, r));
+  }
+  function skizzeWeltBounds(s) {
+    const e = skizzeRahmenEcken(s, 0);
+    return { minX: Math.min(...e.map(p => p.x)), minY: Math.min(...e.map(p => p.y)), maxX: Math.max(...e.map(p => p.x)), maxY: Math.max(...e.map(p => p.y)) };
+  }
   function skizzeDistanzPunktZuStrecke(p, a, b) {
     const dx = b.x - a.x, dy = b.y - a.y;
     const len2 = dx * dx + dy * dy;
@@ -1476,200 +1515,630 @@
     t = Math.max(0, Math.min(1, t));
     return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
   }
-  function skizzeShapeBounds(s) {
-    if (s.type === 'text') {
-      skizzeCtx.font = (s.width * 6 + 10) + 'px sans-serif';
-      const w = skizzeCtx.measureText(s.text || '').width;
-      const h = s.width * 6 + 10;
-      return { minX: s.points[0].x - 2, minY: s.points[0].y - h, maxX: s.points[0].x + w + 2, maxY: s.points[0].y + 4 };
+  function skizzeShapeTreffer(s, posWelt) {
+    if (s.type === 'eraser') return false;
+    const pos = s.rot ? skizzeDreh(posWelt, skizzeMitte(s), -s.rot) : posWelt;
+    const tol = Math.max(9 * skizzeUi() / skizzeAnsicht.z, s.width * 1.5);
+    const b = skizzeLokaleBounds(s);
+    if (pos.x < b.minX - tol || pos.x > b.maxX + tol || pos.y < b.minY - tol || pos.y > b.maxY + tol) return false;
+    if (s.type === 'text' || (s.type === 'rect' && s.fill)) return true;
+    if (s.type === 'rect') {
+      const [a, c] = [{ x: b.minX, y: b.minY }, { x: b.maxX, y: b.maxY }];
+      const kanten = [[a, { x: c.x, y: a.y }], [{ x: c.x, y: a.y }, c], [c, { x: a.x, y: c.y }], [{ x: a.x, y: c.y }, a]];
+      return kanten.some(([p, q]) => skizzeDistanzPunktZuStrecke(pos, p, q) <= tol) || (b.maxX - b.minX < 40 || b.maxY - b.minY < 40);
     }
-    const xs = s.points.map(p => p.x), ys = s.points.map(p => p.y);
-    const pad = Math.max(10, s.width);
-    return { minX: Math.min(...xs) - pad, minY: Math.min(...ys) - pad, maxX: Math.max(...xs) + pad, maxY: Math.max(...ys) + pad };
-  }
-  function skizzeShapeTreffer(s, pos) {
-    const b = skizzeShapeBounds(s);
-    if (pos.x < b.minX || pos.x > b.maxX || pos.y < b.minY || pos.y > b.maxY) return false;
-    if (s.type === 'rect' || s.type === 'text') return true;
     if (s.type === 'circle') {
-      const [a, b2] = s.points;
-      const rx = Math.abs(b2.x - a.x) / 2, ry = Math.abs(b2.y - a.y) / 2;
-      const cx = (a.x + b2.x) / 2, cy = (a.y + b2.y) / 2;
-      const dx = (pos.x - cx) / Math.max(rx, 1), dy = (pos.y - cy) / Math.max(ry, 1);
-      return (dx * dx + dy * dy) <= 1.25;
+      const rx = Math.max((b.maxX - b.minX) / 2, 1), ry = Math.max((b.maxY - b.minY) / 2, 1);
+      const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
+      const d = Math.sqrt(((pos.x - cx) / rx) ** 2 + ((pos.y - cy) / ry) ** 2);
+      return s.fill ? d <= 1.1 : Math.abs(d - 1) * Math.min(rx, ry) <= tol || Math.min(rx, ry) < 20;
     }
-    const toleranz = Math.max(12, s.width * 2);
-    for (let i = 1; i < s.points.length; i++) {
-      if (skizzeDistanzPunktZuStrecke(pos, s.points[i - 1], s.points[i]) <= toleranz) return true;
-    }
-    return s.points.length === 1;
+    for (let i = 1; i < s.points.length; i++) if (skizzeDistanzPunktZuStrecke(pos, s.points[i - 1], s.points[i]) <= tol) return true;
+    return s.points.length === 1 && Math.hypot(pos.x - s.points[0].x, pos.y - s.points[0].y) <= tol;
   }
   function skizzeShapeAnPosition(pos) {
-    for (let i = skizzeShapes.length - 1; i >= 0; i--) {
-      if (skizzeShapeTreffer(skizzeShapes[i], pos)) return skizzeShapes[i];
-    }
+    for (let i = skizzeShapes.length - 1; i >= 0; i--) if (skizzeShapeTreffer(skizzeShapes[i], pos)) return skizzeShapes[i];
     return null;
   }
-  function skizzeVerschiebe(s, dx, dy) {
-    s.points.forEach(p => { p.x += dx; p.y += dy; });
+  function skizzeVerschiebe(s, dx, dy) { s.points.forEach(p => { p.x += dx; p.y += dy; }); }
+  function skizzeGruppenMitte(liste) {
+    const bs = liste.map(skizzeWeltBounds);
+    return { x: (Math.min(...bs.map(b => b.minX)) + Math.max(...bs.map(b => b.maxX))) / 2, y: (Math.min(...bs.map(b => b.minY)) + Math.max(...bs.map(b => b.maxY))) / 2 };
   }
-  function skizzeZeichneAuswahlrahmen(s) {
-    const b = skizzeShapeBounds(s);
-    skizzeCtx.save();
-    skizzeCtx.strokeStyle = '#c46b41';
-    skizzeCtx.lineWidth = 1.5;
-    skizzeCtx.setLineDash([6, 4]);
-    skizzeCtx.strokeRect(b.minX, b.minY, b.maxX - b.minX, b.maxY - b.minY);
-    skizzeCtx.restore();
+  function skizzeDrehen(liste, winkel) {
+    if (!liste.length) return;
+    const g = skizzeGruppenMitte(liste);
+    liste.forEach(s => {
+      const c = skizzeMitte(s), c2 = skizzeDreh(c, g, winkel);
+      skizzeVerschiebe(s, c2.x - c.x, c2.y - c.y);
+      s.rot = (((s.rot || 0) + winkel) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      if (Math.abs(s.rot) < 1e-6 || Math.abs(s.rot - Math.PI * 2) < 1e-6) delete s.rot;
+    });
   }
 
+  // ---------- Verlauf (Rückgängig / Wiederholen) ----------
+  function skizzeMerken() {
+    skizzeVerlauf.push(JSON.stringify(skizzeShapes));
+    if (skizzeVerlauf.length > 80) skizzeVerlauf.shift();
+    skizzeWiederholen = [];
+  }
+  function skizzeZurueck() {
+    if (!skizzeVerlauf.length) return;
+    skizzeWiederholen.push(JSON.stringify(skizzeShapes));
+    skizzeShapes = JSON.parse(skizzeVerlauf.pop());
+    skizzeAuswahl = [];
+    skizzeAllesAktualisieren();
+  }
+  function skizzeVor() {
+    if (!skizzeWiederholen.length) return;
+    skizzeVerlauf.push(JSON.stringify(skizzeShapes));
+    skizzeShapes = JSON.parse(skizzeWiederholen.pop());
+    skizzeAuswahl = [];
+    skizzeAllesAktualisieren();
+  }
+
+  // ---------- Zeichnen ----------
+  function skizzePfeil(ctx, a, b, gr) {
+    const w = Math.atan2(b.y - a.y, b.x - a.x);
+    ctx.beginPath();
+    ctx.moveTo(b.x - gr * Math.cos(w - 0.45), b.y - gr * Math.sin(w - 0.45)); ctx.lineTo(b.x, b.y); ctx.lineTo(b.x - gr * Math.cos(w + 0.45), b.y - gr * Math.sin(w + 0.45));
+    ctx.stroke();
+  }
+  function skizzeBeschriftung(ctx, text, x, y, winkel, groesse, farbe) {
+    if (!text) return;
+    ctx.save();
+    ctx.translate(x, y);
+    let w = winkel; if (w > Math.PI / 2 || w < -Math.PI / 2) w += Math.PI;
+    ctx.rotate(w);
+    ctx.font = '600 ' + groesse + 'px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    const tw = ctx.measureText(text).width;
+    ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillRect(-tw / 2 - 3, -groesse - 3, tw + 6, groesse + 2);
+    ctx.fillStyle = farbe; ctx.fillText(text, 0, -2);
+    ctx.restore();
+  }
+  function skizzeZeichneShape(s, ctx) {
+    ctx = ctx || skizzeEbeneCtx;
+    ctx.save();
+    if (s.rot) { const c = skizzeMitte(s); ctx.translate(c.x, c.y); ctx.rotate(s.rot); ctx.translate(-c.x, -c.y); }
+    ctx.lineWidth = s.width;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = s.color;
+    ctx.fillStyle = s.color;
+    if (s.dash) ctx.setLineDash([s.width * 3 + 4, s.width * 2 + 4]);
+    if (s.type === 'eraser') ctx.globalCompositeOperation = 'destination-out';
+    if (s.type === 'freehand' || s.type === 'eraser') {
+      ctx.beginPath();
+      s.points.forEach((pt, i) => { if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+      if (s.points.length === 1) ctx.lineTo(s.points[0].x + 0.1, s.points[0].y);
+      ctx.stroke();
+    } else if (s.type === 'line') {
+      ctx.beginPath(); ctx.moveTo(s.points[0].x, s.points[0].y); ctx.lineTo(s.points[1].x, s.points[1].y); ctx.stroke();
+    } else if (s.type === 'rect') {
+      const [a, b] = s.points;
+      const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y), w = Math.abs(b.x - a.x), h = Math.abs(b.y - a.y);
+      if (s.fill) { ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = s.fill; ctx.fillRect(x, y, w, h); ctx.restore(); }
+      ctx.strokeRect(x, y, w, h);
+    } else if (s.type === 'circle') {
+      const [a, b] = s.points;
+      const rx = Math.abs(b.x - a.x) / 2, ry = Math.abs(b.y - a.y) / 2;
+      const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+      ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(rx, 1), Math.max(ry, 1), 0, 0, Math.PI * 2);
+      if (s.fill) { ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = s.fill; ctx.fill(); ctx.restore(); }
+      ctx.stroke();
+    } else if (s.type === 'text') {
+      ctx.font = skizzeTextGroesse(s) + 'px sans-serif';
+      ctx.fillText(s.text || '', s.points[0].x, s.points[0].y);
+    } else if (s.type === 'dim') {
+      const [a, b] = s.points;
+      const w = Math.atan2(b.y - a.y, b.x - a.x), n = { x: -Math.sin(w), y: Math.cos(w) }, t = 7 + s.width;
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+      [a, b].forEach(p => { ctx.moveTo(p.x + n.x * t, p.y + n.y * t); ctx.lineTo(p.x - n.x * t, p.y - n.y * t); });
+      ctx.stroke();
+      skizzePfeil(ctx, a, b, 6 + s.width * 1.5); skizzePfeil(ctx, b, a, 6 + s.width * 1.5);
+      const text = s.text || skizzeMassText(s) || '';
+      skizzeBeschriftung(ctx, text, (a.x + b.x) / 2, (a.y + b.y) / 2 - 2, w, 18 + s.width * 1.5, s.color);
+    }
+    ctx.restore();
+  }
+  function skizzeZeichneRaster(ctx, z, ox, oy, w, h) {
+    if (!skizzeRasterAn) return;
+    ctx.save();
+    const schritt = SKIZZE_RASTER * z;
+    if (schritt >= 4) {
+      ctx.strokeStyle = 'rgba(58,46,31,0.12)'; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = ((ox % schritt) + schritt) % schritt; x <= w; x += schritt) { ctx.moveTo(Math.round(x) + 0.5, 0); ctx.lineTo(Math.round(x) + 0.5, h); }
+      for (let y = ((oy % schritt) + schritt) % schritt; y <= h; y += schritt) { ctx.moveTo(0, Math.round(y) + 0.5); ctx.lineTo(w, Math.round(y) + 0.5); }
+      ctx.stroke();
+      // jede 4. Linie etwas kräftiger (1 m bei 25 cm, …)
+      const gross = schritt * 4;
+      ctx.strokeStyle = 'rgba(58,46,31,0.2)';
+      ctx.beginPath();
+      for (let x = ((ox % gross) + gross) % gross; x <= w; x += gross) { ctx.moveTo(Math.round(x) + 0.5, 0); ctx.lineTo(Math.round(x) + 0.5, h); }
+      for (let y = ((oy % gross) + gross) % gross; y <= h; y += gross) { ctx.moveTo(0, Math.round(y) + 0.5); ctx.lineTo(w, Math.round(y) + 0.5); }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // Rendert die Skizze in einen Zielkontext (Ansicht: z, ox, oy). mitHg: Hintergrundfoto zeichnen
+  function skizzeRendern(ziel, w, h, z, ox, oy, mitHg) {
+    ziel.save();
+    ziel.setTransform(1, 0, 0, 1, 0, 0);
+    ziel.clearRect(0, 0, w, h);
+    ziel.fillStyle = '#ffffff'; ziel.fillRect(0, 0, w, h);
+    if (mitHg && skizzeHgBild && skizzeHgBild.complete && skizzeHgBild.naturalWidth) {
+      const iw = skizzeHgBild.naturalWidth, ih = skizzeHgBild.naturalHeight;
+      const f = Math.min(skizzeCanvas.width / iw, skizzeCanvas.height / ih);
+      const bw = iw * f, bh = ih * f, bx = (skizzeCanvas.width - bw) / 2, by = (skizzeCanvas.height - bh) / 2;
+      ziel.globalAlpha = skizzeHintergrund ? (skizzeHintergrund.deck ?? 0.5) : 0.5;
+      ziel.drawImage(skizzeHgBild, bx * z + ox, by * z + oy, bw * z, bh * z);
+      ziel.globalAlpha = 1;
+    }
+    skizzeZeichneRaster(ziel, z, ox, oy, w, h);
+    // Formen auf eigener Ebene – der Radierer entfernt nur Gezeichnetes, nicht Raster oder Foto
+    if (skizzeEbene.width !== w || skizzeEbene.height !== h) { skizzeEbene.width = w; skizzeEbene.height = h; }
+    skizzeEbeneCtx.setTransform(1, 0, 0, 1, 0, 0);
+    skizzeEbeneCtx.clearRect(0, 0, w, h);
+    skizzeEbeneCtx.setTransform(z, 0, 0, z, ox, oy);
+    skizzeShapes.forEach(s => skizzeZeichneShape(s, skizzeEbeneCtx));
+    if (skizzeZeichnung) skizzeZeichneShape(skizzeZeichnung, skizzeEbeneCtx);
+    skizzeEbeneCtx.setTransform(1, 0, 0, 1, 0, 0);
+    ziel.drawImage(skizzeEbene, 0, 0);
+    ziel.restore();
+  }
+  function skizzeZeichneAuswahl() {
+    const ctx = skizzeCtx, z = skizzeAnsicht.z / skizzeUi();
+    ctx.save();
+    ctx.setTransform(skizzeAnsicht.z, 0, 0, skizzeAnsicht.z, skizzeAnsicht.ox, skizzeAnsicht.oy);
+    ctx.lineWidth = 1.5 / z;
+    ctx.strokeStyle = '#c46b41';
+    ctx.setLineDash([6 / z, 4 / z]);
+    skizzeAuswahl.forEach(s => {
+      const e = skizzeRahmenEcken(s);
+      ctx.beginPath(); e.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    if (skizzeAuswahl.length === 1) {
+      const s = skizzeAuswahl[0], e = skizzeRahmenEcken(s), r = 8 / z;
+      // Größen-Griffe an den Ecken
+      e.forEach(p => { ctx.beginPath(); ctx.rect(p.x - r, p.y - r, r * 2, r * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke(); });
+      // Dreh-Griff
+      const g = skizzeDrehGriff(s);
+      ctx.beginPath(); ctx.moveTo((e[0].x + e[1].x) / 2, (e[0].y + e[1].y) / 2); ctx.lineTo(g.x, g.y); ctx.stroke();
+      ctx.beginPath(); ctx.arc(g.x, g.y, 11 / z, 0, Math.PI * 2); ctx.fillStyle = '#c46b41'; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = (14 / z) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('↻', g.x, g.y + 0.5 / z);
+      // Maße der ausgewählten Form
+      const m = skizzeMassText(s);
+      if (m && s.type !== 'dim') { const b = skizzeWeltBounds(s); skizzeBeschriftung(ctx, m, (b.minX + b.maxX) / 2, b.maxY + 24 / z, 0, 12 / z, '#c46b41'); }
+    }
+    ctx.restore();
+  }
+  function skizzeDrehGriff(s) {
+    // Punkt 26 px (Bildschirm) über der Mitte der oberen Kante, senkrecht zur Kante
+    const e = skizzeRahmenEcken(s), r = s.rot || 0;
+    const oben = { x: (e[0].x + e[1].x) / 2, y: (e[0].y + e[1].y) / 2 };
+    const abst = 30 * skizzeUi() / skizzeAnsicht.z;
+    return { x: oben.x + Math.sin(r) * abst, y: oben.y - Math.cos(r) * abst };
+  }
   function skizzeNeuZeichnen() {
-    skizzeCtx.clearRect(0, 0, skizzeCanvas.width, skizzeCanvas.height);
-    skizzeCtx.fillStyle = '#ffffff';
-    skizzeCtx.fillRect(0, 0, skizzeCanvas.width, skizzeCanvas.height);
-    skizzeZeichneRaster();
-    skizzeShapes.forEach(skizzeZeichneShape);
-    if (skizzeZeichnung) skizzeZeichneShape(skizzeZeichnung);
-    if (skizzeAusgewaehlt) skizzeZeichneAuswahlrahmen(skizzeAusgewaehlt);
+    skizzeRendern(skizzeCtx, skizzeCanvas.width, skizzeCanvas.height, skizzeAnsicht.z, skizzeAnsicht.ox, skizzeAnsicht.oy, true);
+    if (skizzeAktion && skizzeAktion.art === 'rahmen') {
+      const a = skizzeAktion.start, b = skizzeAktion.jetzt, z = skizzeAnsicht.z;
+      skizzeCtx.save(); skizzeCtx.setTransform(z, 0, 0, z, skizzeAnsicht.ox, skizzeAnsicht.oy);
+      skizzeCtx.fillStyle = 'rgba(196,107,65,0.08)'; skizzeCtx.strokeStyle = '#c46b41'; skizzeCtx.lineWidth = 1 / z; skizzeCtx.setLineDash([4 / z, 3 / z]);
+      skizzeCtx.fillRect(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+      skizzeCtx.strokeRect(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+      skizzeCtx.restore();
+    }
+    if (skizzeAuswahl.length) skizzeZeichneAuswahl();
+    // Live-Maß beim Zeichnen
+    if (skizzeZeichnung && ['line', 'rect', 'circle', 'dim'].includes(skizzeZeichnung.type)) {
+      const m = skizzeMassText(skizzeZeichnung);
+      if (m && skizzeZeichnung.type !== 'dim') {
+        const p = skizzeZeichnung.points[1], z = skizzeAnsicht.z;
+        skizzeCtx.save(); skizzeCtx.setTransform(z, 0, 0, z, skizzeAnsicht.ox, skizzeAnsicht.oy);
+        const k = skizzeUi();
+        skizzeBeschriftung(skizzeCtx, m, p.x, p.y - 14 * k / z, 0, 13 * k / z, '#c46b41');
+        skizzeCtx.restore();
+      }
+    }
+    skizzeZoomAnzeige();
   }
 
+  // ---------- Zeiger (Maus, Stift, Finger) ----------
+  function skizzeGriffAn(posWelt) {
+    if (skizzeAuswahl.length !== 1) return null;
+    const s = skizzeAuswahl[0], r = 16 * skizzeUi() / skizzeAnsicht.z;
+    const g = skizzeDrehGriff(s);
+    if (Math.hypot(posWelt.x - g.x, posWelt.y - g.y) <= r) return { art: 'drehen' };
+    const e = skizzeRahmenEcken(s);
+    const i = e.findIndex(p => Math.hypot(posWelt.x - p.x, posWelt.y - p.y) <= r);
+    if (i >= 0) return { art: 'groesse', ecke: i };
+    return null;
+  }
   function skizzeStart(e) {
     e.preventDefault();
-    const pos = skizzeCanvasPos(e);
+    try { skizzeCanvas.setPointerCapture(e.pointerId); } catch (x) {}
+    skizzeZeiger.set(e.pointerId, skizzeBildschirmPos(e));
+    if (skizzeZeiger.size === 2) {
+      // Zwei Finger: laufende Aktion abbrechen, Zoom/Verschieben starten
+      if (skizzeAktion && skizzeAktion.art === 'zeichnen') skizzeZeichnung = null;
+      if (skizzeAktion && skizzeAktion.vorher) { skizzeShapes = JSON.parse(skizzeAktion.vorher); skizzeAuswahl = []; skizzeVerlauf.pop(); }
+      skizzeAktion = null;
+      const [a, b] = [...skizzeZeiger.values()];
+      skizzePinch = { d: Math.hypot(a.x - b.x, a.y - b.y), m: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, z: skizzeAnsicht.z, ox: skizzeAnsicht.ox, oy: skizzeAnsicht.oy };
+      skizzeNeuZeichnen();
+      return;
+    }
+    if (skizzeZeiger.size > 2) return;
+    const roh = skizzeCanvasPos(e);
     if (skizzeTool === 'select') {
-      const treffer = skizzeShapeAnPosition(pos);
-      skizzeAusgewaehlt = treffer;
-      if (treffer) { skizzeZiehStart = pos; skizzeZiehtGerade = true; }
+      const griff = skizzeGriffAn(roh);
+      if (griff) {
+        const s = skizzeAuswahl[0];
+        const vorher = JSON.stringify(skizzeShapes);
+        skizzeMerken();
+        const idx = skizzeShapes.indexOf(s);
+        skizzeAktion = Object.assign({ start: roh, vorher, idx, orig: JSON.parse(JSON.stringify(s)) }, griff);
+        return;
+      }
+      const treffer = skizzeShapeAnPosition(roh);
+      if (treffer) {
+        if (!skizzeAuswahl.includes(treffer)) skizzeAuswahl = [treffer];
+        const vorher = JSON.stringify(skizzeShapes);
+        skizzeMerken();
+        skizzeAktion = { art: 'ziehen', letzte: roh, start: roh, vorher, bewegt: false };
+      } else {
+        skizzeAuswahl = [];
+        skizzeAktion = { art: 'rahmen', start: roh, jetzt: roh };
+      }
       skizzeNeuZeichnen();
       skizzeAuswahlleisteRendern();
+      return;
+    }
+    if (skizzeTool === 'objradierer') {
+      const treffer = skizzeShapeAnPosition(roh);
+      if (treffer) { skizzeMerken(); skizzeShapes = skizzeShapes.filter(s => s !== treffer); skizzeNeuZeichnen(); }
+      skizzeAktion = { art: 'objradieren' };
       return;
     }
     if (skizzeTool === 'text') {
-      const text = prompt('Text eingeben:');
-      if (text) { skizzeShapes.push({ type: 'text', points: [pos], text, color: skizzeFarbe, width: skizzeStrichstaerke }); skizzeNeuZeichnen(); }
+      const pos = skizzeRaste(roh);
+      skizzeZeiger.delete(e.pointerId);
+      setTimeout(() => {
+        const text = prompt('Text eingeben:');
+        if (text) { skizzeMerken(); skizzeShapes.push({ type: 'text', points: [pos], text, color: skizzeFarbe, width: skizzeStrichstaerke, size: Math.round((skizzeStrichstaerke * 6 + 10) / skizzeAnsicht.z) }); skizzeNeuZeichnen(); }
+      }, 0);
       return;
     }
-    skizzeZeichnet = true;
     const typ = (skizzeTool === 'stift') ? 'freehand' : (skizzeTool === 'radierer') ? 'eraser' : skizzeTool;
-    skizzeZeichnung = { type: typ, points: [pos], color: skizzeFarbe, width: skizzeTool === 'radierer' ? skizzeStrichstaerke * 4 : skizzeStrichstaerke };
+    const pos = (typ === 'freehand' || typ === 'eraser') ? roh : skizzeRaste(roh);
+    const breite = (skizzeTool === 'radierer' ? skizzeStrichstaerke * 4 : skizzeStrichstaerke) / skizzeAnsicht.z;
+    skizzeZeichnung = { type: typ, points: [pos], color: skizzeFarbe, width: Math.round(breite * 100) / 100 };
+    if (skizzeFuellung && (typ === 'rect' || typ === 'circle')) skizzeZeichnung.fill = skizzeFarbe;
+    if (skizzeGestrichelt && typ !== 'eraser' && typ !== 'dim') skizzeZeichnung.dash = true;
+    skizzeAktion = { art: 'zeichnen' };
+  }
+  function skizzeLinieRasten(a, p) {
+    // auf 0°/45°/90° einrasten, wenn nah dran
+    const dx = p.x - a.x, dy = p.y - a.y, len = Math.hypot(dx, dy);
+    if (!skizzeEinrasten || len < 5) return p;
+    const w = Math.atan2(dy, dx), stufe = Math.PI / 4, gerastet = Math.round(w / stufe) * stufe;
+    if (Math.abs(w - gerastet) > 0.14) return p;
+    const q = { x: a.x + Math.cos(gerastet) * len, y: a.y + Math.sin(gerastet) * len };
+    return skizzeRasterAn ? (Math.abs(Math.cos(gerastet)) < 1e-6 ? { x: a.x, y: skizzeRaste(q).y } : Math.abs(Math.sin(gerastet)) < 1e-6 ? { x: skizzeRaste(q).x, y: a.y } : q) : q;
   }
   function skizzeMove(e) {
-    if (skizzeTool === 'select') {
-      if (!skizzeZiehtGerade || !skizzeAusgewaehlt || !skizzeZiehStart) return;
+    if (!skizzeZeiger.has(e.pointerId)) return;
+    skizzeZeiger.set(e.pointerId, skizzeBildschirmPos(e));
+    if (skizzePinch && skizzeZeiger.size >= 2) {
       e.preventDefault();
-      const pos = skizzeCanvasPos(e);
-      skizzeVerschiebe(skizzeAusgewaehlt, pos.x - skizzeZiehStart.x, pos.y - skizzeZiehStart.y);
-      skizzeZiehStart = pos;
+      const [a, b] = [...skizzeZeiger.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const z = Math.max(0.3, Math.min(8, skizzePinch.z * d / Math.max(skizzePinch.d, 1)));
+      // Weltpunkt unter der alten Fingermitte bleibt unter der neuen Fingermitte
+      const wx = (skizzePinch.m.x - skizzePinch.ox) / skizzePinch.z, wy = (skizzePinch.m.y - skizzePinch.oy) / skizzePinch.z;
+      skizzeAnsicht.z = z; skizzeAnsicht.ox = m.x - wx * z; skizzeAnsicht.oy = m.y - wy * z;
       skizzeNeuZeichnen();
       return;
     }
-    if (!skizzeZeichnet || !skizzeZeichnung) return;
+    if (!skizzeAktion) return;
     e.preventDefault();
-    const pos = skizzeCanvasPos(e);
-    if (skizzeZeichnung.type === 'freehand' || skizzeZeichnung.type === 'eraser') skizzeZeichnung.points.push(pos);
-    else skizzeZeichnung.points[1] = pos;
+    const roh = skizzeCanvasPos(e);
+    const A = skizzeAktion;
+    if (A.art === 'zeichnen' && skizzeZeichnung) {
+      if (skizzeZeichnung.type === 'freehand' || skizzeZeichnung.type === 'eraser') skizzeZeichnung.points.push(roh);
+      else if (skizzeZeichnung.type === 'line' || skizzeZeichnung.type === 'dim') skizzeZeichnung.points[1] = skizzeLinieRasten(skizzeZeichnung.points[0], skizzeRaste(roh));
+      else skizzeZeichnung.points[1] = skizzeRaste(roh);
+    } else if (A.art === 'objradieren') {
+      const treffer = skizzeShapeAnPosition(roh);
+      if (treffer) { skizzeMerken(); skizzeShapes = skizzeShapes.filter(s => s !== treffer); }
+    } else if (A.art === 'rahmen') {
+      A.jetzt = roh;
+    } else if (A.art === 'ziehen') {
+      let dx = roh.x - A.start.x, dy = roh.y - A.start.y;
+      if (!A.bewegt && Math.hypot(dx, dy) * skizzeAnsicht.z < 3) return;
+      A.bewegt = true;
+      // gesamte Verschiebung seit Start, mit Raster-Einrasten der ersten Form
+      if (skizzeEinrasten && skizzeRasterAn && skizzeAuswahl.length) {
+        const ref = JSON.parse(A.vorher)[skizzeShapes.indexOf(skizzeAuswahl[0])];
+        if (ref) { const b0 = skizzeLokaleBounds(ref); const z = skizzeRaste({ x: b0.minX + dx, y: b0.minY + dy }); dx = z.x - b0.minX; dy = z.y - b0.minY; }
+      }
+      const alt = JSON.parse(A.vorher);
+      skizzeAuswahl.forEach(s => {
+        const o = alt[skizzeShapes.indexOf(s)];
+        if (o) s.points.forEach((p, i) => { p.x = o.points[i].x + dx; p.y = o.points[i].y + dy; });
+      });
+    } else if (A.art === 'drehen') {
+      const s = skizzeShapes[A.idx], c = skizzeMitte(A.orig);
+      let w = Math.atan2(roh.y - c.y, roh.x - c.x) + Math.PI / 2;
+      const stufe = Math.PI / 12; // 15°
+      w = Math.round(w / stufe) * stufe;
+      w = ((w % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      if (w < 1e-6 || Math.abs(w - Math.PI * 2) < 1e-6) delete s.rot; else s.rot = w;
+      A.winkel = Math.round(w * 180 / Math.PI) % 360;
+    } else if (A.art === 'groesse') {
+      const s = skizzeShapes[A.idx], o = A.orig;
+      const r = o.rot || 0, c0 = skizzeMitte(o), b = skizzeLokaleBounds(o);
+      const ecken = [{ x: b.minX, y: b.minY }, { x: b.maxX, y: b.minY }, { x: b.maxX, y: b.maxY }, { x: b.minX, y: b.maxY }];
+      const gegen = ecken[(A.ecke + 2) % 4];
+      let lokal = skizzeDreh(roh, c0, -r);
+      if (!r) lokal = skizzeRaste(lokal);
+      const zielEcke = ecken[A.ecke];
+      let sx = (lokal.x - gegen.x) / (zielEcke.x - gegen.x || 1), sy = (lokal.y - gegen.y) / (zielEcke.y - gegen.y || 1);
+      if (s.type === 'text') { const f = Math.max(0.1, (Math.abs(sx) + Math.abs(sy)) / 2); sx = sy = f; }
+      if (b.maxX - b.minX < 1) sx = 1; if (b.maxY - b.minY < 1) sy = 1;
+      sx = Math.abs(sx) < 0.05 ? 0.05 * Math.sign(sx || 1) : sx; sy = Math.abs(sy) < 0.05 ? 0.05 * Math.sign(sy || 1) : sy;
+      s.points = o.points.map(p => ({ x: gegen.x + (p.x - gegen.x) * sx, y: gegen.y + (p.y - gegen.y) * sy }));
+      if (s.type === 'text') { s.size = Math.max(6, skizzeTextGroesse(o) * Math.abs(sy)); s.points = [{ x: gegen.x + (o.points[0].x - gegen.x) * sx, y: gegen.y + (o.points[0].y - gegen.y) * sy }]; }
+      if (r) {
+        // gegenüberliegende Ecke bleibt an ihrem Platz
+        const vorWelt = skizzeDreh(gegen, c0, r), c1 = skizzeMitte(s), nachWelt = skizzeDreh(gegen, c1, r);
+        skizzeVerschiebe(s, vorWelt.x - nachWelt.x, vorWelt.y - nachWelt.y);
+      }
+    }
     skizzeNeuZeichnen();
   }
-  function skizzeEnde() {
-    if (skizzeTool === 'select') { skizzeZiehtGerade = false; skizzeZiehStart = null; return; }
-    if (!skizzeZeichnet || !skizzeZeichnung) { skizzeZeichnet = false; return; }
-    skizzeZeichnet = false;
-    if (skizzeZeichnung.points.length >= 2 || skizzeZeichnung.type === 'freehand' || skizzeZeichnung.type === 'eraser') skizzeShapes.push(skizzeZeichnung);
-    skizzeZeichnung = null;
+  function skizzeEnde(e) {
+    if (e && e.pointerId != null) skizzeZeiger.delete(e.pointerId);
+    if (skizzePinch) { if (skizzeZeiger.size < 2) skizzePinch = null; return; }
+    const A = skizzeAktion;
+    skizzeAktion = null;
+    if (!A) return;
+    if (A.art === 'zeichnen' && skizzeZeichnung) {
+      const s = skizzeZeichnung; skizzeZeichnung = null;
+      const p = s.points;
+      const gross = p.length >= 2 && Math.hypot(p[p.length - 1].x - p[0].x, p[p.length - 1].y - p[0].y) > 2;
+      if (s.type === 'freehand' || s.type === 'eraser' || gross) {
+        if (s.type === 'dim' && skizzeMassstab === 0) {
+          const t = prompt('Maß eintragen (z. B. 120 cm) – oder leer lassen und unter „📏 Maßstab“ einen Maßstab festlegen:', '');
+          if (t) s.text = t.trim();
+        }
+        skizzeMerken(); skizzeShapes.push(s);
+      }
+    } else if (A.art === 'rahmen') {
+      const x1 = Math.min(A.start.x, A.jetzt.x), x2 = Math.max(A.start.x, A.jetzt.x), y1 = Math.min(A.start.y, A.jetzt.y), y2 = Math.max(A.start.y, A.jetzt.y);
+      if (x2 - x1 > 4 || y2 - y1 > 4) skizzeAuswahl = skizzeShapes.filter(s => { if (s.type === 'eraser') return false; const b = skizzeWeltBounds(s); return b.maxX >= x1 && b.minX <= x2 && b.maxY >= y1 && b.minY <= y2; });
+    } else if (A.art === 'ziehen' && !A.bewegt) {
+      skizzeVerlauf.pop(); // nur angetippt – nichts verändert
+    }
     skizzeNeuZeichnen();
+    skizzeAuswahlleisteRendern();
   }
   skizzeCanvas.addEventListener('pointerdown', skizzeStart);
   skizzeCanvas.addEventListener('pointermove', skizzeMove);
-  window.addEventListener('pointerup', skizzeEnde);
+  skizzeCanvas.addEventListener('pointerup', skizzeEnde);
+  skizzeCanvas.addEventListener('pointercancel', skizzeEnde);
+  skizzeCanvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const p = skizzeBildschirmPos(e);
+    skizzeZoomUm(p, e.deltaY < 0 ? 1.15 : 1 / 1.15);
+  }, { passive: false });
 
+  // ---------- Zoom ----------
+  function skizzeZoomUm(p, faktor) {
+    const z = Math.max(0.3, Math.min(8, skizzeAnsicht.z * faktor));
+    const wx = (p.x - skizzeAnsicht.ox) / skizzeAnsicht.z, wy = (p.y - skizzeAnsicht.oy) / skizzeAnsicht.z;
+    skizzeAnsicht.z = z; skizzeAnsicht.ox = p.x - wx * z; skizzeAnsicht.oy = p.y - wy * z;
+    skizzeNeuZeichnen();
+  }
+  function skizzeAllesZeigen() {
+    const formen = skizzeShapes.filter(s => s.type !== 'eraser');
+    if (!formen.length) { skizzeAnsicht.z = 1; skizzeAnsicht.ox = 0; skizzeAnsicht.oy = 0; skizzeNeuZeichnen(); return; }
+    const bs = formen.map(skizzeWeltBounds);
+    const b = { minX: Math.min(0, ...bs.map(x => x.minX)), minY: Math.min(0, ...bs.map(x => x.minY)), maxX: Math.max(skizzeCanvas.width, ...bs.map(x => x.maxX)), maxY: Math.max(skizzeCanvas.height, ...bs.map(x => x.maxY)) };
+    const z = Math.min(skizzeCanvas.width / (b.maxX - b.minX + 40), skizzeCanvas.height / (b.maxY - b.minY + 40), 1);
+    skizzeAnsicht.z = z;
+    skizzeAnsicht.ox = (skizzeCanvas.width - (b.maxX + b.minX) * z) / 2;
+    skizzeAnsicht.oy = (skizzeCanvas.height - (b.maxY + b.minY) * z) / 2;
+    skizzeNeuZeichnen();
+  }
+  function skizzeZoomAnzeige() {
+    const el = document.getElementById('skizzeZoomWert');
+    if (el) el.textContent = Math.round(skizzeAnsicht.z * 100) + ' %';
+  }
+
+  // ---------- Leisten ----------
+  function skizzeKnopf(label, aktiv, klick, titel) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt' + (aktiv ? ' aktiv' : '');
+    if (aktiv) btn.style.background = 'var(--moss)';
+    btn.textContent = label;
+    if (titel) btn.title = titel;
+    btn.addEventListener('click', klick);
+    return btn;
+  }
+  function skizzeAllesAktualisieren() { skizzeToolbarRendern(); skizzeAuswahlleisteRendern(); skizzeNeuZeichnen(); }
   function skizzeToolbarRendern() {
     const box = document.getElementById('skizzeToolbar');
     box.innerHTML = '';
-    const werkzeuge = [
-      { id: 'select', label: '🖐 Auswählen' },
-      { id: 'stift', label: '✏️ Stift' },
-      { id: 'line', label: '／ Linie' },
-      { id: 'rect', label: '▭ Rechteck' },
-      { id: 'circle', label: '◯ Kreis' },
-      { id: 'text', label: '🔤 Text' },
-      { id: 'radierer', label: '🧽 Radierer' },
-    ];
-    werkzeuge.forEach(w => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      const aktiv = w.id === skizzeTool;
-      btn.className = 'opt' + (aktiv ? ' aktiv' : '');
-      if (aktiv) btn.style.background = 'var(--moss)';
-      btn.textContent = w.label;
-      btn.addEventListener('click', () => {
-        skizzeTool = w.id;
-        if (w.id !== 'select') { skizzeAusgewaehlt = null; skizzeNeuZeichnen(); }
-        skizzeToolbarRendern();
-        skizzeAuswahlleisteRendern();
-      });
-      box.appendChild(btn);
-    });
+    const reihe = (cls) => { const r = document.createElement('div'); r.className = 'skizze-reihe ' + (cls || ''); box.appendChild(r); return r; };
+    // Werkzeuge
+    const r1 = reihe();
+    [
+      { id: 'select', label: '🖐 Auswählen' }, { id: 'stift', label: '✏️ Stift' }, { id: 'line', label: '／ Linie' },
+      { id: 'rect', label: '▭ Rechteck' }, { id: 'circle', label: '◯ Kreis' }, { id: 'text', label: '🔤 Text' },
+      { id: 'dim', label: '↔ Maß' }, { id: 'radierer', label: '🧽 Radierer' }, { id: 'objradierer', label: '❌ Objekt löschen', titel: 'Tippt eine ganze Form weg' },
+    ].forEach(w => r1.appendChild(skizzeKnopf(w.label, w.id === skizzeTool, () => {
+      skizzeTool = w.id;
+      if (w.id !== 'select') skizzeAuswahl = [];
+      skizzeAllesAktualisieren();
+    }, w.titel)));
+    // Stil
+    const r2 = reihe();
     const farbe = document.createElement('input');
-    farbe.type = 'color'; farbe.value = skizzeFarbe;
+    farbe.type = 'color'; farbe.value = skizzeFarbe; farbe.title = 'Farbe';
     farbe.style.cssText = 'width:34px;height:34px;border:none;padding:0;background:none;cursor:pointer';
     farbe.addEventListener('input', (e) => { skizzeFarbe = e.target.value; });
-    box.appendChild(farbe);
-
+    r2.appendChild(farbe);
     const staerke = document.createElement('input');
-    staerke.type = 'range'; staerke.min = '1'; staerke.max = '12'; staerke.value = skizzeStrichstaerke;
+    staerke.type = 'range'; staerke.min = '1'; staerke.max = '12'; staerke.value = skizzeStrichstaerke; staerke.title = 'Strichstärke';
     staerke.style.width = '80px';
     staerke.addEventListener('input', (e) => { skizzeStrichstaerke = parseInt(e.target.value, 10); });
-    box.appendChild(staerke);
-
-    const rasterBtn = document.createElement('button');
-    rasterBtn.type = 'button';
-    rasterBtn.className = 'opt' + (skizzeRasterAn ? ' aktiv' : '');
-    if (skizzeRasterAn) rasterBtn.style.background = 'var(--moss)';
-    rasterBtn.textContent = '▦ Raster';
-    rasterBtn.addEventListener('click', () => { skizzeRasterAn = !skizzeRasterAn; skizzeToolbarRendern(); skizzeNeuZeichnen(); });
-    box.appendChild(rasterBtn);
-
-    const undoBtn = document.createElement('button');
-    undoBtn.type = 'button'; undoBtn.className = 'opt';
-    undoBtn.textContent = '⟲ Rückgängig';
-    undoBtn.addEventListener('click', () => { skizzeShapes.pop(); skizzeNeuZeichnen(); });
-    box.appendChild(undoBtn);
-
-    const clearBtn = document.createElement('button');
-    clearBtn.type = 'button'; clearBtn.className = 'opt';
-    clearBtn.textContent = '🗑️ Leeren';
-    clearBtn.addEventListener('click', () => { if (confirm('Ganze Zeichnung leeren?')) { skizzeShapes = []; skizzeNeuZeichnen(); } });
-    box.appendChild(clearBtn);
+    r2.appendChild(staerke);
+    r2.appendChild(skizzeKnopf('▨ Füllung', skizzeFuellung, () => { skizzeFuellung = !skizzeFuellung; skizzeToolbarRendern(); }, 'Rechtecke und Kreise halbtransparent füllen'));
+    r2.appendChild(skizzeKnopf('┄ Gestrichelt', skizzeGestrichelt, () => { skizzeGestrichelt = !skizzeGestrichelt; skizzeToolbarRendern(); }));
+    // Ansicht & Hilfen
+    const r3 = reihe();
+    r3.appendChild(skizzeKnopf('▦ Raster', skizzeRasterAn, () => { skizzeRasterAn = !skizzeRasterAn; skizzeAllesAktualisieren(); }));
+    if (skizzeRasterAn) r3.appendChild(skizzeKnopf('🧲 Einrasten', skizzeEinrasten, () => { skizzeEinrasten = !skizzeEinrasten; skizzeToolbarRendern(); }, 'Punkte springen aufs Raster, Linien auf 0°/45°/90°'));
+    r3.appendChild(skizzeKnopf(skizzeMassstab ? '📏 1 ▢ = ' + (skizzeMassstab >= 100 ? (skizzeMassstab / 100).toLocaleString('de-DE') + ' m' : skizzeMassstab + ' cm') : '📏 Maßstab', !!skizzeMassstab, skizzeMassstabSetzen, 'Wie groß ist ein Rasterkästchen in Wirklichkeit?'));
+    r3.appendChild(skizzeKnopf(skizzeHintergrund ? '🖼 Foto ✓' : '🖼 Foto', !!skizzeHintergrund, skizzeHintergrundMenue, 'Foto als Unterlage zum Nachzeichnen'));
+    // Zoom & Verlauf
+    const r4 = reihe();
+    r4.appendChild(skizzeKnopf('➖', false, () => skizzeZoomUm({ x: skizzeCanvas.width / 2, y: skizzeCanvas.height / 2 }, 1 / 1.4), 'Verkleinern'));
+    const zw = document.createElement('span'); zw.id = 'skizzeZoomWert'; zw.className = 'skizze-zoomwert'; r4.appendChild(zw);
+    r4.appendChild(skizzeKnopf('➕', false, () => skizzeZoomUm({ x: skizzeCanvas.width / 2, y: skizzeCanvas.height / 2 }, 1.4), 'Vergrößern'));
+    r4.appendChild(skizzeKnopf('⤢ Alles', false, skizzeAllesZeigen, 'Ganze Skizze zeigen'));
+    const undo = skizzeKnopf('⟲', false, skizzeZurueck, 'Rückgängig'); undo.disabled = !skizzeVerlauf.length; r4.appendChild(undo);
+    const redo = skizzeKnopf('⟳', false, skizzeVor, 'Wiederholen'); redo.disabled = !skizzeWiederholen.length; r4.appendChild(redo);
+    r4.appendChild(skizzeKnopf('🗑️ Leeren', false, () => { if (confirm('Ganze Zeichnung leeren?')) { skizzeMerken(); skizzeShapes = []; skizzeAuswahl = []; skizzeAllesAktualisieren(); } }));
+    skizzeZoomAnzeige();
   }
-
   function skizzeAuswahlleisteRendern() {
     const box = document.getElementById('skizzeAuswahlleiste');
-    if (skizzeTool !== 'select' || !skizzeAusgewaehlt) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    skizzeAuswahl = skizzeAuswahl.filter(s => skizzeShapes.includes(s));
+    // Verlaufsknöpfe aktuell halten
+    const tb = document.getElementById('skizzeToolbar');
+    if (tb) tb.querySelectorAll('button[title="Rückgängig"], button[title="Wiederholen"]').forEach(b => { b.disabled = b.title === 'Rückgängig' ? !skizzeVerlauf.length : !skizzeWiederholen.length; });
+    if (skizzeTool !== 'select' || !skizzeAuswahl.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
     box.style.display = 'flex';
     box.innerHTML = '';
-    const dupBtn = document.createElement('button');
-    dupBtn.type = 'button'; dupBtn.className = 'opt';
-    dupBtn.textContent = '📋 Duplizieren';
-    dupBtn.addEventListener('click', () => {
-      const kopie = JSON.parse(JSON.stringify(skizzeAusgewaehlt));
-      skizzeVerschiebe(kopie, 16, 16);
-      skizzeShapes.push(kopie);
-      skizzeAusgewaehlt = kopie;
-      skizzeNeuZeichnen();
-      skizzeAuswahlleisteRendern();
+    const info = document.createElement('span');
+    info.className = 'skizze-auswahlinfo';
+    const s0 = skizzeAuswahl[0];
+    info.textContent = skizzeAuswahl.length > 1 ? skizzeAuswahl.length + ' ausgewählt' : (skizzeMassText(s0) || '1 ausgewählt') + (s0.rot ? ' · ' + Math.round(s0.rot * 180 / Math.PI) + '°' : '');
+    box.appendChild(info);
+    const aendern = (fn) => () => { skizzeMerken(); fn(); skizzeNeuZeichnen(); skizzeAuswahlleisteRendern(); };
+    box.appendChild(skizzeKnopf('↺ 15°', false, aendern(() => skizzeDrehen(skizzeAuswahl, -Math.PI / 12))));
+    box.appendChild(skizzeKnopf('↻ 15°', false, aendern(() => skizzeDrehen(skizzeAuswahl, Math.PI / 12))));
+    box.appendChild(skizzeKnopf('↻ 90°', false, aendern(() => skizzeDrehen(skizzeAuswahl, Math.PI / 2))));
+    box.appendChild(skizzeKnopf('🎨 Stil übernehmen', false, aendern(() => skizzeAuswahl.forEach(s => {
+      s.color = skizzeFarbe;
+      if (s.type !== 'text') s.width = Math.round(skizzeStrichstaerke / skizzeAnsicht.z * 100) / 100;
+      if (s.type === 'rect' || s.type === 'circle') { if (skizzeFuellung) s.fill = skizzeFarbe; else delete s.fill; }
+      if (s.type !== 'dim' && s.type !== 'text') { if (skizzeGestrichelt) s.dash = true; else delete s.dash; }
+    })), 'Aktuelle Farbe, Strichstärke, Füllung und Strichart anwenden'));
+    if (skizzeAuswahl.length === 1 && (s0.type === 'text' || s0.type === 'dim')) {
+      box.appendChild(skizzeKnopf('✏️ Text', false, () => {
+        const t = prompt(s0.type === 'dim' ? 'Maß (leer = automatisch aus dem Maßstab):' : 'Text:', s0.text || '');
+        if (t === null) return;
+        skizzeMerken(); if (t.trim()) s0.text = t.trim(); else if (s0.type === 'dim') delete s0.text; skizzeNeuZeichnen(); skizzeAuswahlleisteRendern();
+      }));
+    }
+    box.appendChild(skizzeKnopf('⬆ Nach vorn', false, aendern(() => { skizzeShapes = skizzeShapes.filter(s => !skizzeAuswahl.includes(s)).concat(skizzeAuswahl); })));
+    box.appendChild(skizzeKnopf('📋 Duplizieren', false, aendern(() => {
+      const kopien = skizzeAuswahl.map(s => { const k = JSON.parse(JSON.stringify(s)); skizzeVerschiebe(k, SKIZZE_RASTER, SKIZZE_RASTER); return k; });
+      skizzeShapes.push(...kopien); skizzeAuswahl = kopien;
+    })));
+    const del = skizzeKnopf('🗑 Löschen', false, aendern(() => { skizzeShapes = skizzeShapes.filter(s => !skizzeAuswahl.includes(s)); skizzeAuswahl = []; }));
+    del.style.color = '#c46b41';
+    box.appendChild(del);
+  }
+
+  // ---------- Maßstab ----------
+  function skizzeMassstabSetzen() {
+    const t = prompt('Wie groß ist ein Rasterkästchen in Wirklichkeit?\nz. B. „10 cm“, „25 cm“ oder „1 m“. Leer lassen = kein Maßstab.', skizzeMassstab ? (skizzeMassstab >= 100 ? (skizzeMassstab / 100).toString().replace('.', ',') + ' m' : skizzeMassstab + ' cm') : '10 cm');
+    if (t === null) return;
+    const m = /([\d.,]+)\s*(mm|cm|m)?/i.exec(t.trim());
+    if (!t.trim() || !m) skizzeMassstab = 0;
+    else {
+      const zahl = parseFloat(m[1].replace(',', '.'));
+      const einh = (m[2] || 'cm').toLowerCase();
+      skizzeMassstab = Math.round((einh === 'm' ? zahl * 100 : einh === 'mm' ? zahl / 10 : zahl) * 100) / 100;
+      if (skizzeMassstab > 0) skizzeRasterAn = true;
+    }
+    skizzeAllesAktualisieren();
+  }
+
+  // ---------- Foto als Unterlage ----------
+  function skizzeHintergrundLaden() {
+    skizzeHgBild = null;
+    if (!skizzeHintergrund || !skizzeHintergrund.src) { skizzeNeuZeichnen(); return; }
+    const img = new Image();
+    if (/^https?:/.test(skizzeHintergrund.src)) img.crossOrigin = 'anonymous';
+    img.onload = () => { skizzeHgBild = img; skizzeNeuZeichnen(); };
+    img.onerror = () => {
+      // ohne CORS-Freigabe trotzdem anzeigen (Vorschaubild wird dann ohne Foto gespeichert)
+      if (img.crossOrigin) { const i2 = new Image(); i2.onload = () => { skizzeHgBild = i2; skizzeNeuZeichnen(); }; i2.src = skizzeHintergrund.src; }
+    };
+    img.src = skizzeHintergrund.src;
+  }
+  function skizzeHintergrundMenue() {
+    let m = document.getElementById('skizzeHgMenue');
+    if (m) { m.remove(); return; }
+    m = document.createElement('div');
+    m.id = 'skizzeHgMenue'; m.className = 'skizze-hg-menue';
+    const p = projekte.find(x => x.id === skizzeProjektId);
+    const fotos = (p && p.fotos) || [];
+    let h = '<div class="skizze-hg-titel">🖼 Foto als Unterlage zum Nachzeichnen</div>';
+    if (fotos.length) h += '<div class="skizze-hg-fotos">' + fotos.map(f => '<img src="' + escapeHtml(fotoSrc(f)) + '" data-src="' + escapeHtml(fotoSrc(f)) + '" alt="Projektfoto">').join('') + '</div>';
+    h += '<div class="skizze-reihe"><button type="button" class="opt" data-a="neu">📷 Neues Foto …</button>' +
+      (skizzeHintergrund ? '<label class="skizze-hg-deck">Deckkraft <input type="range" min="10" max="100" value="' + Math.round((skizzeHintergrund.deck ?? 0.5) * 100) + '"></label><button type="button" class="opt" data-a="weg" style="color:#c46b41">Entfernen</button>' : '') + '</div>';
+    m.innerHTML = h;
+    document.getElementById('skizzeToolbar').after(m);
+    m.querySelectorAll('img[data-src]').forEach(img => img.addEventListener('click', () => { skizzeHintergrund = { src: img.dataset.src, deck: skizzeHintergrund ? skizzeHintergrund.deck : 0.5 }; skizzeHintergrundLaden(); m.remove(); skizzeToolbarRendern(); }));
+    const deck = m.querySelector('input[type=range]');
+    if (deck) deck.addEventListener('input', () => { skizzeHintergrund.deck = deck.value / 100; skizzeNeuZeichnen(); });
+    const weg = m.querySelector('[data-a=weg]');
+    if (weg) weg.addEventListener('click', () => { skizzeHintergrund = null; skizzeHgBild = null; m.remove(); skizzeAllesAktualisieren(); });
+    m.querySelector('[data-a=neu]').addEventListener('click', () => {
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+      inp.onchange = () => {
+        const datei = inp.files && inp.files[0]; if (!datei) return;
+        const fr = new FileReader();
+        fr.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const f = Math.min(1, 1000 / Math.max(img.width, img.height));
+            const c = document.createElement('canvas'); c.width = Math.round(img.width * f); c.height = Math.round(img.height * f);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            skizzeHintergrund = { src: c.toDataURL('image/jpeg', 0.65), deck: 0.5 };
+            skizzeHintergrundLaden(); m.remove(); skizzeToolbarRendern();
+          };
+          img.src = fr.result;
+        };
+        fr.readAsDataURL(datei);
+      };
+      inp.click();
     });
-    box.appendChild(dupBtn);
-    const delBtn = document.createElement('button');
-    delBtn.type = 'button'; delBtn.className = 'opt';
-    delBtn.style.color = '#c46b41';
-    delBtn.textContent = '🗑 Löschen';
-    delBtn.addEventListener('click', () => {
-      skizzeShapes = skizzeShapes.filter(s => s !== skizzeAusgewaehlt);
-      skizzeAusgewaehlt = null;
-      skizzeNeuZeichnen();
-      skizzeAuswahlleisteRendern();
-    });
-    box.appendChild(delBtn);
+  }
+
+  // Vorschaubild: ganze Skizze in Standardansicht, ohne Auswahl
+  function skizzeExportCanvas() {
+    const c = document.createElement('canvas'); c.width = skizzeCanvas.width; c.height = skizzeCanvas.height;
+    const ctx = c.getContext('2d');
+    const merkeAuswahl = skizzeAuswahl;
+    skizzeAuswahl = [];
+    skizzeRendern(ctx, c.width, c.height, 1, 0, 0, true);
+    try { c.toDataURL('image/jpeg', 0.1); } catch (e) { skizzeRendern(ctx, c.width, c.height, 1, 0, 0, false); } // Foto ohne Freigabe → ohne Foto
+    skizzeAuswahl = merkeAuswahl;
+    skizzeNeuZeichnen();
+    return c;
   }
 
   function skizzeOeffnen(projektId, skizzeId) {
@@ -1678,31 +2147,58 @@
     const p = projekte.find(x => x.id === projektId);
     const bestehend = (p && skizzeId) ? (p.skizzen || []).find(s => s.id === skizzeId) : null;
     skizzeShapes = bestehend ? JSON.parse(JSON.stringify(bestehend.shapes || [])) : [];
+    skizzeMassstab = bestehend && bestehend.massstab ? bestehend.massstab : 0;
+    skizzeHintergrund = bestehend && bestehend.hintergrund ? Object.assign({}, bestehend.hintergrund) : null;
+    if (skizzeMassstab) skizzeRasterAn = true;
     document.getElementById('fSkizzeName').value = bestehend ? (bestehend.name || '') : '';
     document.getElementById('skizzeTitelKopf').textContent = bestehend ? 'Skizze bearbeiten' : 'Neue Skizze';
     document.getElementById('skizzeLoeschZeile').style.display = bestehend ? '' : 'none';
+    const menue = document.getElementById('skizzeHgMenue'); if (menue) menue.remove();
     skizzeTool = 'stift';
-    skizzeAusgewaehlt = null;
-    skizzeToolbarRendern();
-    skizzeAuswahlleisteRendern();
-    skizzeNeuZeichnen();
+    skizzeAuswahl = [];
+    skizzeAktion = null; skizzeZeichnung = null; skizzePinch = null; skizzeZeiger.clear();
+    skizzeVerlauf = []; skizzeWiederholen = [];
+    skizzeAnsicht.z = 1; skizzeAnsicht.ox = 0; skizzeAnsicht.oy = 0;
+    skizzeHgBild = null;
     document.getElementById('modalSkizze').classList.add('zeigen');
+    skizzeAllesAktualisieren();
+    skizzeHintergrundLaden();
+    if (skizzeShapes.length) skizzeAllesZeigen(); // alles im Blick, auch wenn Formen außerhalb liegen
   }
   document.getElementById('btnNeueSkizze').addEventListener('click', () => skizzeOeffnen(detailId, null));
   document.getElementById('btnSkizzeAbbrechen').addEventListener('click', () => document.getElementById('modalSkizze').classList.remove('zeigen'));
   document.getElementById('modalSkizze').addEventListener('click', (e) => { if (e.target.id === 'modalSkizze') e.currentTarget.classList.remove('zeigen'); });
 
+  // Eigenes Unterlage-Foto in den Familien-Fotospeicher legen – im Projekt bleibt nur die Adresse
+  async function skizzeHintergrundHochladen(pid, skid) {
+    const p = projekte.find(x => x.id === pid);
+    const sk = p && (p.skizzen || []).find(x => x.id === skid);
+    const hg = sk && sk.hintergrund;
+    if (!hg || typeof hg.src !== 'string' || hg.src.indexOf('data:image') !== 0 || !cloudBereit() || !navigator.onLine) return;
+    try {
+      const daten = hg.src, cloudId = 'hw' + bildHash(daten);
+      const erg = await vorhandeneCloudDatei(cloudId) || await window.FotoSpeicher.hochladen(cloudId, daten);
+      if (erg && sk.hintergrund && sk.hintergrund.src === daten) { sk.hintergrund.src = erg.url; sk.hintergrund.pfad = erg.pfad; speichernProjekte(); }
+    } catch (e) { console.warn('Handwerk: Skizzen-Foto nicht hochgeladen', e); }
+  }
   document.getElementById('btnSkizzeSpeichern').addEventListener('click', () => {
     const p = projekte.find(x => x.id === skizzeProjektId);
     if (!p) return;
     if (!p.skizzen) p.skizzen = [];
     const name = document.getElementById('fSkizzeName').value.trim();
-    const thumb = skizzeThumbKlein(skizzeCanvas);
+    const thumb = skizzeThumbKlein(skizzeExportCanvas());
+    let sk;
     if (skizzeBearbeiteId) {
-      const s = p.skizzen.find(x => x.id === skizzeBearbeiteId);
-      if (s) { s.name = name; s.shapes = skizzeShapes; s.thumb = thumb; }
+      sk = p.skizzen.find(x => x.id === skizzeBearbeiteId);
+      if (sk) { sk.name = name; sk.shapes = skizzeShapes; sk.thumb = thumb; }
     } else {
-      p.skizzen.push({ id: neueId('sk'), name, shapes: skizzeShapes, thumb, erstellt: new Date().toISOString() });
+      sk = { id: neueId('sk'), name, shapes: skizzeShapes, thumb, erstellt: new Date().toISOString() };
+      p.skizzen.push(sk);
+    }
+    if (sk) {
+      if (skizzeMassstab) sk.massstab = skizzeMassstab; else delete sk.massstab;
+      if (skizzeHintergrund) sk.hintergrund = skizzeHintergrund; else delete sk.hintergrund;
+      skizzeHintergrundHochladen(p.id, sk.id);
     }
     speichernProjekte();
     document.getElementById('modalSkizze').classList.remove('zeigen');

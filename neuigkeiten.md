@@ -1,6 +1,15 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-13 | ✏️ Handwerk-Skizzen: Zoom, Drehen, Maße & mehr
+- Radierer radiert nur noch die Zeichnung – Raster und Foto bleiben; neu: „❌ Objekt löschen“ tippt ganze Formen weg
+- Zwei Finger zoomen und verschieben, dazu ➖/➕ und „⤢ Alles“; neue Striche bleiben beim Zoomen fein
+- Auswählen: Rahmen um mehrere Formen ziehen, am ↻-Griff drehen (15°-Schritte), an den Ecken Größe ändern, ↺/↻ 15° und 90°, „Nach vorn“, „Stil übernehmen“
+- 🧲 Einrasten am Raster, Linien rasten auf 0°/45°/90° ein
+- 📏 Maßstab (z. B. 1 Kästchen = 10 cm): Längen, Rechteck-Maße und Fläche in m², neues Werkzeug „↔ Maß“ für Bemaßungslinien
+- ▨ Füllung, ┄ gestrichelte Linien, ⟳ Wiederholen
+- 🖼 Foto als Unterlage zum Nachzeichnen (Projektfoto oder neues Foto, Deckkraft einstellbar)
+
 ## 2026-12-11 | 🥛 Rezept-Import: Mengen vor Prozentangaben
 - „430 ml 33%ige Sahne“ wird jetzt sauber in Menge, Einheit und Zutat getrennt
 - Übersetzungsfehler „3,2 °C Milch“ wird automatisch zu „3,2 % Milch“
