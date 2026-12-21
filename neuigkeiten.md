@@ -1,6 +1,14 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-21 | 🗑️ Abfallkalender läuft von allein weiter
+- 🔁 Rhythmus je Tonne (jede Woche / alle 2 / alle 4 Wochen): die App setzt die Abfuhr nach dem letzten importierten Termin selbst fort – immer ein Jahr im Voraus, keine neue Datei mehr nötig
+- „🔍 Rhythmus aus dem Kalender ablesen“ erkennt Rhythmus und Feiertagsregel aus den vorhandenen Terminen mit einem Tipp
+- Feiertage in Baden-Württemberg hinterlegt: Feiertag in der Abfuhrwoche → Abfuhr einen Tag später
+- ✏️ Einzelne Abfuhrtage verschieben, löschen oder ergänzen
+- 📤 Export aller Abfuhrtermine als .ics (mit Erinnerung) für den Handykalender
+- Jedes Jahr am 1. Dezember ein Termin „Abfallkalender fürs neue Jahr prüfen“
+
 ## 2026-12-13 | ✏️ Handwerk-Skizzen: Zoom, Drehen, Maße & mehr
 - Radierer radiert nur noch die Zeichnung – Raster und Foto bleiben; neu: „❌ Objekt löschen“ tippt ganze Formen weg
 - Zwei Finger zoomen und verschieben, dazu ➖/➕ und „⤢ Alles“; neue Striche bleiben beim Zoomen fein

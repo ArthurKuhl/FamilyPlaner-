@@ -208,6 +208,20 @@
   .abf-feld { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 0.82rem; flex-wrap: wrap; }
   .abf-feld select, .abf-feld input { padding: 7px 9px; border-radius: 9px; border: 1px solid var(--parchment); background: var(--cream); color: var(--soil); font-family: inherit; font-size: 0.82rem; }
   .abf-klein { font-size: 0.74rem; color: var(--bark); line-height: 1.45; }
+  .abf-rh { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: center; padding: 7px 0; border-top: 1px solid var(--parchment); font-size: 0.82rem; }
+  .abf-rh:first-of-type { border-top: none; }
+  .abf-rh .abf-rh-name { display: flex; align-items: center; gap: 6px; }
+  .abf-rh .abf-rh-felder { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .abf-rh select, .abf-rh input, .abf-ae input, .abf-ae select { padding: 6px 8px; border-radius: 9px; border: 1px solid var(--parchment); background: var(--cream); color: var(--soil); font-family: inherit; font-size: 0.8rem; }
+  .abf-rh .rechts { font-size: 0.7rem; color: var(--bark); }
+  .abf-ae { display: flex; align-items: center; gap: 6px; padding: 5px 0; border-top: 1px solid var(--parchment); font-size: 0.8rem; }
+  .abf-ae:first-of-type { border-top: none; }
+  .abf-ae .abf-ae-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .abf-ae .abf-ae-weg { border: none; background: none; color: #c0392b; font-size: 1rem; cursor: pointer; padding: 2px 6px; }
+  .abf-ae.geaendert .abf-ae-name::after { content: ' ✏️'; font-size: 0.7rem; }
+  .abf-mini-btn { border: 1px solid var(--parchment); background: var(--cream); color: var(--soil); border-radius: 999px; padding: 6px 12px; font-size: 0.76rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .abf-details summary { cursor: pointer; font-weight: 700; font-size: 0.86rem; }
+  .abf-treffer { font-size: 0.7rem; color: #2f8a46; font-weight: 700; }
   .bt-zeile { display: grid; grid-template-columns: 74px 1fr 118px; gap: 6px; align-items: center; padding: 6px 0; border-top: 1px solid var(--parchment); font-size: 0.8rem; }
   .bt-zeile:first-of-type { border-top: none; }
   .bt-zeile select { padding: 6px; border-radius: 8px; border: 1px solid var(--parchment); background: var(--cream); color: var(--soil); font-family: inherit; font-size: 0.78rem; width: 100%; }
@@ -1898,6 +1912,7 @@
 
     renderFilter();
     renderAktuelleAnsicht();
+    setTimeout(() => { if (typeof abfallVerlaengernWennNoetig === 'function') abfallVerlaengernWennNoetig(); }, 1500);
 
     // Reagiert auf App-Shortcuts (Homescreen-Icon lange gedrückt halten → "Neuer Termin")
     window.addEventListener('message', (e) => {
@@ -2112,7 +2127,19 @@
     // ============================================================
     // 🗑️ ABFUHRKALENDER & .ics-IMPORT
     // ============================================================
-    let haushaltSync = null, abfallVorschau = null;
+    let haushaltSync = null, abfallVorschau = null, abfallRhythmusOffen = false, abfallErkannt = null, abfallAenderungOffen = false;
+    // 🔁 Rhythmus: Termine rollierend ein Jahr im Voraus halten
+    function abfallVerlaengernWennNoetig() {
+      try {
+        const cfg = abfallCfg();
+        if (!AL || !AL.hatRhythmus(cfg)) return;
+        const h = toISO(heute());
+        const letzter = events.filter(e => e && e.abfuhr).reduce((m, e) => e.date > m ? e.date : m, '');
+        const pruef = events.some(e => e && String(e.id).indexOf('t_abf_pruefen_') === 0 && e.date >= h);
+        if (letzter && letzter >= AL.plusTage(h, 330) && pruef) return;
+        abfallAnwenden(cfg);
+      } catch (e) { console.warn('Abfall verlängern', e); }
+    }
     function abfallSpeichern(cfg) {
       try { localStorage.setItem(KEY_ABFALL, JSON.stringify(cfg)); } catch (e) { alert('Speichern fehlgeschlagen.'); return; }
     }
@@ -2131,7 +2158,7 @@
       } catch (e) { console.warn('Abfall → Haushalt', e); }
       renderAktuelleAnsicht();
     }
-    function abfallOeffnen() { abfallVorschau = null; abfallRendern(); document.getElementById('modalAbfall').classList.add('zeigen'); }
+    function abfallOeffnen() { abfallVorschau = null; abfallErkannt = null; abfallRendern(); document.getElementById('modalAbfall').classList.add('zeigen'); }
     document.getElementById('btnAbfall').addEventListener('click', abfallOeffnen);
     const datumKurzAbf = (iso) => new Date(iso + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' });
     const datumLangAbf = (iso) => new Date(iso + 'T12:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric', year: 'numeric' });
@@ -2151,6 +2178,8 @@
           document.getElementById('btnAbfUebernehmen').addEventListener('click', () => {
             const neu = abfallCfg();
             neu.termine = v.termine; neu.namen = Object.assign({}, neu.namen, v.namen);
+            const vonI = d[0], bisI = d[d.length - 1];
+            neu.aenderungen = (neu.aenderungen || []).filter(a => { const x = a.von || a.nach; return !(x >= vonI && x <= bisI); });
             box.querySelectorAll('[data-vt]').forEach(cb => { if (cb.checked) delete neu.tonnen[cb.dataset.vt]; else neu.tonnen[cb.dataset.vt] = false; });
             neu.quelle = { datei: v.datei, am: new Date().toISOString(), von: localStorage.getItem('planer_geraetIdentitaet') || '', anzahl: v.termine.length };
             abfallVorschau = null; abfallAnwenden(neu); abfallRendern();
@@ -2169,24 +2198,55 @@
         box.querySelector('#btnAbfAbbrechen').addEventListener('click', () => { abfallVorschau = null; abfallRendern(); });
         return;
       }
-      if (!cfg.termine.length) {
+      if (!cfg.termine.length && !AL.hatRhythmus(cfg) && !abfallRhythmusOffen) {
         box.innerHTML = '<div class="abf-karte">Holt euch die Abfuhrtermine als <b>.ics-Datei</b> (Kalenderdatei) und importiert sie hier. Danach gibt es eine Erinnerung am Vorabend, die Tonnen erscheinen klein im Kalender und auf der Startseite steht „Morgen: Gelbe Tonne raus“.</div>' +
           '<div class="abf-karte"><h3>So kommt ihr an die Datei</h3><ol style="padding-left:18px;font-size:0.8rem;line-height:1.5"><li>Beim Abfallbetrieb (z. B. abfallwirtschaft-pforzheim.de → Abfallkalender) Straße und Hausnummer wählen.</li><li>Export als <b>iCal / .ics</b> wählen und herunterladen – am Handy den Knopf ggf. lange drücken → „Link herunterladen“.</li><li>Hier „📥 Datei auswählen“ und die Datei aus „Downloads“ nehmen.</li></ol>' +
           '<div class="abf-klein">Auch andere Kalenderdateien (Schule, Verein, Kita) lassen sich so als normale Termine importieren.</div></div>' +
-          '<button class="btn-primary" id="btnAbfDatei" style="margin:0;">📥 .ics-Datei auswählen</button>';
+          '<button class="btn-primary" id="btnAbfDatei" style="margin:0 0 6px;">📥 .ics-Datei auswählen</button>' +
+          '<button class="btn-secondary" id="btnAbfRhythmusNeu" style="margin:0;">🔁 Ohne Datei: Rhythmus selbst eingeben</button>';
         document.getElementById('btnAbfDatei').addEventListener('click', () => document.getElementById('abfallDatei').click());
+        document.getElementById('btnAbfRhythmusNeu').addEventListener('click', () => { abfallRhythmusOffen = true; abfallRendern(); });
         return;
       }
       const h = toISO(heute());
       const naechste = AL.naechste(cfg, h, 4);
-      const alleTage = Object.keys(AL.proTag(cfg)).sort();
-      const typen = [...new Set(cfg.termine.map(x => x.t))];
+      const alleTage = Object.keys(AL.proTag(cfg, h)).sort();
+      const alleAbf = AL.alleTermine(cfg, h);
+      const typen = [...new Set(cfg.termine.map(x => x.t).concat(Object.keys(cfg.rhythmus || {})))];
+      if (!typen.length) typen.push('rest', 'bio', 'papier', 'gelb');
+      const rh = cfg.rhythmus || {};
+      const WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+      const rhythmusText = (r) => r && r.tage ? (r.tage === 7 ? 'jede Woche' : 'alle ' + (r.tage / 7) + ' Wochen') + ' · ' + WT[AL.wochentag(r.ref)] : '';
+      const erkannt = abfallErkannt;
+      const rhythmusKarte = '<div class="abf-karte"><h3>🔁 Automatisch fortsetzen</h3>' +
+        (AL.hatRhythmus(cfg)
+          ? '<div class="abf-klein" style="margin-bottom:4px">Die App setzt die Abfuhr im gewohnten Rhythmus fort – immer ein Jahr im Voraus' + (cfg.termine.length ? ', jeweils nach dem letzten importierten Termin' : '') + '. Termine aktuell bis <b>' + (alleTage.length ? datumLangAbf(alleTage[alleTage.length - 1]) : '–') + '</b>.</div>'
+          : '<div class="abf-klein" style="margin-bottom:4px">Damit ihr nicht jedes Jahr eine neue Datei braucht: Rhythmus je Tonne festlegen, die App rechnet die Termine selbst weiter.</div>' +
+            (cfg.termine.length ? '<button class="abf-mini-btn" id="btnAbfErkennen" style="margin:4px 0 6px">🔍 Rhythmus aus dem Kalender ablesen</button>' : '')) +
+        (erkannt ? '<div class="abf-klein" style="margin:2px 0 6px">' + (Object.keys(erkannt.tonnen).length ? '✓ ' + Object.keys(erkannt.tonnen).length + ' Tonnen erkannt' + (erkannt.regel === 'feiertag' ? ', Feiertage verschieben die Abfuhr um einen Tag' : ', ohne Feiertagsverschiebung') + '. Unregelmäßige Termine (z. B. Sperrmüll) bleiben wie importiert.' : '⚠ Kein regelmäßiger Rhythmus gefunden – bitte von Hand eintragen.') + '</div>' : '') +
+        typen.map(t => {
+          const i = AL.tonneInfo(t, cfg), r = rh[t] || {}, e = erkannt && erkannt.tonnen[t];
+          const ref = r.ref || (cfg.termine.find(x => x.t === t && x.d >= h) || cfg.termine.find(x => x.t === t) || {}).d || h;
+          return '<div class="abf-rh"><span class="abf-rh-name"><span class="abf-farbe" style="background:' + i.farbe + '"></span>' + i.em + ' ' + ex(i.name) + '</span>' +
+            '<span class="rechts">' + (r.tage ? ex(rhythmusText(r)) : 'nur importierte Termine') + (e ? ' <span class="abf-treffer">' + Math.round(e.treffer * 100) + ' %</span>' : '') + '</span>' +
+            '<span class="abf-rh-felder"><select data-rh-tage="' + ex(t) + '"><option value="">– nicht fortsetzen –</option>' + [[7, 'jede Woche'], [14, 'alle 2 Wochen'], [28, 'alle 4 Wochen']].map(([v, l]) => '<option value="' + v + '"' + (Number(r.tage) === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>' +
+            (r.tage ? '<label class="abf-klein">z. B. am <input type="date" data-rh-ref="' + ex(t) + '" value="' + ex(r.ref || ref) + '"></label>' : '') + '</span></div>';
+        }).join('') +
+        '<div class="abf-feld" style="margin-top:8px">Feiertage <select id="abfVerschiebung"><option value="feiertag"' + (cfg.verschiebung !== 'aus' ? ' selected' : '') + '>verschieben die Abfuhr um einen Tag</option><option value="aus"' + (cfg.verschiebung === 'aus' ? ' selected' : '') + '>verschieben nichts</option></select></div>' +
+        '<div class="abf-klein">Feiertage in Baden-Württemberg sind hinterlegt. Am 1. Dezember erinnert ein Termin daran, die neuen Termine kurz mit dem Kalender der Stadt zu vergleichen.</div></div>';
+      const kommende = alleAbf.filter(x => x.d >= h && AL.aktiv(cfg, x.t)).slice(0, 24);
+      const aenderungKarte = '<details class="abf-karte abf-details"' + (abfallAenderungOffen ? ' open' : '') + ' id="abfAenderungDetails"><summary>✏️ Termine bearbeiten' + ((cfg.aenderungen || []).length ? ' <span class="abf-klein">(' + cfg.aenderungen.length + ' geändert)</span>' : '') + '</summary>' +
+        '<div class="abf-klein" style="margin:6px 0">Datum antippen zum Verschieben, ✕ zum Löschen – z. B. wenn die Stadt eine Abfuhr anders legt.</div>' +
+        kommende.map(x => { const i = AL.tonneInfo(x.t, cfg); return '<div class="abf-ae' + (x.geaendert ? ' geaendert' : '') + '"><input type="date" value="' + x.d + '" data-ae-t="' + ex(x.t) + '" data-ae-d="' + x.d + '"><span class="abf-ae-name">' + i.em + ' ' + ex(i.name) + '</span><button class="abf-ae-weg" data-weg-t="' + ex(x.t) + '" data-weg-d="' + x.d + '" title="Diesen Termin löschen">✕</button></div>'; }).join('') +
+        '<div class="abf-feld" style="margin-top:8px">＋ <input type="date" id="abfNeuDatum" value="' + h + '"><select id="abfNeuTonne">' + typen.map(t => '<option value="' + ex(t) + '">' + AL.tonneInfo(t, cfg).em + ' ' + ex(AL.tonneInfo(t, cfg).name) + '</option>').join('') + '</select><button class="abf-mini-btn" id="btnAbfNeu">Hinzufügen</button></div>' +
+        ((cfg.aenderungen || []).length ? '<button class="abf-mini-btn" id="btnAbfAenderungenWeg" style="margin-top:6px">↩︎ Alle Änderungen zurücknehmen</button>' : '') + '</details>';
       const q = cfg.quelle || {};
       const personName = id => ((WER_OPTIONEN.find(w => w.id === id) || {}).label || '');
       box.innerHTML =
         '<div class="abf-karte"><h3>📅 Als Nächstes</h3>' + (naechste.length ? naechste.map(n => '<div class="abf-zeile"><b style="min-width:72px">' + datumKurzAbf(n.datum) + '</b>' + AL.symbole(n.typen, cfg) + ' ' + ex(AL.titel(n.typen, cfg)) + '</div>').join('') : '<div class="abf-klein">Keine weiteren Termine – Zeit für den Kalender fürs nächste Jahr.</div>') +
-        '<div class="abf-klein" style="margin-top:6px">' + cfg.termine.length + ' Termine' + (alleTage.length ? ' bis ' + datumLangAbf(alleTage[alleTage.length - 1]) : '') + (q.datei ? ' · aus „' + ex(q.datei) + '“' : '') + (q.am ? ', importiert am ' + new Date(q.am).toLocaleDateString('de-DE') + (q.von && personName(q.von) ? ' von ' + ex(personName(q.von)) : '') : '') + '</div></div>' +
-        '<div class="abf-karte"><h3>🗑️ Tonnen</h3>' + typen.map(t => { const i = AL.tonneInfo(t, cfg); const n = cfg.termine.filter(x => x.t === t && x.d >= h).length; return '<label class="abf-zeile"><input type="checkbox" data-t="' + ex(t) + '" ' + (AL.aktiv(cfg, t) ? 'checked' : '') + '><span class="abf-farbe" style="background:' + i.farbe + '"></span>' + i.em + ' ' + ex(i.name) + '<span class="rechts">noch ' + n + '×</span></label>'; }).join('') + '</div>' +
+        '<div class="abf-klein" style="margin-top:6px">' + alleAbf.length + ' Termine' + (alleTage.length ? ' bis ' + datumLangAbf(alleTage[alleTage.length - 1]) : '') + (q.datei ? ' · aus „' + ex(q.datei) + '“' : '') + (q.am ? ', importiert am ' + new Date(q.am).toLocaleDateString('de-DE') + (q.von && personName(q.von) ? ' von ' + ex(personName(q.von)) : '') : '') + '</div></div>' +
+        rhythmusKarte + aenderungKarte +
+        '<div class="abf-karte"><h3>🗑️ Tonnen</h3>' + typen.map(t => { const i = AL.tonneInfo(t, cfg); const n = alleAbf.filter(x => x.t === t && x.d >= h).length; return '<label class="abf-zeile"><input type="checkbox" data-t="' + ex(t) + '" ' + (AL.aktiv(cfg, t) ? 'checked' : '') + '><span class="abf-farbe" style="background:' + i.farbe + '"></span>' + i.em + ' ' + ex(i.name) + '<span class="rechts">noch ' + n + '×</span></label>'; }).join('') + '</div>' +
         '<div class="abf-karte"><h3>🔔 Erinnerung</h3>' +
           '<div class="abf-feld"><select id="abfErinnern"><option value="vorabend"' + (cfg.erinnern === 'vorabend' ? ' selected' : '') + '>Am Vorabend</option><option value="morgen"' + (cfg.erinnern === 'morgen' ? ' selected' : '') + '>Am Morgen der Abfuhr</option><option value="aus"' + (cfg.erinnern === 'aus' ? ' selected' : '') + '>Keine</option></select>' +
           '<span id="abfUmBox"' + (cfg.erinnern === 'aus' ? ' style="display:none"' : '') + '>um <input type="time" id="abfUhrzeit" value="' + ex(cfg.uhrzeit || '18:00') + '"' + (cfg.erinnern === 'morgen' ? ' max="07:45"' : '') + '></span></div>' +
@@ -2196,9 +2256,68 @@
           '<div class="abf-feld">Im Kalender <select id="abfKalender"><option value="klein"' + (cfg.kalender !== 'aus' ? ' selected' : '') + '>klein als Tonnen-Symbol</option><option value="aus"' + (cfg.kalender === 'aus' ? ' selected' : '') + '>ausblenden</option></select></div>' +
           '<label class="abf-zeile" style="border:none"><input type="checkbox" id="abfHaushalt" ' + (cfg.haushalt ? 'checked' : '') + '> 🧹 Aufgabe „Tonne rausstellen“ am Vorabend im Haushalt</label>' +
           '<div class="abf-klein">Wer zuständig ist – fest oder reihum, auch als Kinderaufgabe mit Sternen – stellst du im Haushalt bei der Aufgabe ein. Auf der Startseite steht abends „Morgen: … raus“ zum Abhaken.</div></div>' +
+        '<button class="btn-secondary" id="btnAbfExport" style="margin:0 0 6px;">📤 Als .ics exportieren (Handykalender)</button>' +
         '<button class="btn-secondary" id="btnAbfDatei" style="margin:0 0 6px;">📥 Neue Datei importieren (ersetzt die Abfuhrtermine)</button>' +
         '<button class="btn-secondary" id="btnAbfWeg" style="margin:0;color:#c0392b;">🗑️ Alle Abfuhrtermine entfernen</button>';
       box.querySelectorAll('[data-t]').forEach(cb => cb.addEventListener('change', () => { const c = abfallCfg(); if (cb.checked) delete c.tonnen[cb.dataset.t]; else c.tonnen[cb.dataset.t] = false; abfallAnwenden(c); }));
+      // 🔁 Rhythmus
+      const erk = document.getElementById('btnAbfErkennen');
+      if (erk) erk.addEventListener('click', () => {
+        const c = abfallCfg(), r = AL.rhythmusErkennen(c);
+        abfallErkannt = r;
+        if (Object.keys(r.tonnen).length) {
+          c.rhythmus = {}; Object.keys(r.tonnen).forEach(t => { c.rhythmus[t] = { tage: r.tonnen[t].tage, ref: r.tonnen[t].ref }; });
+          c.verschiebung = r.regel;
+          abfallAnwenden(c);
+          showTempStatus('🔁 Rhythmus für ' + Object.keys(r.tonnen).length + ' Tonnen übernommen', 5);
+        }
+        abfallRendern();
+      });
+      box.querySelectorAll('[data-rh-tage]').forEach(sel => sel.addEventListener('change', () => {
+        const c = abfallCfg(), t = sel.dataset.rhTage;
+        c.rhythmus = c.rhythmus || {};
+        if (!sel.value) delete c.rhythmus[t];
+        else {
+          const alt = c.rhythmus[t] || {};
+          const ref = alt.ref || (c.termine.filter(x => x.t === t).map(x => x.d).sort().pop()) || h;
+          c.rhythmus[t] = { tage: Number(sel.value), ref };
+        }
+        abfallAnwenden(c); abfallRendern();
+      }));
+      box.querySelectorAll('[data-rh-ref]').forEach(inp => inp.addEventListener('change', () => {
+        if (!inp.value) return;
+        const c = abfallCfg(), t = inp.dataset.rhRef;
+        if (c.rhythmus && c.rhythmus[t]) { c.rhythmus[t].ref = inp.value; abfallAnwenden(c); abfallRendern(); }
+      }));
+      document.getElementById('abfVerschiebung').addEventListener('change', (e) => { const c = abfallCfg(); c.verschiebung = e.target.value; abfallAnwenden(c); abfallRendern(); });
+      // ✏️ Einzelne Termine
+      const det = document.getElementById('abfAenderungDetails');
+      det.addEventListener('toggle', () => { abfallAenderungOffen = det.open; });
+      const aendern = (a, meldung) => { const c = abfallCfg(); c.aenderungen = (c.aenderungen || []).concat([a]); abfallAnwenden(c); abfallRendern(); showTempStatus(meldung, 4); };
+      box.querySelectorAll('[data-ae-t]').forEach(inp => inp.addEventListener('change', () => {
+        if (!inp.value || inp.value === inp.dataset.aeD) return;
+        aendern({ t: inp.dataset.aeT, von: inp.dataset.aeD, nach: inp.value }, '🗑️ Abfuhr verschoben auf ' + datumKurzAbf(inp.value));
+      }));
+      box.querySelectorAll('[data-weg-t]').forEach(b => b.addEventListener('click', () => aendern({ t: b.dataset.wegT, von: b.dataset.wegD, nach: null }, '🗑️ Abfuhr am ' + datumKurzAbf(b.dataset.wegD) + ' gelöscht')));
+      document.getElementById('btnAbfNeu').addEventListener('click', () => {
+        const d = document.getElementById('abfNeuDatum').value, t = document.getElementById('abfNeuTonne').value;
+        if (d && t) aendern({ t, von: null, nach: d }, '🗑️ Abfuhr am ' + datumKurzAbf(d) + ' ergänzt');
+      });
+      const zurueck = document.getElementById('btnAbfAenderungenWeg');
+      if (zurueck) zurueck.addEventListener('click', () => { if (!confirm('Alle von Hand geänderten Abfuhrtermine zurücksetzen?')) return; const c = abfallCfg(); c.aenderungen = []; abfallAnwenden(c); abfallRendern(); });
+      // 📤 Export
+      document.getElementById('btnAbfExport').addEventListener('click', async () => {
+        const text = AL.icsExport(abfallCfg(), h);
+        const name = 'abfuhrkalender.ics';
+        try {
+          const datei = new File([text], name, { type: 'text/calendar' });
+          if (navigator.canShare && navigator.canShare({ files: [datei] })) { await navigator.share({ files: [datei], title: 'Abfuhrkalender' }); return; }
+        } catch (e) { if (e && e.name === 'AbortError') return; }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([text], { type: 'text/calendar' })); a.download = name;
+        document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        showTempStatus('📤 abfuhrkalender.ics gespeichert – antippen zum Übernehmen in den Kalender', 6);
+      });
       document.getElementById('abfErinnern').addEventListener('change', (e) => {
         const c = abfallCfg(); c.erinnern = e.target.value;
         if (c.erinnern === 'morgen' && (!c.uhrzeit || c.uhrzeit > '07:45')) c.uhrzeit = '06:30';
@@ -2213,7 +2332,7 @@
       document.getElementById('btnAbfWeg').addEventListener('click', () => {
         if (!confirm('Alle Abfuhrtermine entfernen? (Die Einstellungen bleiben.)')) return;
         const c = abfallCfg(), vorher = JSON.parse(JSON.stringify(c));
-        c.termine = []; c.haushalt = false; abfallAnwenden(c); abfallRendern();
+        c.termine = []; c.haushalt = false; c.rhythmus = {}; c.aenderungen = []; abfallRhythmusOffen = false; abfallAnwenden(c); abfallRendern();
         showTempStatus('🗑️ Abfuhrtermine entfernt', 6, { rueckgaengig: () => { abfallAnwenden(vorher); abfallRendern(); } });
       });
     }
