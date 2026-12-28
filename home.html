@@ -261,6 +261,7 @@
   .mini-zeit { font-size: 0.72rem; font-weight: 700; color: var(--bark); min-width: 46px; }
   .mini-farbpunkt { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
   .mini-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mini-bis { font-size: 0.85em; color: var(--bark); font-weight: 600; }
   .mini-leer { font-size: 0.8rem; color: var(--bark); opacity: 0.7; padding: 4px 0; }
   .haushalt-zeile { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-top: 1px solid var(--parchment); font-size: 0.84rem; }
   .haushalt-zeile:first-child { border-top: none; }
@@ -1097,6 +1098,28 @@
     try { window.parent.postMessage({ type: 'navigiere', modul: 'garten', aktion: 'tiere' }, window.location.origin); } catch (e) {}
   });
 
+  // 🏖️ Mehrtägiges (Urlaub, Ferien …): bis wann läuft es ab diesem Tag? → 'JJJJ-MM-TT' oder ''
+  // Erkennt echte mehrtägige Termine (endDate) und einzelne Tagestermine gleichen Namens an aufeinanderfolgenden Tagen.
+  function plusTageIso(iso, n) { const d = ausISO(iso); return toISODatum(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)); }
+  function laufBis(ev, abIso, events) {
+    const TL = window.TerminLogik;
+    const dauer = TL && TL.dauerTage ? TL.dauerTage(ev) : 0;
+    if (dauer > 0) {
+      const start = (TL.vorkommen(ev, abIso, abIso) || [])[0];
+      if (start) { const ende = plusTageIso(start, dauer); return ende > abIso ? ende : ''; }
+    }
+    if (!ev.allDay) return '';
+    const titel = String(ev.title || '').trim(), wer = JSON.stringify(ev.wer);
+    let d = abIso, n = 0;
+    while (n++ < 60) {
+      const naechster = plusTageIso(d, 1);
+      const gleich = events.some(e => e !== ev && e.allDay && String(e.title || '').trim() === titel && JSON.stringify(e.wer) === wer && !e.abfuhr && vorkommenHeute(e, naechster));
+      if (!gleich) break;
+      d = naechster;
+    }
+    return d > abIso ? d : '';
+  }
+  function datumKurzHome(iso) { const d = ausISO(iso); return ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.'; }
   function termineAm(events, iso) {
     return events.filter(ev => gehoertMir(ev.wer) && vorkommenHeute(ev, iso))
       .sort((a, b) => (a.allDay ? '' : (a.startTime || '')).localeCompare(b.allDay ? '' : (b.startTime || '')));
@@ -1106,7 +1129,12 @@
     const h = heute();
     const heuteISO = toISODatum(h);
     const morgenISO = toISODatum(new Date(h.getFullYear(), h.getMonth(), h.getDate() + 1));
-    const heutige = termineAm(events, heuteISO), morgige = termineAm(events, morgenISO);
+    const heutige = termineAm(events, heuteISO);
+    // Was heute schon läuft und morgen weitergeht (Urlaub, Ferien …), steht nur einmal da – mit „bis …“
+    const bisVon = new Map();
+    heutige.forEach(ev => { const b = laufBis(ev, heuteISO, events); if (b) bisVon.set(ev, b); });
+    const laufendeTitel = new Set([...bisVon.keys()].map(ev => String(ev.title || '').trim() + '|' + JSON.stringify(ev.wer)));
+    const morgige = termineAm(events, morgenISO).filter(ev => !(heutige.includes(ev) && bisVon.has(ev)) && !(ev.allDay && laufendeTitel.has(String(ev.title || '').trim() + '|' + JSON.stringify(ev.wer))));
     const jetzt = new Date(), jetztHHMM = String(jetzt.getHours()).padStart(2, '0') + ':' + String(jetzt.getMinutes()).padStart(2, '0');
     const abends = jetzt.getHours() >= 18;
     const vorbei = ev => !ev.allDay && ev.startTime && (ev.endTime || ev.startTime) < jetztHHMM;
@@ -1116,7 +1144,7 @@
     document.querySelector('#kachelTermine .kachel-titel').textContent = abends ? '🗓️ Termine heute & morgen' : '🗓️ Termine heute';
     const zeile = (ev, alt) => '<div class="mini-zeile' + (alt ? ' vorbei' : '') + '"><span class="mini-zeit">' + (ev.allDay ? 'Ganztags' : escapeHtml(ev.startTime || '')) + '</span>' +
       '<span class="mini-farbpunkt" style="background:' + farbeFuerWer(Array.isArray(ev.wer) ? ev.wer[0] : ev.wer) + ';"></span>' +
-      '<span class="mini-name">' + escapeHtml(ev.title) + '</span></div>';
+      '<span class="mini-name">' + escapeHtml(ev.title) + (bisVon.has(ev) ? ' <span class="mini-bis">· bis ' + escapeHtml(datumKurzHome(bisVon.get(ev))) + '</span>' : '') + '</span></div>';
     let html = '';
     const heuteTeil = () => {
       if (!heutige.length) return '<div class="mini-leer">Keine Termine heute 🎉</div>';
@@ -2422,9 +2450,24 @@
     // 🗓️ Einzelne Termine der nächsten Tage (heute/morgen stehen oben; regelmäßige Termine nicht)
     if (modulSichtbar('termine')) {
       const evs = laden('termine_events_v1', []).filter(ev => ev && !/geburtstag|🎂/i.test(ev.title || '') && (!ev.recurrence || !ev.recurrence.freq || ev.recurrence.freq === 'keine'));
+      const alleEvs = laden('termine_events_v1', []);
+      const schonDa = new Set();
       for (let t = 2; t <= 7; t++) {
         const iso = toISODatum(new Date(h.getFullYear(), h.getMonth(), h.getDate() + t));
-        termineAm(evs, iso).forEach(ev => liste.push({ datum: iso, tage: t, icon: '🗓️', text: String(ev.title || 'Termin') + (!ev.allDay && ev.startTime ? ' · ' + ev.startTime : ''), ziel: 'termine' }));
+        termineAm(evs, iso).forEach(ev => {
+          const titel = String(ev.title || 'Termin');
+          const schluessel = titel.trim() + '|' + JSON.stringify(ev.wer);
+          if (ev.allDay || (window.TerminLogik && window.TerminLogik.dauerTage(ev) > 0)) {
+            // Mehrtägiges nur einmal – am ersten Tag, mit „– bis …“; läuft es schon seit heute/morgen, steht es oben
+            const vortag = plusTageIso(iso, -1);
+            const lief = (window.TerminLogik && window.TerminLogik.dauerTage(ev) > 0 && (window.TerminLogik.vorkommen(ev, iso, iso) || [])[0] < iso) ||
+              alleEvs.some(e => e.allDay && String(e.title || '').trim() === titel.trim() && JSON.stringify(e.wer) === JSON.stringify(ev.wer) && !e.abfuhr && vorkommenHeute(e, vortag));
+            if (lief || schonDa.has(schluessel + iso)) return;
+            const bis = laufBis(ev, iso, alleEvs);
+            if (bis) { liste.push({ datum: iso, tage: t, icon: '🗓️', text: titel + ' · bis ' + datumKurzHome(bis), ziel: 'termine' }); return; }
+          }
+          liste.push({ datum: iso, tage: t, icon: '🗓️', text: titel + (!ev.allDay && ev.startTime ? ' · ' + ev.startTime : ''), ziel: 'termine' });
+        });
       }
     }
     // 💶 Abos: Kündigungsfristen (30 Tage) und Abbuchungen (7 Tage)

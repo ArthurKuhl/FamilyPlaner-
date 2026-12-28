@@ -1,6 +1,11 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-28 | 🏖️ Urlaub & Ferien auf der Startseite zusammengefasst
+- Mehrtägige Termine (Urlaub, Ferien, Kita zu …) stehen nur noch einmal da – mit „· bis So 3.1.“ statt an jedem Tag einzeln
+- Klappt auch, wenn ein Zeitraum als einzelne Tagestermine mit gleichem Namen eingetragen ist
+- „⏰ Demnächst“ zeigt Mehrtägiges nur am ersten Tag, z. B. „Skiurlaub · bis Mi 6.1.“
+
 ## 2026-12-21 | 🗑️ Abfallkalender läuft von allein weiter
 - 🔁 Rhythmus je Tonne (jede Woche / alle 2 / alle 4 Wochen): die App setzt die Abfuhr nach dem letzten importierten Termin selbst fort – immer ein Jahr im Voraus, keine neue Datei mehr nötig
 - „🔍 Rhythmus aus dem Kalender ablesen“ erkennt Rhythmus und Feiertagsregel aus den vorhandenen Terminen mit einem Tipp
