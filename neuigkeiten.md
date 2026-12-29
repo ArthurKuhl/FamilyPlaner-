@@ -1,6 +1,14 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-29 | 📖 Das kleine Werkstatt-Handbuch
+- Das ℹ️ im Handwerk-Modul öffnet jetzt ein richtiges kleines Buch: mit Umschlag, Inhaltsverzeichnis und Seiten zum Umblättern
+- Wischen, an den Rand tippen oder die Pfeiltasten benutzen – auf Tablet und PC liegt das Buch aufgeschlagen mit zwei Seiten da
+- Ein Lesezeichen merkt sich, wo du aufgehört hast
+- Eigene kleine Zeichnungen zu jedem Kapitel, Merkzettel und handschriftliche Randnotizen
+- Drei neue Kapitel: 📏 Messen & Anzeichnen, 🧱 Bohren & Dübeln, 🎨 Streichen ohne Frust
+- Neu unter „Mehr“: 📚 Bücher – das Regal mit allen Handbüchern (Küche, Gesundheit und Garten folgen)
+
 ## 2026-12-28 | 🏖️ Urlaub & Ferien auf der Startseite zusammengefasst
 - Mehrtägige Termine (Urlaub, Ferien, Kita zu …) stehen nur noch einmal da – mit „· bis So 3.1.“ statt an jedem Tag einzeln
 - Klappt auch, wenn ein Zeitraum als einzelne Tagestermine mit gleichem Namen eingetragen ist

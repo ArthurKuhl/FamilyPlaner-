@@ -12,6 +12,7 @@
 <script src="personen.js"></script>
 <script src="sync.js"></script>
 <script src="fotospeicher.js"></script>
+<script src="handbuch.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
   :root {
@@ -284,6 +285,9 @@
   .info-inhalt ul { margin: 0 0 10px; padding-left: 18px; }
   .info-inhalt li { margin-bottom: 5px; }
   .info-inhalt strong { color: var(--soil); }
+.info-tipp { font-style: italic; color: var(--sky); }
+  .info-merk { background: #fff3b8; color: #4a3b10; border-radius: 6px; padding: 10px 12px; margin: 0 0 10px; }
+  html[data-dark="1"] .info-merk { background: rgba(255,240,168,0.14); color: #f4e7b4; }
   .info-disclaimer { background: #fff3d9; border: 1px solid #e0c27a; border-radius: var(--radius-md); padding: 12px 14px; font-size: 0.78rem; color: #6b5220; margin-bottom: 14px; line-height: 1.5; }
 
   /* Kopfzeile kompakter: Modulname bleibt immer einzeilig (notfalls mit ...),
@@ -317,7 +321,7 @@
 <header class="top">
   <div class="titel-zeile">
     <h1>🔨 Handwerk</h1>
-    <button class="theme-btn" id="btnInfosModal" title="Infos">ℹ️</button>
+    <button class="theme-btn" id="btnInfosModal" title="Handbuch">ℹ️</button>
     <button class="theme-btn" id="btnRechner" title="Heimwerker-Rechner">🧮</button>
     <button class="theme-btn" id="btnNews" title="Aktuelle Handwerk-News">🌐</button>
     <button class="theme-btn" id="btnThemeAuswahl" title="Hintergrundmuster wählen">🎨</button>
@@ -418,6 +422,7 @@
           <li><strong>Akkuschrauber</strong> mit Bit-Set – spart bei häufigerem Gebrauch viel Zeit gegenüber Handwerkzeug</li>
           <li><strong>Cuttermesser</strong> und <strong>Multimeter</strong> (für einfache Spannungsprüfung, z.B. ob eine Leitung wirklich spannungsfrei ist)</li>
         </ul>
+        <p class="info-tipp">Lieber wenige gute Werkzeuge als einen Koffer voller Billigteile – ein ausgenudelter Bit macht jede Schraube zur Geduldsprobe. Im 🧰 Werkzeug-Tab siehst du, was schon da ist.</p>
       </div>
     </details>
 
@@ -443,6 +448,7 @@
           <li><strong>Klemmende Tür:</strong> Oft reicht Nachjustieren der Scharniere oder leichtes Abschleifen der Kante, wenn sich das Haus/die Tür gesetzt hat.</li>
           <li><strong>Quietschende Scharniere:</strong> Etwas Öl oder Silikonspray hilft meist sofort.</li>
         </ul>
+        <p class="info-tipp">Vor dem Zerlegen ein Foto machen – dann weißt du hinterher, wie alles wieder zusammengehört.</p>
       </div>
     </details>
 
@@ -457,6 +463,53 @@
           <li>Dichtungen an Fenstern/Türen auf Verschleiß prüfen (Zugluft, Feuchtigkeit)</li>
           <li>Filter von Dunstabzugshaube regelmäßig reinigen</li>
         </ul>
+      </div>
+    </details>
+
+    <details class="info-karte">
+      <summary>📏 Messen &amp; Anzeichnen</summary>
+      <div class="info-inhalt">
+        <p>Die meisten schiefen Regale entstehen nicht beim Bohren, sondern beim Anzeichnen. Ein paar Gewohnheiten helfen:</p>
+        <ul>
+          <li><strong>Zweimal messen, einmal schneiden:</strong> Maß notieren, dann noch einmal nachmessen, bevor gesägt oder gebohrt wird.</li>
+          <li><strong>Der lockere Haken am Maßband</strong> ist Absicht: Er gleicht seine eigene Dicke aus – je nachdem, ob du außen anlegst oder innen gegen eine Kante drückst.</li>
+          <li><strong>Dünn mit Bleistift anzeichnen</strong> und ein Kreuz statt eines Punkts setzen – so siehst du die Mitte auch noch, wenn der Bohrer ansetzt.</li>
+          <li><strong>Rechter Winkel ohne Winkel:</strong> 3-4-5-Regel – 30 cm an der einen Seite, 40 cm an der anderen; ist die Schräge dazwischen genau 50 cm, steht der Winkel bei 90°.</li>
+          <li><strong>Bilder aufhängen:</strong> Die Bildmitte auf etwa 1,45–1,55 m Höhe wirkt für die meisten angenehm – etwa Augenhöhe.</li>
+        </ul>
+        <p class="info-tipp">Kreppband auf glatten Flächen (Fliesen, Möbel) – darauf lässt sich gut anzeichnen, und der Bohrer rutscht beim Ansetzen nicht weg.</p>
+      </div>
+    </details>
+
+    <details class="info-karte">
+      <summary>🧱 Bohren &amp; Dübeln</summary>
+      <div class="info-inhalt">
+        <p>Bevor gebohrt wird, lohnt ein kurzer Blick auf zwei Fragen: Wo könnten Leitungen liegen – und woraus ist die Wand?</p>
+        <ul>
+          <li><strong>Leitungen:</strong> Stromleitungen sollen laut Norm in festen Zonen verlaufen – waagerecht etwa 15–45 cm unter der Decke und über dem Boden, senkrecht 10–30 cm neben Türen, Fenstern und Ecken sowie senkrecht über und unter Schaltern und Steckdosen. In älteren Häusern ist darauf kein Verlass – im Zweifel mit einem Leitungssucher prüfen.</li>
+          <li><strong>Wand erkennen am Bohrmehl:</strong> rot = Ziegel, fein weiß-grau = Gips oder Porenbeton, grau und sehr hart = Beton, sehr hohl klingend = Gipskarton.</li>
+          <li><strong>Schlagbohren</strong> nur in Beton und Vollstein – in Lochziegel und Porenbeton ohne Schlag bohren, sonst brechen die Stege und der Dübel findet keinen Halt.</li>
+          <li><strong>Passende Größen:</strong> Bohrer so dick wie der Dübel (6er-Dübel → 6-mm-Bohrer), Loch etwa 1 cm tiefer als der Dübel lang ist. Die Schraube ist etwa 1–2 mm dünner als der Dübel und so lang wie Dübel plus Dicke des Anbauteils.</li>
+          <li><strong>Gipskarton:</strong> Normale Dübel halten hier kaum – Hohlraum- oder Kippdübel verwenden, für schwere Lasten in die Ständer dahinter schrauben.</li>
+        </ul>
+        <div class="info-merk">Wasser- und Heizungsrohre laufen oft senkrecht unter und über Waschbecken, Heizkörpern und Armaturen – dort besonders vorsichtig sein.</div>
+        <p class="info-tipp">Gefalteter Klebezettel direkt unter dem Bohrloch fängt den Staub auf. Noch besser: jemand hält den Staubsauger dran.</p>
+      </div>
+    </details>
+
+    <details class="info-karte">
+      <summary>🎨 Streichen ohne Frust</summary>
+      <div class="info-inhalt">
+        <p>Ein sauberer Anstrich steht und fällt mit der Vorbereitung – das eigentliche Streichen geht dann fast von allein.</p>
+        <ul>
+          <li><strong>Untergrund prüfen:</strong> sauber, trocken und tragfähig. Kreidet alte Farbe ab (Wischtest mit der Hand) oder löst sie sich beim Klebeband-Test, erst mit Tiefgrund vorbehandeln.</li>
+          <li><strong>Löcher spachteln</strong>, trocknen lassen, glatt schleifen – sonst sieht man jede Unebenheit im Streiflicht.</li>
+          <li><strong>Reihenfolge:</strong> erst die Decke, dann die Wände. Ecken und Kanten mit dem Pinsel vorstreichen, danach die Fläche mit der Rolle.</li>
+          <li><strong>Nass in nass</strong> arbeiten und eine Wand ohne Pause zu Ende streichen – so entstehen keine sichtbaren Ansätze.</li>
+          <li><strong>Abklebeband</strong> abziehen, solange die letzte Schicht noch feucht ist – dann reißt die Kante nicht aus.</li>
+          <li><strong>Reste:</strong> Wasserbasierte Farbreste eintrocknen lassen und mit dem Restmüll entsorgen; flüssige oder lösemittelhaltige Farben und Lacke gehören zur Schadstoffsammlung, nicht in den Ausguss.</li>
+        </ul>
+        <p class="info-tipp">Bei einer Pause Rolle und Pinsel dicht in Frischhaltefolie wickeln – so trocknen sie bis zum nächsten Tag nicht ein.</p>
       </div>
     </details>
     <div class="modal-btns" style="margin-top:14px;">
@@ -2691,6 +2744,8 @@
   document.getElementById('tabProjekte').addEventListener('click', () => { aktiveAnsicht = 'projekte'; ansichtAnwenden(); });
   document.getElementById('tabWartung').addEventListener('click', () => { aktiveAnsicht = 'wartung'; ansichtAnwenden(); });
   document.getElementById('btnInfosModal').addEventListener('click', () => {
+    // 📖 Als kleines Handbuch öffnen; ohne handbuch.js wie bisher als Fenster
+    if (window.Handbuch && window.Handbuch.ausModal(document.getElementById('infosModal'), 'handwerk')) return;
     document.getElementById('infosModal').classList.add('zeigen');
   });
   document.getElementById('btnInfosModalSchliessen').addEventListener('click', () => {

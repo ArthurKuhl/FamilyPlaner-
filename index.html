@@ -22,6 +22,7 @@
 <script src="terminlogik.js"></script>
 <script src="fotosicherung.js"></script>
 <script src="lebensmittel.js"></script>
+<script src="handbuch.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
   :root {
@@ -127,7 +128,7 @@
   .mehr-kachel.active { border-color: var(--moss); box-shadow: 0 0 0 2px var(--moss) inset; }
   .mehr-kachel.fav { background: rgba(201,154,58,0.18); border-color: var(--gold, #c99a3a); }
   .mehr-stern { position: absolute; top: 3px; right: 6px; font-size: 0.85rem; color: var(--gold, #c99a3a); }
-  .mehr-werkzeuge { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+  .mehr-werkzeuge { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 10px; }
   .mehr-werkzeug { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 2px; border-radius: 12px; border: none;
     background: var(--parchment, #ece0c7); color: var(--soil); font-family: inherit; font-size: 0.66rem; font-weight: 600; cursor: pointer; }
   .mehr-werkzeug .em { font-size: 1.15rem; line-height: 1; }
@@ -330,6 +331,7 @@
         <button type="button" class="mehr-werkzeug" id="btnMehrBackup"><span class="em">💾</span>Sichern</button>
         <button type="button" class="mehr-werkzeug" id="btnMehrPersonen"><span class="em">👪</span>Personen</button>
         <button type="button" class="mehr-werkzeug" id="btnMehrRueckblick"><span class="em">🎉</span>Rückblick</button>
+        <button type="button" class="mehr-werkzeug" id="btnMehrBuecher"><span class="em">📚</span>Bücher</button>
         <button type="button" class="mehr-werkzeug" id="btnMehrEinstellungen"><span class="em">⚙️</span>Optionen</button>
       </div>
       <button type="button" class="mehr-bearbeiten" id="btnMehrBearbeiten">✏️ Leiste anpassen</button>
@@ -1402,6 +1404,7 @@
     document.getElementById('btnMehrSchliessen').addEventListener('click', mehrSchliessen);
     document.getElementById('btnMehrBearbeiten').addEventListener('click', () => { mehrBearbeiten = !mehrBearbeiten; renderMehr(); });
     document.getElementById('btnMehrRueckblick').addEventListener('click', () => { mehrSchliessen(); bereichLaden('home', { aktion: 'rueckblick' }); });
+    document.getElementById('btnMehrBuecher').addEventListener('click', () => { mehrSchliessen(); if (window.Handbuch) window.Handbuch.regal(); });
     [['btnMehrSuche', 'btnSuche'], ['btnMehrBackup', 'btnBackup'], ['btnMehrPersonen', 'btnPersonen'], ['btnMehrEinstellungen', 'btnEinstellungen']].forEach(([von, ziel]) => {
       document.getElementById(von).addEventListener('click', () => { mehrSchliessen(); document.getElementById(ziel).click(); });
     });

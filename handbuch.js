@@ -1,0 +1,610 @@
+// 📖 Handbuch – macht aus den ℹ️-Infos eines Moduls ein kleines Buch zum Durchblättern.
+// Quelle sind die bestehenden Karten im Modul:  #infosModal  >  .info-disclaimer  +  details.info-karte (summary + .info-inhalt)
+// Zusätzlich im Inhalt nutzbar:  <p class="info-tipp">…</p>  (handschriftliche Randnotiz)  ·  <div class="info-merk">…</div> (eingeklebter Merkzettel)
+//   Handbuch.ausModal(element, 'handwerk')   – öffnet das Buch mit dem Umschlag
+//   Handbuch.ausDatei('handwerk')            – lädt die Infos aus dem Modul (für das Bücherregal)
+//   Handbuch.regal()                         – 📚 Bücherregal mit allen Handbüchern
+(function () {
+  'use strict';
+
+  const BUECHER = {
+    handwerk: { datei: 'handwerk.html', titel: 'Das kleine Werkstatt-Handbuch', untertitel: 'Werkzeug · Sicherheit · Reparaturen', band: 1,
+      farbe: '#7a4528', farbe2: '#4b2915', akzent: '#e7bf73', bild: 'werkstatt', schluss: 'Viel Freude beim Werkeln!', fertig: true },
+    kochen: { datei: 'kochen.html', titel: 'Das kleine Küchen-Handbuch', untertitel: 'Grundlagen · Vorrat · Tricks', band: 2,
+      farbe: '#9c4a2c', farbe2: '#5e2614', akzent: '#f0c98a', bild: 'kueche', schluss: 'Guten Appetit!', fertig: false },
+    gesundheit: { datei: 'gesundheit.html', titel: 'Das kleine Gesundheits-Handbuch', untertitel: 'Bewegung · Ernährung · Vorsorge', band: 3,
+      farbe: '#2f5f5a', farbe2: '#183633', akzent: '#bfe0c8', bild: 'herz', schluss: 'Bleibt gesund!', fertig: false },
+    garten: { datei: 'garten.html', titel: 'Das kleine Garten-Handbuch', untertitel: 'Naturgarten · Gemüse · Tiere', band: 4,
+      farbe: '#46613b', farbe2: '#25361f', akzent: '#dfe8b0', bild: 'blatt', schluss: 'Frohes Gärtnern!', fertig: false }
+  };
+
+  // ---------------------------------------------------------------- Zeichnungen (eigene, schlichte Tuschezeichnungen)
+  const Z = {
+    werkzeug: '<ellipse cx="60" cy="56" rx="46" ry="16" class="hb-aq"/><path d="M22 36h76v34H22z M22 48h76 M48 36v-7q0-4 4-4h16q4 0 4 4v7"/><rect x="55" y="44" width="10" height="8" rx="1.5"/><path d="M80 36l9-20" stroke-width="3"/><path d="M88 18l5-11" stroke-width="6"/><path d="M36 36l-7-17"/><path d="M19 21l16-7" stroke-width="5"/>',
+    helm: '<ellipse cx="60" cy="60" rx="44" ry="14" class="hb-aq"/><path d="M28 54q0-30 32-30t32 30z"/><path d="M20 54h80q4 0 4 4t-4 4H20q-4 0-4-4t4-4z"/><path d="M60 24v30 M47 28q-6 10-6 26 M73 28q6 10 6 26"/><path d="M34 70q8 6 16 0 M70 70q8 6 16 0 M50 70h20"/>',
+    hahn: '<ellipse cx="62" cy="62" rx="42" ry="14" class="hb-aq"/><path d="M16 14v44 M16 26h50q14 0 14 14v8 M16 38h36q8 0 8 8"/><path d="M44 26V16 M34 14h20" stroke-width="3"/><path d="M80 56q-6 8 0 12q6-4 0-12z"/><path d="M76 74q4 3 8 0" opacity=".6"/>',
+    haus: '<ellipse cx="60" cy="62" rx="46" ry="14" class="hb-aq"/><path d="M18 44L44 22l26 22 M24 40v30h40V40 M38 70V56h12v14"/><rect x="78" y="34" width="28" height="32" rx="3"/><path d="M84 30v8 M100 30v8 M78 43h28 M85 54l4 4 8-8"/>',
+    bohrer: '<ellipse cx="58" cy="60" rx="44" ry="14" class="hb-aq"/><path d="M18 30h46q8 0 8 8v4q0 8-8 8H18z"/><path d="M36 50l-6 22h14l4-22 M72 40h30"/><path d="M80 36l4 8 M88 36l4 8 M96 36l4 8"/><circle cx="106" cy="50" r="1.4"/><circle cx="110" cy="56" r="1"/><circle cx="102" cy="58" r="1.2"/><path d="M24 36h22" opacity=".6"/>',
+    rolle: '<ellipse cx="56" cy="62" rx="44" ry="14" class="hb-aq"/><rect x="22" y="16" width="58" height="20" rx="9"/><path d="M80 26h8v18H54v10"/><rect x="50" y="54" width="8" height="22" rx="3"/><path d="M34 36q0 9 3 11q3-2 3-11 M62 36q0 6 2 7q2-1 2-7"/>',
+    zollstock: '<ellipse cx="60" cy="58" rx="48" ry="14" class="hb-aq"/><path d="M12 64L42 24l30 40 30-40" stroke-width="9" stroke-linejoin="round"/><path d="M12 64L42 24l30 40 30-40" stroke-width="1.4" stroke-dasharray="1.2 5" class="hb-papierstrich"/>',
+    buch: '<ellipse cx="60" cy="60" rx="46" ry="14" class="hb-aq"/><path d="M60 28q-18-10-42-6v42q24-4 42 6q18-10 42-6V22q-24-4-42 6z M60 28v42"/><path d="M28 34q12-2 24 2 M28 44q12-2 24 2 M68 36q12-4 24-2 M68 46q12-4 24-2" opacity=".55"/>',
+    ende: '<path d="M14 40q16-18 32 0t32 0 32 0"/><path d="M60 40q-6-12 0-20q6 8 0 20z M46 40q-12-4-14-14q10 2 14 14z M74 40q12-4 14-14q-10 2-14 14z"/>',
+    werkstatt: '<circle cx="80" cy="62" r="50" class="hb-aq"/><circle cx="80" cy="62" r="54" stroke-dasharray="2 7"/><g transform="rotate(-38 80 62)"><path d="M76 34h8v66q0 4-4 4t-4-4z"/><path d="M58 22h44q6 0 6 6v4q0 6-6 6H58l-8-5v-6z"/></g><g transform="rotate(40 80 62)"><path d="M77 46h6v42h-6z"/><path d="M74 88h12l-2 22h-8z"/><path d="M80 46v-24 M78 24h4"/></g><path d="M40 112q40 10 80 0" opacity=".5"/>',
+    kueche: '<circle cx="80" cy="62" r="50" class="hb-aq"/><path d="M42 56h76v22q0 18-18 18H60q-18 0-18-18z M34 56h92 M66 46h28"/><path d="M60 36q6-8 0-16 M80 36q6-8 0-16 M100 36q6-8 0-16"/>',
+    herz: '<circle cx="80" cy="62" r="50" class="hb-aq"/><path d="M80 100q-42-24-42-50q0-18 18-18q16 0 24 14q8-14 24-14q18 0 18 18q0 26-42 50z"/><path d="M44 62h18l6-12 8 24 6-12h34"/>',
+    blatt: '<circle cx="80" cy="62" r="50" class="hb-aq"/><path d="M46 96q0-58 70-62q-4 66-70 62z M46 96q26-26 56-50"/><path d="M66 78l-4-14 M80 66l-2-14 M90 58l12 0"/>'
+  };
+  function zeichnung(name, cls, vb) {
+    return '<svg class="' + (cls || 'hb-vignette') + '" viewBox="' + (vb || '0 0 120 80') + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<g filter="url(#hb-krakel)">' + (Z[name] || Z.buch) + '</g></svg>';
+  }
+  function vignetteFuer(titel) {
+    const t = String(titel || '').toLowerCase();
+    if (/werkzeug|ausstattung/.test(t)) return 'werkzeug';
+    if (/sicher|schutz/.test(t)) return 'helm';
+    if (/reparatur|tropf|wasser/.test(t)) return 'hahn';
+    if (/wartung|regelmäßig|haus/.test(t)) return 'haus';
+    if (/bohr|dübel|wand/.test(t)) return 'bohrer';
+    if (/streich|farbe|maler|tapez/.test(t)) return 'rolle';
+    if (/mess|anzeich|maß/.test(t)) return 'zollstock';
+    return 'buch';
+  }
+  const ROEMISCH = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // ---------------------------------------------------------------- Lesezeichen
+  const LZ_KEY = 'handbuch_lesezeichen_v1';
+  function lzAlle() { try { return JSON.parse(localStorage.getItem(LZ_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function lzLesen(id) { return lzAlle()[id] || null; }
+  function lzSchreiben(id, wert) { try { const a = lzAlle(); a[id] = wert; localStorage.setItem(LZ_KEY, JSON.stringify(a)); } catch (e) { } }
+
+  // ---------------------------------------------------------------- CSS
+  function cssEinfuegen() {
+    if (document.getElementById('hb-css')) return;
+    const papierRausch = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E\")";
+    const st = document.createElement('style'); st.id = 'hb-css';
+    st.textContent = `
+.hb-overlay{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,#6a523a 0%,#3a2b1d 60%,#22180f 100%);
+  --papier:#fbf5e6;--papier2:#f3e9d2;--tinte:#3b2f22;--tinte2:#806a4c;--notiz:#2f5d8a;--merk:#fff1a8;--merktinte:#4a3b10;
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-user-select:none;user-select:none;animation:hbEin .25s ease-out;-webkit-tap-highlight-color:transparent}
+html[data-dark="1"] .hb-overlay{background:radial-gradient(ellipse at 50% 40%,#2e271e 0%,#16110c 65%,#0b0806 100%);
+  --papier:#2a251e;--papier2:#231f19;--tinte:#ece0c6;--tinte2:#b6a382;--notiz:#9cc6ee;--merk:#4b4322;--merktinte:#f4e7b4}
+.hb-overlay.hb-regal-ebene{z-index:10040}
+@keyframes hbEin{from{opacity:0}to{opacity:1}}
+.hb-leiste{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 8px;color:#f6ead2;z-index:20}
+.hb-leiste-titel{flex:1;min-width:0;text-align:center;font:italic 0.86rem Georgia,'Palatino Linotype',serif;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-knopf{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#f6ead2;border-radius:20px;padding:7px 13px;font:600 0.78rem system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.hb-knopf:hover{background:rgba(255,255,255,.2)} .hb-knopf:disabled{opacity:.3;cursor:default}
+.hb-unten{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 12px max(12px,env(safe-area-inset-bottom));color:#f6ead2;z-index:20}
+.hb-seitenzahl{font:0.78rem Georgia,serif;opacity:.85;min-width:110px;text-align:center}
+.hb-fortschritt{position:absolute;left:0;bottom:0;height:3px;background:var(--akzent);opacity:.7;transition:width .4s}
+.hb-buehne{position:relative;perspective:2200px;touch-action:pan-y}
+.hb-buch{position:relative;display:flex;filter:drop-shadow(0 16px 28px rgba(0,0,0,.45))}
+.hb-buch.hb-einzeln::after{content:'';position:absolute;top:3px;bottom:3px;right:-5px;width:5px;border-radius:0 3px 3px 0;
+  background:repeating-linear-gradient(90deg,var(--papier2) 0 1px,#cdbf9f 1px 2px)}
+html[data-dark="1"] .hb-buch.hb-einzeln::after{background:repeating-linear-gradient(90deg,#3a332a 0 1px,#1c1814 1px 2px)}
+.hb-slot{position:relative;width:var(--pw);height:var(--ph)}
+.hb-seite{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;color:var(--tinte);
+  background:${papierRausch},linear-gradient(180deg,var(--papier),var(--papier2));
+  padding:calc(var(--ph)*0.045) calc(var(--pw)*0.085) calc(var(--ph)*0.035);box-sizing:border-box;font-size:var(--fs);border-radius:2px}
+.hb-seite.hb-l{border-radius:4px 0 0 4px;box-shadow:inset -22px 0 26px -18px rgba(70,45,20,.42)}
+.hb-seite.hb-r{border-radius:0 4px 4px 0;box-shadow:inset 22px 0 26px -18px rgba(70,45,20,.42)}
+.hb-seite.hb-e{border-radius:3px 4px 4px 3px;box-shadow:inset 14px 0 18px -14px rgba(70,45,20,.4)}
+html[data-dark="1"] .hb-seite.hb-l{box-shadow:inset -22px 0 26px -18px rgba(0,0,0,.6)}
+html[data-dark="1"] .hb-seite.hb-r{box-shadow:inset 22px 0 26px -18px rgba(0,0,0,.6)}
+html[data-dark="1"] .hb-seite.hb-e{box-shadow:inset 14px 0 18px -14px rgba(0,0,0,.6)}
+.hb-kopf{font:0.68em Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--tinte2);text-align:center;padding-bottom:6px;border-bottom:1px solid color-mix(in srgb,var(--tinte2) 35%,transparent);margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.2em}
+.hb-kopf:empty{border-bottom-color:transparent}
+.hb-text{flex:1;min-height:0;overflow:hidden;font-family:Georgia,'Palatino Linotype','Book Antiqua',Palatino,serif;line-height:1.55;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.hb-text p{margin:0 0 .7em} .hb-text ul,.hb-text ol{margin:0 0 .7em;padding-left:1.2em;list-style:none}
+.hb-text li{margin-bottom:.45em;position:relative;text-align:left}
+.hb-text ul>li::before{content:'❧';position:absolute;left:-1.25em;top:.02em;color:var(--akzent-tinte);font-size:.9em}
+.hb-text strong{color:var(--akzent-tinte)}
+.hb-text .hb-erster::first-letter{float:left;font-size:3.3em;line-height:.82;padding:.06em .1em 0 0;color:var(--akzent-tinte);font-weight:700;font-family:Georgia,serif}
+.hb-text .info-tipp{font-family:'Segoe Print','Bradley Hand','Comic Sans MS','Chalkboard SE',cursive;color:var(--notiz);text-align:left;font-size:.92em;line-height:1.45;
+  transform:rotate(-1.3deg);margin:.4em .2em .9em;padding:.2em 0 .2em .8em;border-left:2px solid color-mix(in srgb,var(--notiz) 55%,transparent)}
+.hb-text .info-tipp::before{content:'✎ ';font-family:system-ui}
+.hb-merk,.hb-text .info-merk{position:relative;background:var(--merk);color:var(--merktinte);padding:1.3em 1.1em 1em;margin:1em .3em 1.1em;transform:rotate(-1.6deg);
+  box-shadow:0 3px 8px rgba(0,0,0,.18);font-family:'Segoe Print','Bradley Hand','Comic Sans MS','Chalkboard SE',cursive;font-size:.9em;line-height:1.5;text-align:left}
+.hb-merk::before,.hb-text .info-merk::before{content:'';position:absolute;top:-10px;left:50%;width:76px;height:22px;margin-left:-38px;transform:rotate(3deg);
+  background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.12);border-left:2px dotted rgba(0,0,0,.06);border-right:2px dotted rgba(0,0,0,.06)}
+html[data-dark="1"] .hb-merk::before,html[data-dark="1"] .hb-text .info-merk::before{background:rgba(255,255,255,.18)}
+.hb-merk strong{color:inherit}
+.hb-fuss{font:0.72em Georgia,serif;color:var(--tinte2);text-align:center;padding-top:6px;letter-spacing:.08em}
+.hb-vignette{display:block;margin:0 auto .3em;width:58%;max-width:190px;height:auto;color:var(--akzent-tinte)}
+.hb-aq{fill:var(--akzent);stroke:none;opacity:.22}
+html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
+.hb-einzeln .hb-text{text-align:left}
+.hb-papierstrich{stroke:var(--papier)}
+.hb-kap-kopf{text-align:center;margin:.2em 0 1em}
+.hb-kap-nr{font:0.72em Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:var(--tinte2)}
+.hb-kap-kopf h2{font:700 1.45em/1.2 Georgia,'Palatino Linotype',serif;margin:.15em 0 .25em;color:var(--tinte);text-align:center;-webkit-hyphens:manual;hyphens:manual}
+.hb-zier{color:var(--akzent-tinte);letter-spacing:.5em;font-size:.85em;opacity:.8}
+.hb-toc-titel-gross{font:italic 700 1.6em Georgia,serif;text-align:center;margin:.1em 0 .7em}
+.hb-toc{display:flex;align-items:baseline;gap:.4em;padding:.42em .2em;color:var(--tinte);text-decoration:none;cursor:pointer;border-radius:6px;font-family:Georgia,serif;text-align:left}
+.hb-toc:hover{background:color-mix(in srgb,var(--akzent) 18%,transparent)}
+.hb-toc .hb-ti{flex:0 1 auto;min-width:0} .hb-toc .hb-tn{color:var(--tinte2);font-size:.8em;width:1.8em;flex-shrink:0}
+.hb-toc .hb-tp{flex:1;border-bottom:2px dotted color-mix(in srgb,var(--tinte2) 50%,transparent);transform:translateY(-.25em);min-width:1em}
+.hb-toc .hb-ts{color:var(--tinte2);font-size:.9em}
+.hb-mitte{text-align:center} .hb-klein{font-size:.85em;color:var(--tinte2);font-style:italic;text-align:center}
+.hb-zurueck{display:inline-block;margin-top:1.2em;padding:.5em 1.1em;border:1.5px solid var(--akzent-tinte);border-radius:20px;color:var(--akzent-tinte);font:600 .85em system-ui,sans-serif;cursor:pointer}
+.hb-ende-wort{font:italic 2em Georgia,serif;text-align:center;margin:.6em 0 .2em}
+.hb-blatt{position:absolute;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d;z-index:6;will-change:transform}
+.hb-blatt.hb-laeuft{transition:transform var(--dauer,.62s) cubic-bezier(.45,.05,.35,1)}
+.hb-gesicht{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.hb-gesicht.hb-hinten{transform:rotateY(180deg)}
+.hb-gesicht::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 40%,rgba(255,255,255,.18) 75%,rgba(0,0,0,.12))}
+.hb-blatt.hb-laeuft .hb-gesicht::after{animation:hbGlanz var(--dauer,.62s) ease-in-out}
+@keyframes hbGlanz{0%,100%{opacity:0}50%{opacity:1}}
+.hb-schatten{position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,0) 60%);opacity:0}
+.hb-schatten.hb-an{animation:hbGlanz var(--dauer,.62s) ease-in-out}
+.hb-buch.hb-zwei::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:rgba(60,40,20,.25);z-index:7;pointer-events:none}
+/* Umschlag */
+.hb-umschlag{position:relative;width:var(--cw);height:var(--ch);border-radius:5px 12px 12px 5px;cursor:pointer;color:var(--akzent);
+  background:${papierRausch},linear-gradient(140deg,var(--farbe),var(--farbe2));
+  box-shadow:inset 10px 0 14px -4px rgba(0,0,0,.45),inset -2px 0 0 rgba(255,255,255,.08),0 24px 44px rgba(0,0,0,.55);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9% 11%;box-sizing:border-box;
+  transform-origin:left center;transition:transform .85s cubic-bezier(.5,.05,.3,1),opacity .85s;animation:hbUmschlagEin .45s ease-out}
+@keyframes hbUmschlagEin{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.hb-umschlag::before{content:'';position:absolute;inset:16px 16px 16px 24px;border:1.5px solid currentColor;outline:1px solid currentColor;outline-offset:4px;opacity:.55;border-radius:3px;pointer-events:none}
+.hb-umschlag::after{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.25);box-shadow:3px 0 0 rgba(255,255,255,.06)}
+.hb-umschlag.hb-auf{transform:perspective(1400px) rotateY(-115deg);opacity:0}
+.hb-u-titel{font:700 calc(var(--cw)*0.083)/1.18 Georgia,'Palatino Linotype',serif;text-shadow:0 1px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,255,255,.12);margin:.5em 0 .35em}
+.hb-u-unter{font:italic calc(var(--cw)*0.04) Georgia,serif;opacity:.85}
+.hb-u-bild{width:72%;max-width:260px;height:auto;margin:.5em 0}
+.hb-u-bild .hb-aq{fill:currentColor;opacity:.1}
+.hb-u-fuss{position:absolute;bottom:7.5%;left:0;right:0;font:calc(var(--cw)*0.032) Georgia,serif;letter-spacing:.25em;text-transform:uppercase;opacity:.7}
+.hb-u-tipp{position:absolute;bottom:-38px;left:0;right:0;color:#f6ead2;font:0.78rem system-ui,sans-serif;opacity:.8;animation:hbPuls 2.2s ease-in-out infinite}
+@keyframes hbPuls{0%,100%{opacity:.35}50%{opacity:.9}}
+.hb-band{position:absolute;bottom:-34px;right:24%;width:16px;height:52px;background:linear-gradient(90deg,#9b1f24,#c8343a 50%,#9b1f24);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.hb-weiter-knoepfe{position:absolute;bottom:-86px;left:0;right:0;display:flex;gap:8px;justify-content:center}
+/* Regal */
+.hb-regal{width:min(720px,94vw);max-height:calc(100vh - 120px);overflow-y:auto;padding:10px 6px 20px;box-sizing:border-box}
+.hb-regal-titel{color:#f6ead2;font:italic 700 1.4rem Georgia,serif;text-align:center;margin:8px 0 4px}
+.hb-regal-unter{color:#f6ead2;opacity:.7;text-align:center;font-size:.8rem;margin-bottom:18px}
+.hb-brett{display:flex;flex-wrap:nowrap;justify-content:center;gap:18px 20px;padding:0 14px 0;position:relative;margin-bottom:58px;align-items:flex-end;min-height:150px}
+.hb-brett::after{content:'';position:absolute;left:0;right:0;bottom:-16px;height:16px;border-radius:3px;
+  background:linear-gradient(180deg,#a7774a,#7a5232 60%,#5a3a22);box-shadow:0 8px 14px rgba(0,0,0,.45)}
+.hb-mini{--cw:118px;--ch:164px;position:relative;width:var(--cw);height:var(--ch);border-radius:3px 8px 8px 3px;cursor:pointer;color:var(--akzent);border:none;padding:10px 12px 10px 16px;box-sizing:border-box;
+  background:${papierRausch},linear-gradient(140deg,var(--farbe),var(--farbe2));box-shadow:inset 6px 0 9px -3px rgba(0,0,0,.45),4px 6px 10px rgba(0,0,0,.4);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:transform .2s;font-family:Georgia,serif}
+.hb-mini:hover{transform:translateY(-6px) rotate(-1deg)}
+.hb-mini .hb-u-bild{width:70%;margin:0 0 6px}
+.hb-mini-titel{font:700 .74rem/1.2 Georgia,serif;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.hb-mini-info{position:absolute;bottom:-38px;left:-6px;right:-6px;color:#f6ead2;font:0.68rem system-ui,sans-serif;opacity:.85;text-align:center}
+.hb-mini.hb-bald{filter:grayscale(.75) brightness(.8);cursor:default}
+.hb-mini.hb-bald:hover{transform:none}
+.hb-mini .hb-band{bottom:-22px;width:11px;height:34px;right:22%}
+@media (prefers-reduced-motion:reduce){.hb-blatt.hb-laeuft{transition:none}.hb-umschlag{transition:opacity .2s}}
+`;
+    document.head.appendChild(st);
+  }
+  function filterSvg() {
+    return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hb-krakel"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
+  }
+  function farbVars(b) {
+    const dunkel = document.documentElement.getAttribute('data-dark') === '1';
+    // Akzent-Tinte im Buch: dunkel/kräftig auf hellem Papier, hell auf dunklem Papier
+    return '--farbe:' + b.farbe + ';--farbe2:' + b.farbe2 + ';--akzent:' + b.akzent + ';--akzent-tinte:' + (dunkel ? b.akzent : b.farbe) + ';';
+  }
+
+  // ---------------------------------------------------------------- Inhalt aus dem Modul holen
+  function kapitelAusModal(modal) {
+    if (!modal) return { hinweis: '', kapitel: [] };
+    const hinweisEl = modal.querySelector('.info-disclaimer');
+    const kapitel = [...modal.querySelectorAll('details.info-karte')].map(d => {
+      const sum = d.querySelector('summary');
+      let titel = sum ? sum.textContent.trim() : 'Kapitel';
+      let icon = '';
+      const m = titel.match(/^(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)\s*/u);
+      if (m) { icon = m[1]; titel = titel.slice(m[0].length); }
+      const inhalt = d.querySelector('.info-inhalt');
+      return { titel, icon, html: inhalt ? inhalt.innerHTML : '', bild: d.getAttribute('data-bild') || vignetteFuer(titel) };
+    });
+    return { hinweis: hinweisEl ? hinweisEl.innerHTML.trim() : '', kapitel };
+  }
+
+  // ---------------------------------------------------------------- Das Buch
+  let offen = null;
+
+  function oeffnen(id, daten, opt) {
+    opt = opt || {};
+    const b = Object.assign({ titel: 'Handbuch', untertitel: '', farbe: '#6b4a2c', farbe2: '#3f2a18', akzent: '#e6c58a', bild: 'buch', schluss: 'Viel Freude!', band: 1 }, BUECHER[id] || {});
+    if (!daten || !daten.kapitel || !daten.kapitel.length) return false;
+    cssEinfuegen();
+    if (offen) schliessen();
+
+    const ov = document.createElement('div');
+    ov.className = 'hb-overlay'; ov.setAttribute('lang', 'de'); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', b.titel);
+    ov.style.cssText = farbVars(b);
+    ov.innerHTML = filterSvg() +
+      '<div class="hb-leiste"><button class="hb-knopf" data-hb="zu" aria-label="Schließen">✕</button><div class="hb-leiste-titel"></div><button class="hb-knopf" data-hb="inhalt" style="visibility:hidden">☰ Inhalt</button></div>' +
+      '<div class="hb-buehne"></div>' +
+      '<div class="hb-unten" style="visibility:hidden"><button class="hb-knopf" data-hb="zurueck" aria-label="Seite zurück">‹</button><span class="hb-seitenzahl"></span><button class="hb-knopf" data-hb="vor" aria-label="Seite vor">›</button></div>' +
+      '<div class="hb-fortschritt" style="width:0"></div>';
+    document.body.appendChild(ov);
+
+    const S = { id, b, daten, ov, buehne: ov.querySelector('.hb-buehne'), seiten: [], kapStart: [], kapVon: [], cur: 0, zwei: false, laeuft: false, imBuch: false, onClose: opt.onClose };
+    offen = S;
+
+    ov.addEventListener('click', (e) => {
+      const k = e.target.closest('[data-hb]');
+      if (!k) return;
+      const a = k.getAttribute('data-hb');
+      if (a === 'zu') schliessen();
+      else if (a === 'inhalt') gehe(S, 0);
+      else if (a === 'vor') blaettern(S, 1);
+      else if (a === 'zurueck') blaettern(S, -1);
+    });
+    S.tasten = (e) => {
+      if (offen !== S) return;
+      if (e.key === 'Escape') { e.preventDefault(); schliessen(); }
+      else if (!S.imBuch && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); aufschlagen(S, null); }
+      else if (S.imBuch && (e.key === 'ArrowRight' || e.key === 'PageDown')) { e.preventDefault(); blaettern(S, 1); }
+      else if (S.imBuch && (e.key === 'ArrowLeft' || e.key === 'PageUp')) { e.preventDefault(); blaettern(S, -1); }
+    };
+    document.addEventListener('keydown', S.tasten);
+    let rz = 0;
+    S.groesse = () => { clearTimeout(rz); rz = setTimeout(() => { if (offen === S) neuAufbauen(S); }, 220); };
+    window.addEventListener('resize', S.groesse);
+
+    masse(S);
+    if (opt.direkt) aufschlagen(S, opt.direkt === 'vorn' ? 0 : null, true);
+    else zeigeUmschlag(S);
+    return true;
+  }
+
+  function masse(S) {
+    const w = window.innerWidth, h = window.innerHeight;
+    const frei = h - 118;
+    S.zwei = w >= 780 && h >= 480;
+    let pw, ph;
+    if (S.zwei) { pw = Math.min((w - 70) / 2, 450); ph = Math.min(frei, pw * 1.42); if (ph < pw * 1.15) pw = ph / 1.15; }
+    else { pw = Math.min(w - 30, 470); ph = Math.min(frei, pw * 1.5); if (ph < pw * 1.1) pw = ph / 1.1; }
+    pw = Math.floor(pw); ph = Math.floor(ph);
+    const fs = Math.max(13, Math.min(16.5, pw / 25.5));
+    S.pw = pw; S.ph = ph;
+    S.ov.style.setProperty('--pw', pw + 'px'); S.ov.style.setProperty('--ph', ph + 'px'); S.ov.style.setProperty('--fs', fs.toFixed(1) + 'px');
+    const cw = Math.floor(Math.min(pw, (h - 190) / 1.42, 400)); S.ov.style.setProperty('--cw', cw + 'px'); S.ov.style.setProperty('--ch', Math.floor(cw * 1.42) + 'px');
+  }
+
+  function seitenZahlText(S) {
+    const n = S.seiten.length;
+    if (S.zwei) { const a = S.cur + 1, z = Math.min(S.cur + 2, n); return 'Seite ' + a + (z > a ? '–' + z : '') + ' von ' + n; }
+    return 'Seite ' + (S.cur + 1) + ' von ' + n;
+  }
+
+  // ---------- Umschlag
+  function zeigeUmschlag(S) {
+    const lz = lzLesen(S.id);
+    const k = lz && S.daten.kapitel[lz.kap];
+    S.buehne.innerHTML = '<div class="hb-umschlag" role="button" tabindex="0" aria-label="Buch aufschlagen">' +
+      zeichnung(S.b.bild, 'hb-u-bild', '0 0 160 124') +
+      '<div class="hb-u-titel">' + esc(S.b.titel) + '</div><div class="hb-u-unter">' + esc(S.b.untertitel) + '</div>' +
+      '<div class="hb-u-fuss">Familienplaner · Band ' + S.b.band + '</div>' +
+      (k ? '<div class="hb-band"></div><div class="hb-weiter-knoepfe"><button class="hb-knopf" data-u="weiter">📑 Weiterlesen: ' + esc(k.titel.length > 22 ? k.titel.slice(0, 21) + '…' : k.titel) + '</button><button class="hb-knopf" data-u="vorn">Von vorn</button></div>'
+        : '<div class="hb-u-tipp">Zum Aufschlagen antippen</div>') +
+      '</div>';
+    S.ov.querySelector('.hb-leiste-titel').textContent = '';
+    const u = S.buehne.querySelector('.hb-umschlag');
+    u.addEventListener('click', (e) => {
+      const kn = e.target.closest('[data-u]');
+      aufschlagen(S, kn && kn.getAttribute('data-u') === 'vorn' ? 0 : null);
+    });
+    setTimeout(() => { try { u.focus({ preventScroll: true }); } catch (e) { } }, 50);
+  }
+
+  function aufschlagen(S, startSeite, sofort) {
+    if (S.imBuch) return;
+    S.imBuch = true;
+    const u = S.buehne.querySelector('.hb-umschlag');
+    const weiter = () => {
+      if (offen !== S) return;
+      bauen(S);
+      let ziel = 0;
+      if (startSeite == null) { const lz = lzLesen(S.id); if (lz && S.kapStart[lz.kap] != null) ziel = Math.min(S.kapStart[lz.kap] + (lz.teil || 0), S.kapEnde[lz.kap]); }
+      else ziel = startSeite;
+      S.cur = S.zwei ? ziel - (ziel % 2) : ziel;
+      zeigeBuch(S);
+      const buch = S.buehne.querySelector('.hb-buch');
+      if (buch && !sofort) buch.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
+    };
+    if (u && !sofort) { u.classList.add('hb-auf'); setTimeout(weiter, 520); } else weiter();
+  }
+
+  // ---------- Seiten setzen (Umbruch nach echter Höhe)
+  function leereSeite(kopf) {
+    const s = document.createElement('div'); s.className = 'hb-seite';
+    s.innerHTML = '<div class="hb-kopf">' + esc(kopf || '') + '</div><div class="hb-text"></div><div class="hb-fuss"></div>';
+    return s;
+  }
+  function bauen(S) {
+    const { daten, b } = S;
+    const mess = document.createElement('div');
+    mess.style.cssText = 'position:absolute;left:-10000px;top:0;visibility:hidden;width:' + S.pw + 'px;height:' + S.ph + 'px';
+    S.ov.appendChild(mess);
+    const passt = (s) => { const t = s.querySelector('.hb-text'); return t.scrollHeight <= t.clientHeight + 1; };
+    const neu = (kopf) => { const s = leereSeite(kopf); s.style.position = 'absolute'; mess.appendChild(s); return s; };
+    const txt = (s) => s.querySelector('.hb-text');
+
+    const seiten = [];
+    // 0 Inhalt (Platzhalter, wird unten befüllt), 1 Bevor du loslegst
+    const inhalt = neu(''); seiten.push(inhalt);
+    const merk = neu(b.titel);
+    txt(merk).innerHTML = '<div class="hb-kap-kopf">' + zeichnung('helm') + '<h2>Bevor du loslegst</h2><div class="hb-zier">~ ❦ ~</div></div>' +
+      (daten.hinweis ? '<div class="hb-merk">' + daten.hinweis + '</div>' : '') +
+      '<p class="info-tipp">Zum Umblättern über die Seite wischen oder an den Rand tippen. Das Buch merkt sich, wo du aufgehört hast.</p>';
+    seiten.push(merk);
+
+    S.kapStart = []; S.kapEnde = [];
+    daten.kapitel.forEach((k, i) => {
+      const kopf = (ROEMISCH[i + 1] || (i + 1)) + ' · ' + k.titel;
+      S.kapStart[i] = seiten.length;
+      let s = neu(kopf); seiten.push(s);
+      txt(s).innerHTML = '<div class="hb-kap-kopf">' + zeichnung(k.bild) + '<div class="hb-kap-nr">Kapitel ' + (ROEMISCH[i + 1] || (i + 1)) + '</div><h2>' + esc(k.titel) + '</h2><div class="hb-zier">~ ❦ ~</div></div>';
+      const tmp = document.createElement('div'); tmp.innerHTML = k.html;
+      const bloecke = [];
+      [...tmp.childNodes].forEach(n => {
+        if (n.nodeType === 1) bloecke.push(n);
+        else if (n.nodeType === 3 && n.textContent.trim()) { const p = document.createElement('p'); p.textContent = n.textContent.trim(); bloecke.push(p); }
+      });
+      let erster = true;
+      bloecke.forEach(bl => {
+        if (erster && bl.tagName === 'P' && !bl.classList.contains('info-tipp')) bl.classList.add('hb-erster');
+        erster = false;
+        txt(s).appendChild(bl);
+        if (passt(s)) return;
+        if ((bl.tagName === 'UL' || bl.tagName === 'OL') && bl.children.length > 1) {
+          const lis = [...bl.children]; bl.innerHTML = '';
+          let liste = bl;
+          lis.forEach(li => {
+            liste.appendChild(li);
+            if (passt(s)) return;
+            liste.removeChild(li);
+            if (!liste.children.length) liste.remove();
+            s = neu(kopf); seiten.push(s);
+            liste = bl.cloneNode(false); txt(s).appendChild(liste); liste.appendChild(li);
+          });
+        } else {
+          txt(s).removeChild(bl);
+          if (!txt(s).children.length) { txt(s).appendChild(bl); return; }
+          s = neu(kopf); seiten.push(s); txt(s).appendChild(bl);
+        }
+      });
+      S.kapEnde[i] = seiten.length - 1;
+    });
+
+    const ende = neu('');
+    txt(ende).innerHTML = '<div style="height:12%"></div>' + zeichnung('ende') + '<div class="hb-ende-wort">Ende</div><p class="hb-klein">' + esc(b.schluss) + '</p>' +
+      '<div class="hb-mitte"><span class="hb-zurueck" data-ziel="0">↩ Zum Inhalt</span></div>';
+    seiten.push(ende);
+    if (S.zwei && seiten.length % 2) { const leer = neu(''); txt(leer).innerHTML = '<div style="height:38%"></div><div class="hb-mitte hb-zier">❦</div>'; seiten.splice(seiten.length - 1, 0, leer); }
+
+    // Inhaltsverzeichnis
+    let toc = '<div class="hb-kap-kopf" style="margin-bottom:.4em">' + zeichnung(b.bild === 'werkstatt' ? 'werkzeug' : 'buch') + '</div><div class="hb-toc-titel-gross">Inhalt</div>' +
+      '<a class="hb-toc" data-ziel="1"><span class="hb-tn"></span><span class="hb-ti">Bevor du loslegst</span><span class="hb-tp"></span><span class="hb-ts">2</span></a>';
+    daten.kapitel.forEach((k, i) => {
+      toc += '<a class="hb-toc" data-ziel="' + S.kapStart[i] + '"><span class="hb-tn">' + (ROEMISCH[i + 1] || (i + 1)) + '</span><span class="hb-ti">' + esc((k.icon ? k.icon + ' ' : '') + k.titel) + '</span><span class="hb-tp"></span><span class="hb-ts">' + (S.kapStart[i] + 1) + '</span></a>';
+    });
+    txt(inhalt).innerHTML = toc;
+
+    seiten.forEach((s, i) => {
+      s.classList.add(S.zwei ? (i % 2 ? 'hb-r' : 'hb-l') : 'hb-e');
+      const f = s.querySelector('.hb-fuss'); f.textContent = i === 0 ? '' : '— ' + (i + 1) + ' —';
+      s.style.position = '';
+      s.setAttribute('data-nr', i);
+    });
+    mess.remove();
+    seiten.forEach(s => s.remove());
+    S.seiten = seiten;
+    S.kapVon = seiten.map((_, i) => { let k = -1; S.kapStart.forEach((st, j) => { if (i >= st) k = j; }); return k; });
+  }
+
+  function neuAufbauen(S) {
+    const altZwei = S.zwei, altPw = S.pw, altPh = S.ph;
+    masse(S);
+    if (!S.imBuch) return;
+    if (altZwei === S.zwei && altPw === S.pw && altPh === S.ph) return;
+    const k = S.kapVon[S.cur], teil = k >= 0 ? S.cur - S.kapStart[k] : 0, warEnde = S.cur >= S.seiten.length - 2;
+    bauen(S);
+    let ziel = k >= 0 ? Math.min(S.kapStart[k] + teil, S.kapEnde[k]) : (warEnde ? S.seiten.length - 1 : 0);
+    S.cur = S.zwei ? ziel - (ziel % 2) : ziel;
+    zeigeBuch(S);
+  }
+
+  // ---------- Anzeigen & Blättern
+  function slotFuellen(slot, S, idx) {
+    slot.innerHTML = '';
+    const s = S.seiten[idx];
+    if (s) slot.appendChild(s);
+    else { const l = leereSeite(''); l.classList.add(S.zwei ? (idx % 2 ? 'hb-r' : 'hb-l') : 'hb-e'); slot.appendChild(l); }
+  }
+  function kopie(S, idx, seite) {
+    const s = S.seiten[idx];
+    if (s) return s.cloneNode(true);
+    const l = leereSeite(''); l.classList.add(seite); return l;
+  }
+  function zeigeBuch(S) {
+    S.buehne.innerHTML = '<div class="hb-buch ' + (S.zwei ? 'hb-zwei' : 'hb-einzeln') + '"><div class="hb-slot" data-slot="a"></div>' + (S.zwei ? '<div class="hb-slot" data-slot="b"></div>' : '') + '</div>';
+    S.buch = S.buehne.querySelector('.hb-buch');
+    S.slotA = S.buch.querySelector('[data-slot="a"]'); S.slotB = S.buch.querySelector('[data-slot="b"]');
+    slotFuellen(S.slotA, S, S.cur);
+    if (S.zwei) slotFuellen(S.slotB, S, S.cur + 1);
+    S.ov.querySelector('[data-hb="inhalt"]').style.visibility = '';
+    S.ov.querySelector('.hb-unten').style.visibility = '';
+    gesten(S);
+    status(S);
+  }
+  function status(S) {
+    const n = S.seiten.length, schritt = S.zwei ? 2 : 1;
+    S.ov.querySelector('.hb-seitenzahl').textContent = seitenZahlText(S);
+    S.ov.querySelector('[data-hb="zurueck"]').disabled = S.cur <= 0;
+    S.ov.querySelector('[data-hb="vor"]').disabled = S.cur + schritt >= n;
+    const k = S.kapVon[S.zwei ? Math.min(S.cur + 1, n - 1) : S.cur];
+    const kap = k >= 0 ? S.daten.kapitel[k] : null;
+    S.ov.querySelector('.hb-leiste-titel').textContent = kap ? 'Kapitel ' + (ROEMISCH[k + 1] || k + 1) + ' · ' + kap.titel : S.b.titel;
+    S.ov.querySelector('.hb-fortschritt').style.width = (n > 1 ? Math.min(100, (S.cur + schritt) / n * 100) : 100) + '%';
+    // Lesezeichen
+    const kk = S.kapVon[S.cur];
+    if (S.cur >= n - (S.zwei ? 2 : 1)) lzSchreiben(S.id, null);
+    else if (kk >= 0) lzSchreiben(S.id, { kap: kk, teil: S.cur - S.kapStart[kk], zeit: Date.now(), seite: S.cur + 1, von: n });
+  }
+
+  function blaettern(S, dir) {
+    const schritt = S.zwei ? 2 : 1;
+    const ziel = S.cur + dir * schritt;
+    if (ziel < 0 || ziel >= S.seiten.length) { wackeln(S, dir); return; }
+    umblaettern(S, ziel);
+  }
+  function gehe(S, idx) {
+    if (!S.imBuch) return;
+    let ziel = Math.max(0, Math.min(S.seiten.length - 1, idx));
+    if (S.zwei) ziel -= ziel % 2;
+    if (ziel === S.cur) return;
+    umblaettern(S, ziel);
+  }
+  function wackeln(S, dir) {
+    if (S.buch && S.buch.animate) S.buch.animate([{ transform: 'none' }, { transform: 'translateX(' + (dir > 0 ? -8 : 8) + 'px)' }, { transform: 'none' }], { duration: 260 });
+  }
+
+  function umblaettern(S, ziel) {
+    if (S.laeuft) return;
+    const vor = ziel > S.cur;
+    const ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (ruhig) { S.cur = ziel; slotFuellen(S.slotA, S, ziel); if (S.zwei) slotFuellen(S.slotB, S, ziel + 1); status(S); return; }
+    S.laeuft = true;
+    const blatt = document.createElement('div'); blatt.className = 'hb-blatt';
+    const vorne = document.createElement('div'); vorne.className = 'hb-gesicht';
+    const hinten = document.createElement('div'); hinten.className = 'hb-gesicht hb-hinten';
+    blatt.appendChild(vorne); blatt.appendChild(hinten);
+    const schatten = document.createElement('div'); schatten.className = 'hb-schatten';
+    let start, endeWinkel, ende;
+    if (!S.zwei) {
+      blatt.style.left = '0'; blatt.style.transformOrigin = 'left center';
+      if (vor) {
+        vorne.appendChild(kopie(S, S.cur, 'hb-e')); hinten.appendChild(leereSeite('')).classList.add('hb-e');
+        slotFuellen(S.slotA, S, ziel);
+        start = 0; endeWinkel = -180;
+      } else {
+        vorne.appendChild(kopie(S, ziel, 'hb-e')); hinten.appendChild(leereSeite('')).classList.add('hb-e');
+        start = -180; endeWinkel = 0;
+      }
+      ende = () => { slotFuellen(S.slotA, S, ziel); };
+      S.slotA.appendChild(schatten);
+    } else if (vor) {
+      blatt.style.left = S.pw + 'px'; blatt.style.transformOrigin = 'left center';
+      vorne.appendChild(kopie(S, S.cur + 1, 'hb-r')); hinten.appendChild(kopie(S, ziel, 'hb-l'));
+      slotFuellen(S.slotB, S, ziel + 1);
+      start = 0; endeWinkel = -180;
+      ende = () => { slotFuellen(S.slotA, S, ziel); };
+      S.slotB.appendChild(schatten);
+    } else {
+      blatt.style.left = '0'; blatt.style.transformOrigin = 'right center';
+      vorne.appendChild(kopie(S, S.cur, 'hb-l')); hinten.appendChild(kopie(S, ziel + 1, 'hb-r'));
+      slotFuellen(S.slotA, S, ziel);
+      start = 0; endeWinkel = 180;
+      ende = () => { slotFuellen(S.slotB, S, ziel + 1); };
+      S.slotA.appendChild(schatten);
+    }
+    const dauer = Math.abs(ziel - S.cur) > (S.zwei ? 2 : 1) ? 0.5 : 0.62;
+    S.ov.style.setProperty('--dauer', dauer + 's');
+    blatt.style.transform = 'rotateY(' + start + 'deg)';
+    S.buch.appendChild(blatt);
+    void blatt.offsetWidth;
+    blatt.classList.add('hb-laeuft'); schatten.classList.add('hb-an');
+    blatt.style.transform = 'rotateY(' + endeWinkel + 'deg)';
+    let fertig = false;
+    const abschluss = () => {
+      if (fertig) return; fertig = true;
+      ende(); blatt.remove(); schatten.remove();
+      S.cur = ziel; S.laeuft = false; status(S);
+    };
+    blatt.addEventListener('transitionend', abschluss, { once: true });
+    setTimeout(abschluss, dauer * 1000 + 160);
+  }
+
+  function gesten(S) {
+    const el = S.buehne;
+    if (el._hbGesten) return; el._hbGesten = true;
+    let x0 = null, y0 = 0, t0 = 0;
+    el.addEventListener('pointerdown', (e) => { x0 = e.clientX; y0 = e.clientY; t0 = Date.now(); });
+    el.addEventListener('pointerup', (e) => {
+      if (x0 == null || !S.imBuch) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { blaettern(S, dx < 0 ? 1 : -1); return; }
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && Date.now() - t0 < 500) {
+        const z = e.target.closest('[data-ziel]');
+        if (z) { gehe(S, +z.getAttribute('data-ziel')); return; }
+        const r = el.getBoundingClientRect(), rel = (e.clientX - r.left) / r.width;
+        if (rel > 0.68) blaettern(S, 1); else if (rel < 0.32) blaettern(S, -1);
+      }
+    });
+    el.addEventListener('pointercancel', () => { x0 = null; });
+  }
+
+  function schliessen() {
+    const S = offen; if (!S) return;
+    offen = null;
+    document.removeEventListener('keydown', S.tasten);
+    window.removeEventListener('resize', S.groesse);
+    S.ov.style.transition = 'opacity .18s'; S.ov.style.opacity = '0';
+    setTimeout(() => S.ov.remove(), 190);
+    if (typeof S.onClose === 'function') S.onClose();
+  }
+
+  // ---------------------------------------------------------------- Bücherregal
+  let regalEl = null;
+  function regal() {
+    cssEinfuegen();
+    if (regalEl) regalEl.remove();
+    const ov = document.createElement('div'); ov.className = 'hb-overlay hb-regal-ebene'; ov.setAttribute('lang', 'de');
+    regalEl = ov;
+    const lz = lzAlle();
+    const ids = Object.keys(BUECHER);
+    const buchHtml = (id) => {
+      const b = BUECHER[id], l = lz[id];
+      return '<button class="hb-mini' + (b.fertig ? '' : ' hb-bald') + '" data-buch="' + id + '" style="' + farbVars(b) + '"' + (b.fertig ? '' : ' aria-disabled="true"') + '>' +
+        zeichnung(b.bild, 'hb-u-bild', '0 0 160 124') + '<span class="hb-mini-titel">' + esc(b.titel) + '</span>' +
+        (l ? '<span class="hb-band"></span>' : '') +
+        '<span class="hb-mini-info">' + (b.fertig ? (l ? '📑 Seite ' + l.seite + ' von ' + l.von : 'Band ' + b.band) : 'kommt bald') + '</span></button>';
+    };
+    let bretter = '';
+    const proBrett = Math.max(2, Math.min(4, Math.floor((Math.min(window.innerWidth, 720) - 30) / 140)));
+    for (let i = 0; i < ids.length; i += proBrett) bretter += '<div class="hb-brett">' + ids.slice(i, i + proBrett).map(buchHtml).join('') + '</div>';
+    ov.innerHTML = filterSvg() + '<div class="hb-leiste"><button class="hb-knopf" data-r="zu" aria-label="Schließen">✕</button><div class="hb-leiste-titel"></div><span style="width:40px"></span></div>' +
+      '<div class="hb-regal"><div class="hb-regal-titel">📚 Unsere Handbücher</div><div class="hb-regal-unter">Grundlagen aus den Bereichen – zum Schmökern und Nachschlagen</div>' + bretter + '</div>';
+    document.body.appendChild(ov);
+    const zu = () => { document.removeEventListener('keydown', taste); ov.style.transition = 'opacity .18s'; ov.style.opacity = '0'; setTimeout(() => ov.remove(), 190); if (regalEl === ov) regalEl = null; };
+    const taste = (e) => { if (e.key === 'Escape' && !offen) zu(); };
+    document.addEventListener('keydown', taste);
+    ov.addEventListener('click', (e) => {
+      if (e.target.closest('[data-r="zu"]')) { zu(); return; }
+      const k = e.target.closest('[data-buch]');
+      if (!k) return;
+      const id = k.getAttribute('data-buch');
+      if (!BUECHER[id].fertig) { k.animate && k.animate([{ transform: 'none' }, { transform: 'rotate(-3deg)' }, { transform: 'rotate(3deg)' }, { transform: 'none' }], { duration: 300 }); return; }
+      ausDatei(id, { onClose: () => { if (regalEl === ov) regal(); } });
+    });
+    return ov;
+  }
+
+  function ausDatei(id, opt) {
+    const b = BUECHER[id]; if (!b) return Promise.resolve(false);
+    return fetch(b.datei, { cache: 'no-cache' }).then(r => r.text()).then(t => {
+      const doc = new DOMParser().parseFromString(t, 'text/html');
+      return oeffnen(id, kapitelAusModal(doc.getElementById('infosModal')), opt);
+    }).catch(() => false);
+  }
+
+  window.Handbuch = {
+    BUECHER,
+    ausModal: (modal, id, opt) => oeffnen(id, kapitelAusModal(modal), opt),
+    ausDatei,
+    oeffnen,
+    regal,
+    schliessen,
+    lesezeichen: lzLesen,
+    _kapitelAusModal: kapitelAusModal
+  };
+})();
