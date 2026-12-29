@@ -15,7 +15,7 @@
     gesundheit: { datei: 'gesundheit.html', titel: 'Das kleine Gesundheits-Handbuch', untertitel: 'Ernährung · Bewegung · Erholung', band: 3,
       farbe: '#2f5f5a', farbe2: '#183633', akzent: '#bfe0c8', bild: 'herz', inhaltBild: 'teller', merkBild: 'stethoskop', schluss: 'Bleibt gesund!', fertig: true },
     garten: { datei: 'garten.html', titel: 'Das kleine Garten-Handbuch', untertitel: 'Naturgarten · Gemüse · Tiere', band: 4,
-      farbe: '#46613b', farbe2: '#25361f', akzent: '#dfe8b0', bild: 'blatt', schluss: 'Frohes Gärtnern!', fertig: false }
+      farbe: '#46613b', farbe2: '#25361f', akzent: '#dfe8b0', bild: 'blatt', inhaltBild: 'giesskanne', merkBild: 'spaten', schluss: 'Frohes Gärtnern!', fertig: true, quelle: 'tipps' }
   };
 
   // ---------------------------------------------------------------- Zeichnungen (eigene, schlichte Tuschezeichnungen)
@@ -44,6 +44,12 @@
     mond: '<circle cx="62" cy="40" r="30" class="hb-aq"/><path d="M70 14a27 27 0 1 0 22 42a21 21 0 1 1-22-42z"/><path d="M30 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z M98 22l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/><path d="M24 50h8l-8 8h8" opacity=".6"/>',
     schuh: '<ellipse cx="58" cy="64" rx="46" ry="11" class="hb-aq"/><path d="M16 58q0-14 6-24l12 4q8 2 14 10q18 2 40 6q12 2 12 10v4H16z M16 62h84"/><path d="M38 42l6-4 M44 47l6-4 M50 51l6-4"/><path d="M60 58h30" opacity=".5"/>',
     stethoskop: '<ellipse cx="60" cy="64" rx="42" ry="11" class="hb-aq"/><path d="M36 16v12q0 16 14 16t14-16V16 M50 44v8q0 14 14 14h6q14 0 14-14V42"/><circle cx="84" cy="35" r="7"/><circle cx="84" cy="35" r="2.5"/><circle cx="36" cy="13" r="2.5"/><circle cx="64" cy="13" r="2.5"/>',
+    schmetterling: '<ellipse cx="60" cy="44" rx="44" ry="26" class="hb-aq"/><path d="M60 26v34 M60 30q-30-22-36 0q-2 14 36 10z M60 30q30-22 36 0q2 14-36 10z M60 42q-24 4-24 18q10 8 24-8z M60 42q24 4 24 18q-10 8-24-8z"/><path d="M60 26q-4-8-10-11 M60 26q4-8 10-11"/><circle cx="40" cy="30" r="3" opacity=".6"/><circle cx="80" cy="30" r="3" opacity=".6"/>',
+    wurm: '<rect x="10" y="32" width="100" height="40" rx="8" class="hb-aq"/><path d="M10 32h100"/><path d="M24 56q8-12 16 0t16 0 16 0 16 0" stroke-width="5"/><path d="M86 32V16 M86 24q-9-2-11-9q9 0 11 9z M86 19q7-5 13-4q-2 7-13 4z"/><circle cx="30" cy="42" r="1.3"/><circle cx="66" cy="66" r="1.3"/><circle cx="98" cy="48" r="1.3"/><circle cx="46" cy="68" r="1.3"/>',
+    moehre: '<ellipse cx="60" cy="66" rx="40" ry="10" class="hb-aq"/><path d="M48 30q12-8 24 0l-16 42q-2 3-4 0z"/><path d="M57 26q-9-12-3-21 M60 25q1-14 10-18 M63 27q10-9 19-6"/><path d="M52 40h7 M54 50h6 M56 60h4" opacity=".6"/>',
+    korb: '<ellipse cx="60" cy="66" rx="46" ry="10" class="hb-aq"/><path d="M20 42h80l-9 30H29z M28 42q32-40 64 0"/><path d="M42 42l3 30 M60 42v30 M78 42l-3 30 M24 54h72" opacity=".7"/><path d="M36 42a8 8 0 0 1 16 0 M60 42a9 9 0 0 1 18 0"/><path d="M56 34q2-6 6-8" opacity=".7"/>',
+    giesskanne: '<ellipse cx="58" cy="66" rx="44" ry="10" class="hb-aq"/><path d="M34 34h40v34q0 4-4 4H38q-4 0-4-4z M74 46l24-18 M94 24l8 8 M34 42q-14 0-14 12t14 10 M42 34q12-16 24 0"/><path d="M104 38v5 M108 46v5 M100 46v4" opacity=".7"/>',
+    spaten: '<ellipse cx="60" cy="68" rx="36" ry="9" class="hb-aq"/><path d="M60 14v36 M50 12h20 M50 12q0 6 4 6 M70 12q0 6-4 6"/><path d="M47 50h26v12q0 10-13 13q-13-3-13-13z"/><path d="M30 72q10-6 20-2 M74 70q8-4 16 0" opacity=".6"/>',
     ende: '<path d="M14 40q16-18 32 0t32 0 32 0"/><path d="M60 40q-6-12 0-20q6 8 0 20z M46 40q-12-4-14-14q10 2 14 14z M74 40q12-4 14-14q-10 2-14 14z"/>',
     werkstatt: '<circle cx="80" cy="62" r="50" class="hb-aq"/><circle cx="80" cy="62" r="54" stroke-dasharray="2 7"/><g transform="rotate(-38 80 62)"><path d="M76 34h8v66q0 4-4 4t-4-4z"/><path d="M58 22h44q6 0 6 6v4q0 6-6 6H58l-8-5v-6z"/></g><g transform="rotate(40 80 62)"><path d="M77 46h6v42h-6z"/><path d="M74 88h12l-2 22h-8z"/><path d="M80 46v-24 M78 24h4"/></g><path d="M40 112q40 10 80 0" opacity=".5"/>',
     kueche: '<circle cx="80" cy="62" r="50" class="hb-aq"/><path d="M42 56h76v22q0 18-18 18H60q-18 0-18-18z M34 56h92 M66 46h28"/><path d="M60 36q6-8 0-16 M80 36q6-8 0-16 M100 36q6-8 0-16"/>',
@@ -56,6 +62,10 @@
   }
   function vignetteFuer(titel) {
     const t = String(titel || '').toLowerCase();
+    if (/naturgarten|schmetterling/.test(t)) return 'schmetterling';
+    if (/nützling|boden/.test(t)) return 'wurm';
+    if (/gemüse/.test(t)) return 'moehre';
+    if (/selbstversorg/.test(t)) return 'korb';
     if (/einstieg|übergewicht/.test(t)) return 'schuh';
     if (/abnehm|gewicht/.test(t)) return 'personenwaage';
     if (/ernährungsweise/.test(t)) return 'pflanze';
@@ -132,6 +142,9 @@ html[data-dark="1"] .hb-seite.hb-e{box-shadow:inset 14px 0 18px -14px rgba(0,0,0
 .hb-text li{margin-bottom:.45em;position:relative;text-align:left}
 .hb-text ul>li::before{content:'❧';position:absolute;left:-1.25em;top:.02em;color:var(--akzent-tinte);font-size:.9em}
 .hb-text strong{color:var(--akzent-tinte)}
+.hb-text h3{font:700 1.05em/1.3 Georgia,'Palatino Linotype',serif;color:var(--akzent-tinte);margin:0 0 .3em;text-align:left;-webkit-hyphens:manual;hyphens:manual}
+.hb-text h3::before{content:'✿ ';font-size:.8em;opacity:.75}
+.hb-abschnitt{margin-bottom:.9em}.hb-abschnitt p{margin:0}
 .hb-text .hb-erster::first-letter{float:left;font-size:3.3em;line-height:.82;padding:.06em .1em 0 0;color:var(--akzent-tinte);font-weight:700;font-family:Georgia,serif}
 .hb-text .info-tipp{font-family:'Segoe Print','Bradley Hand','Comic Sans MS','Chalkboard SE',cursive;color:var(--notiz);text-align:left;font-size:.92em;line-height:1.45;
   transform:rotate(-1.3deg);margin:.4em .2em .9em;padding:.2em 0 .2em .8em;border-left:2px solid color-mix(in srgb,var(--notiz) 55%,transparent)}
@@ -234,6 +247,34 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
       return { titel, icon, html: inhalt ? inhalt.innerHTML : '', bild: d.getAttribute('data-bild') || vignetteFuer(titel) };
     });
     return { hinweis: hinweise[0] || '', hinweise, kapitel };
+  }
+
+  // ---------------------------------------------------------------- Garten: Inhalt aus TIPS_TOPICS (pflanzendaten.js)
+  const GARTEN_EXTRA = {
+    'Naturgarten': { intro: 'Ein Naturgarten muss nicht wild aussehen – er bietet einfach Futter, Wasser und Unterschlupf für die Tiere, die hier leben.',
+      tipp: 'Zitronenfalter-Raupen fressen fast nur an Faulbaum und Kreuzdorn – ein einziger Strauch kann reichen, damit sie im Garten groß werden.' },
+    'Nützlinge & Bodengesundheit': { intro: 'Unter der Erde arbeitet ein ganzes Heer aus Würmern, Pilzen und Kleinstlebewesen – wer es pflegt, muss später weniger düngen und spritzen.',
+      tipp: 'Herbstlaub einfach unter Hecken und Sträuchern liegen lassen – Igel, Käfer und viele Raupen überwintern darin.' },
+    'Gemüsegarten': { intro: 'Gutes Gemüse beginnt lange vor der Ernte: mit dem richtigen Platz, lockerem Boden und einem Plan, was wohin kommt.',
+      tipp: 'Im 🌱 Beet-Steckbrief hinterlegst du Sonne, Erde und Feuchte – dann schlägt die App passende Pflanzen für jedes Beet vor.' },
+    'Selbstversorger-Garten': { intro: 'Selbstversorgung heißt nicht, alles selbst anzubauen – sondern übers Jahr möglichst oft aus dem eigenen Garten schöpfen zu können.',
+      tipp: 'Lieber klein anfangen: ein paar Kulturen, die die Familie wirklich gern isst, bringen mehr Freude als ein überfülltes Beet.' }
+  };
+  const GARTEN_HINWEIS = '🌿 <strong>Jeder Garten ist anders.</strong> Boden, Lage und Wetter entscheiden mit – nimm die Tipps als Anregung, beobachte deinen Garten und probiere aus.<br><br>' +
+    '⚠️ Manche Gartenpflanzen sind giftig (z. B. Eibe, Faulbaum, Fingerhut). Wenn Kinder oder Haustiere im Garten spielen, lohnt ein Blick ins Pflanzen-Lexikon – dort stehen die Warnungen.';
+  function kapitelAusTipps(topics) {
+    if (!Array.isArray(topics)) return null;
+    return { hinweis: GARTEN_HINWEIS, hinweise: [GARTEN_HINWEIS], kapitel: topics.map(t => {
+      const x = GARTEN_EXTRA[t.title] || {};
+      const html = (x.intro ? '<p>' + esc(x.intro) + '</p>' : '') +
+        (t.subs || []).map(sub => '<div class="hb-abschnitt"><h3>' + esc(sub.t) + '</h3><p>' + esc(sub.c) + '</p></div>').join('') +
+        (x.tipp ? '<p class="info-tipp">' + esc(x.tipp) + '</p>' : '');
+      return { titel: t.title, icon: t.icon || '', html, bild: vignetteFuer(t.title) };
+    }) };
+  }
+  function tippsLaden() {
+    try { if (typeof TIPS_TOPICS !== 'undefined') return Promise.resolve(TIPS_TOPICS); } catch (e) { }
+    return fetch('pflanzendaten.js').then(r => r.text()).then(src => new Function(src + '\n;return typeof TIPS_TOPICS !== "undefined" ? TIPS_TOPICS : null;')());
   }
 
   // ---------------------------------------------------------------- Das Buch
@@ -393,6 +434,9 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
             liste = bl.cloneNode(false); txt(s).appendChild(liste); liste.appendChild(li);
             if (!passt(s)) eindampfen(s, li);
           });
+        } else if (satzweise(s, bl)) {
+          // Rest des Absatzes steht schon auf der neuen Seite (s wurde in satzweise weitergeschaltet)
+          s = seiten[seiten.length - 1];
         } else {
           txt(s).removeChild(bl);
           if (!txt(s).children.length) { txt(s).appendChild(bl); eindampfen(s, bl); return; }
@@ -400,6 +444,26 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
           if (!passt(s)) eindampfen(s, bl);
         }
       });
+    }
+
+    // Absatz (oder Abschnitt mit Überschrift) an Satzgrenzen auf zwei Seiten verteilen
+    function satzweise(s, bl) {
+      const absatz = bl.tagName === 'P' && !bl.classList.contains('info-tipp') ? bl
+        : (bl.classList && bl.classList.contains('hb-abschnitt') && bl.lastElementChild && bl.lastElementChild.tagName === 'P' ? bl.lastElementChild : null);
+      if (!absatz || txt(s).children.length < 2) return false;
+      const teile = absatz.innerHTML.split(/(?<=[.!?:])\s+(?=[A-ZÄÖÜ„(0-9])/);
+      if (teile.length < 2) return false;
+      let k = 0;
+      for (let n = 1; n < teile.length; n++) { absatz.innerHTML = teile.slice(0, n).join(' '); if (passt(s)) k = n; else break; }
+      if (!k) { absatz.innerHTML = teile.join(' '); return false; }
+      absatz.innerHTML = teile.slice(0, k).join(' ');
+      const restP = document.createElement('p'); restP.innerHTML = teile.slice(k).join(' ');
+      let rest = restP;
+      if (absatz !== bl) { rest = document.createElement('div'); rest.className = 'hb-abschnitt'; rest.appendChild(restP); }
+      const kopf = s.querySelector('.hb-kopf').textContent;
+      const s2 = neu(kopf); seiten.push(s2); txt(s2).appendChild(rest);
+      if (!passt(s2)) eindampfen(s2, rest);
+      return true;
     }
 
     const hinweise = (daten.hinweise && daten.hinweise.length) ? daten.hinweise : (daten.hinweis ? [daten.hinweis] : []);
@@ -637,6 +701,7 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
 
   function ausDatei(id, opt) {
     const b = BUECHER[id]; if (!b) return Promise.resolve(false);
+    if (b.quelle === 'tipps') return tippsLaden().then(t => oeffnen(id, kapitelAusTipps(t), opt)).catch(() => false);
     return fetch(b.datei, { cache: 'no-cache' }).then(r => r.text()).then(t => {
       const doc = new DOMParser().parseFromString(t, 'text/html');
       return oeffnen(id, kapitelAusModal(doc.getElementById('infosModal')), opt);

@@ -1,6 +1,13 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-29 | 🌿 Das kleine Garten-Handbuch – alle vier Bände komplett
+- Unter Garten → 📖 Tipps & Tricks gibt es jetzt „📖 Als Handbuch lesen“: Naturgarten, Nützlinge & Boden, Gemüsegarten und Selbstversorgung als Buch
+- Jedes Kapitel mit Einleitung, Zeichnung (Schmetterling, Regenwurm, Möhre, Erntekorb) und einer Randnotiz
+- Merkzettel vorne mit Hinweis auf giftige Gartenpflanzen
+- Das 📚 Bücherregal und die Startseite haben jetzt alle vier Bände
+- Handbücher allgemein: lange Absätze werden an Satzgrenzen umbrochen – weniger leere Seitenhälften
+
 ## 2026-12-29 | ❤️ Das kleine Gesundheits-Handbuch
 - Das ℹ️ im Gesundheit-Modul öffnet jetzt Band 3 der Handbücher – mit allen acht Kapiteln zu Ernährung, Bewegung und Erholung
 - Hinweise und Datenschutz-Info stehen als Merkzettel vorne im Buch

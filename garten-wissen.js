@@ -2885,7 +2885,7 @@ function hubRendern(bereich) {
 
 function renderTips() {
   const box = document.getElementById('tipsWrap');
-  let html = `<div class="home-intro" style="margin-bottom:22px"><h2>📖 Tipps &amp; Tricks</h2><p>Grundlagenwissen für den Einstieg – zum Nachschlagen, nicht zum Auswendiglernen.</p></div>`;
+  let html = `<div class="home-intro" style="margin-bottom:22px"><h2>📖 Tipps &amp; Tricks</h2><p>Grundlagenwissen für den Einstieg – zum Nachschlagen, nicht zum Auswendiglernen.</p>${window.Handbuch ? '<button type="button" class="btn-primary" style="margin-top:10px;width:auto;padding:9px 18px" onclick="Handbuch.ausDatei(\'garten\')">📖 Als Handbuch lesen</button>' : ''}</div>`;
   TIPS_TOPICS.forEach((topic, ti) => {
     html += `<div class="tips-topic">
       <div class="tips-topic-hd"><span class="tt-icon">${topic.icon}</span><h3>${escapeHtml(topic.title)}</h3></div>`;
