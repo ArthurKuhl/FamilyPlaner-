@@ -1,6 +1,11 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-29 | 📚 Handbücher auf der Startseite
+- Neue Kachel „📚 Handbücher“ mit einer kleinen Bücherreihe – Buch antippen zum Aufschlagen, → öffnet das Regal
+- Steckt ein Lesezeichen, geht es mit „📑 Weiterlesen“ direkt an der richtigen Seite weiter
+- Behoben: Die Startseite ließ sich bei langen Hinweisen oben ein Stück zur Seite wischen
+
 ## 2026-12-29 | 📖 Das kleine Werkstatt-Handbuch
 - Das ℹ️ im Handwerk-Modul öffnet jetzt ein richtiges kleines Buch: mit Umschlag, Inhaltsverzeichnis und Seiten zum Umblättern
 - Wischen, an den Rand tippen oder die Pfeiltasten benutzen – auf Tablet und PC liegt das Buch aufgeschlagen mit zwei Seiten da

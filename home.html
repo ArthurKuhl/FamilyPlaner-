@@ -46,6 +46,9 @@
   button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
 
   header.top { background: var(--navbg); color: var(--leaf); padding: 10px 16px 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  header.top > div:first-child { flex: 1 1 auto; min-width: 0; }
+  header.top > div:last-child { flex: 0 0 auto; }
+  html, body { overflow-x: clip; }
   .kopf-zahnrad { background: none; border: none; font-size: 1.25rem; line-height: 1; padding: 6px; margin: -2px -6px 0 0; cursor: pointer; opacity: 0.85; border-radius: var(--radius-sm); }
   .kopf-zahnrad:focus-visible { outline: 2px solid var(--leaf); }
   .kopf-suche { display: block; width: calc(100% - 28px); max-width: 612px; margin: 12px auto 0; padding: 10px 16px; border-radius: var(--radius-pill, 22px); border: 1px solid var(--parchment); background: var(--white); color: var(--bark); font-family: inherit; font-size: 0.86rem; text-align: left; cursor: pointer; box-shadow: var(--shadow-soft, none); }
@@ -61,7 +64,8 @@
   .heute-zeile { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
   .heute-zeile:empty { display: none; }
   .heute-chip { display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.09); color: var(--leaf); border: none; border-radius: 999px;
-    padding: 4px 10px; font: 600 0.76rem 'Inter', sans-serif; cursor: pointer; white-space: nowrap; }
+    padding: 4px 10px; font: 600 0.76rem 'Inter', sans-serif; cursor: pointer; white-space: nowrap; max-width: 100%; }
+  .heute-chip .hc-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .heute-chip.wichtig { background: rgba(217,133,90,0.28); }
   /* 🗓️ Nächster Termin – Banner unter der Begrüßung (v513) */
   .termin-banner { display: block; width: calc(100% - 28px); max-width: 612px; margin: 12px auto 0; padding: 0; border: none; background: none; font-family: inherit; text-align: left; cursor: pointer; }
@@ -145,6 +149,17 @@
   }
   .kachel:hover { transform: translateY(-1px); }
   .kachel-kopf { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .buch-reihe { display: flex; gap: 12px; align-items: flex-end; padding: 6px 4px 10px; position: relative; overflow-x: auto; scrollbar-width: none; }
+  .buch-reihe::after { content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 7px; border-radius: 3px; background: linear-gradient(180deg, #a7774a, #6e4a2c); box-shadow: 0 3px 5px rgba(0,0,0,0.25); }
+  .buch-mini { flex: 0 0 auto; width: 58px; height: 80px; border: none; border-radius: 2px 6px 6px 2px; cursor: pointer; position: relative; z-index: 1; margin-bottom: 7px;
+    background: linear-gradient(140deg, var(--bf1), var(--bf2)); color: var(--bfa); box-shadow: inset 4px 0 6px -2px rgba(0,0,0,0.45), 2px 3px 6px rgba(0,0,0,0.25);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 5px 4px 8px; font: 700 0.5rem/1.15 Georgia, serif; text-align: center; transition: transform 0.15s; }
+  .buch-mini:active { transform: translateY(-4px); }
+  .buch-mini .bm-em { font-size: 1.15rem; margin-bottom: 3px; }
+  .buch-mini.bald { filter: grayscale(0.8) brightness(0.8); cursor: default; }
+  .buch-mini .bm-band { position: absolute; bottom: -9px; right: 12px; width: 7px; height: 16px; background: #b8292f; clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%); }
+  .buch-weiter { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 4px; padding: 9px 12px; border-radius: var(--radius-sm, 10px); border: 1px solid var(--parchment); background: var(--cream); color: var(--soil); font: 600 0.82rem 'Inter', sans-serif; cursor: pointer; text-align: left; }
+  .buch-weiter span:last-child { margin-left: auto; color: var(--bark); font-weight: 500; font-size: 0.74rem; white-space: nowrap; }
   .kachel-titel { display: flex; align-items: center; gap: 8px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem; }
   .kachel-badge {
     background: var(--moss); color: var(--on-moss, var(--leaf)); font-size: 0.72rem; font-weight: 700;
@@ -389,6 +404,7 @@
 <script src="terminlogik.js"></script>
 <script src="notfalllogik.js"></script>
 <script src="abfalllogik.js"></script>
+<script src="handbuch.js"></script>
 <script src="schullogik.js"></script>
 <script src="betreuunglogik.js"></script>
 </head>
@@ -586,6 +602,14 @@
       <span class="kachel-pfeil">→</span>
     </div>
     <div id="urlaubInfo"></div>
+  </div>
+
+  <div class="kachel" id="kachelBuecher">
+    <div class="kachel-kopf">
+      <div class="kachel-titel">📚 Handbücher</div>
+      <span class="kachel-pfeil" id="buecherRegalPfeil" style="cursor:pointer" title="Bücherregal öffnen">→</span>
+    </div>
+    <div id="buecherInhalt"></div>
   </div>
 
   <div class="kachel kachel-klein" id="kachelNeuigkeiten" style="cursor:pointer;display:none;">
@@ -1423,7 +1447,7 @@
       });
       if (bald.length) chips.push({ text: '⏳ ' + bald[0].name + (bald.length > 1 ? ' +' + (bald.length - 1) : '') + ' läuft ab', ziel: 'vorratskammer', wichtig: true });
     }
-    box.innerHTML = chips.map((c, i) => '<button type="button" class="heute-chip' + (c.wichtig ? ' wichtig' : '') + '" data-i="' + i + '">' + escapeHtml(c.text) + '</button>').join('');
+    box.innerHTML = chips.map((c, i) => '<button type="button" class="heute-chip' + (c.wichtig ? ' wichtig' : '') + '" data-i="' + i + '" title="' + escapeHtml(c.text) + '"><span class="hc-text">' + escapeHtml(c.text) + '</span></button>').join('');
     box.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { const c = chips[+b.dataset.i]; if (c.aktion === 'abfall') { abfallRausUmschalten(c.an); return; } if (c.aktion === 'urlaub') { urlaubOeffnen(); return; } if (c.aktion === 'betreuung') { try { window.parent.postMessage({ type: 'navigiere', modul: 'termine', aktion: 'betreuung' }, window.location.origin); } catch (e) {} return; } if (c.ziel) navigiere(c.ziel); }));
   }
   // „Steht draußen“ abhaken – über die Haushaltsaufgabe (falls angelegt), sonst direkt im Abfuhrkalender
@@ -2929,12 +2953,38 @@
   renderGartenPflanzErnte();
   renderKochenHeute();
   renderHaushalt();
-  renderDieseWoche(); renderGartenTiere(); renderSaison();
+  renderDieseWoche(); renderGartenTiere(); renderSaison(); renderBuecher();
   versteckteKachelnAnwenden();
+
+  // 📚 Handbücher: kleine Bücherreihe + „Weiterlesen“, wenn ein Lesezeichen steckt
+  function renderBuecher() {
+    const box = document.getElementById('buecherInhalt'), H = window.Handbuch;
+    if (!box || !H) { const k = document.getElementById('kachelBuecher'); if (k) k.style.display = 'none'; return; }
+    const EM = { werkstatt: '🔨', kueche: '🍳', herz: '❤️', blatt: '🌿' };
+    const ids = Object.keys(H.BUECHER);
+    let weiter = null;
+    ids.forEach(id => { const l = H.lesezeichen(id); if (l && H.BUECHER[id].fertig && (!weiter || (l.zeit || 0) > (weiter.l.zeit || 0))) weiter = { id, l }; });
+    box.innerHTML = '<div class="buch-reihe">' + ids.map(id => { const b = H.BUECHER[id];
+      return '<button type="button" class="buch-mini' + (b.fertig ? '' : ' bald') + '" data-buch="' + id + '" title="' + escapeHtml(b.titel + (b.fertig ? '' : ' – kommt bald')) + '" style="--bf1:' + b.farbe + ';--bf2:' + b.farbe2 + ';--bfa:' + b.akzent + '">' +
+        '<span class="bm-em">' + (EM[b.bild] || '📖') + '</span>' + escapeHtml(b.titel.replace(/^Das kleine /, '')) + (H.lesezeichen(id) && b.fertig ? '<span class="bm-band"></span>' : '') + '</button>'; }).join('') + '</div>' +
+      (weiter ? '<button type="button" class="buch-weiter" data-weiter="' + weiter.id + '"><span>📑</span><span>Weiterlesen: ' + escapeHtml(weiter.l.titel || H.BUECHER[weiter.id].titel.replace(/^Das kleine /, '')) + '</span><span>S. ' + weiter.l.seite + ' von ' + weiter.l.von + '</span></button>'
+        : '<div class="klein-text" style="margin-top:2px">Grundlagen zum Schmökern – tippe ein Buch an.</div>');
+  }
+  document.getElementById('kachelBuecher').addEventListener('click', (e) => {
+    const H = window.Handbuch; if (!H) return;
+    if (e.target.closest('#buecherRegalPfeil')) { H.regal({ onClose: renderBuecher }); return; }
+    const w = e.target.closest('[data-weiter]');
+    if (w) { H.ausDatei(w.getAttribute('data-weiter'), { direkt: 'weiter', onClose: renderBuecher }); return; }
+    const b = e.target.closest('[data-buch]');
+    if (!b) return;
+    const id = b.getAttribute('data-buch');
+    if (!H.BUECHER[id].fertig) { b.animate && b.animate([{ transform: 'none' }, { transform: 'rotate(-4deg)' }, { transform: 'rotate(4deg)' }, { transform: 'none' }], { duration: 300 }); return; }
+    H.ausDatei(id, { onClose: renderBuecher });
+  });
 
   // Bei Rückkehr auf die Startseite (z.B. nach Bearbeitung in einem anderen Modul) neu laden
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) { renderDemnaechst(); renderFinanzen(); renderKinder(); renderGaming(); begruessungAktualisieren(); ansichtSchalterRendern(); renderHeuteZeile(); renderTermine(); renderEinkauf(); renderSport(); renderGartenWarnungen(); renderGartenPflanzErnte(); renderKochenHeute(); renderHaushalt(); renderDieseWoche(); renderGartenTiere(); renderSaison(); renderErfolge(); renderNotfall(); feedbackEintraege = laden(KEY_FEEDBACK, feedbackEintraege); feedbackListeRendern(); versteckteKachelnAnwenden(); }
+    if (!document.hidden) { renderBuecher(); renderDemnaechst(); renderFinanzen(); renderKinder(); renderGaming(); begruessungAktualisieren(); ansichtSchalterRendern(); renderHeuteZeile(); renderTermine(); renderEinkauf(); renderSport(); renderGartenWarnungen(); renderGartenPflanzErnte(); renderKochenHeute(); renderHaushalt(); renderDieseWoche(); renderGartenTiere(); renderSaison(); renderErfolge(); renderNotfall(); feedbackEintraege = laden(KEY_FEEDBACK, feedbackEintraege); feedbackListeRendern(); versteckteKachelnAnwenden(); }
   });
 })();
 </script>

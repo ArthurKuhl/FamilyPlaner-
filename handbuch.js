@@ -448,7 +448,7 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
     // Lesezeichen
     const kk = S.kapVon[S.cur];
     if (S.cur >= n - (S.zwei ? 2 : 1)) lzSchreiben(S.id, null);
-    else if (kk >= 0) lzSchreiben(S.id, { kap: kk, teil: S.cur - S.kapStart[kk], zeit: Date.now(), seite: S.cur + 1, von: n });
+    else if (kk >= 0) lzSchreiben(S.id, { kap: kk, teil: S.cur - S.kapStart[kk], zeit: Date.now(), seite: S.cur + 1, von: n, titel: S.daten.kapitel[kk].titel });
   }
 
   function blaettern(S, dir) {
@@ -555,8 +555,10 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
 
   // ---------------------------------------------------------------- Bücherregal
   let regalEl = null;
-  function regal() {
+  let regalZu = null;
+  function regal(opt) {
     cssEinfuegen();
+    if (opt && opt.onClose) regalZu = opt.onClose;
     if (regalEl) regalEl.remove();
     const ov = document.createElement('div'); ov.className = 'hb-overlay hb-regal-ebene'; ov.setAttribute('lang', 'de');
     regalEl = ov;
@@ -575,7 +577,7 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
     ov.innerHTML = filterSvg() + '<div class="hb-leiste"><button class="hb-knopf" data-r="zu" aria-label="Schließen">✕</button><div class="hb-leiste-titel"></div><span style="width:40px"></span></div>' +
       '<div class="hb-regal"><div class="hb-regal-titel">📚 Unsere Handbücher</div><div class="hb-regal-unter">Grundlagen aus den Bereichen – zum Schmökern und Nachschlagen</div>' + bretter + '</div>';
     document.body.appendChild(ov);
-    const zu = () => { document.removeEventListener('keydown', taste); ov.style.transition = 'opacity .18s'; ov.style.opacity = '0'; setTimeout(() => ov.remove(), 190); if (regalEl === ov) regalEl = null; };
+    const zu = () => { document.removeEventListener('keydown', taste); ov.style.transition = 'opacity .18s'; ov.style.opacity = '0'; setTimeout(() => ov.remove(), 190); if (regalEl === ov) { regalEl = null; if (typeof regalZu === 'function') { const f = regalZu; regalZu = null; f(); } } };
     const taste = (e) => { if (e.key === 'Escape' && !offen) zu(); };
     document.addEventListener('keydown', taste);
     ov.addEventListener('click', (e) => {
