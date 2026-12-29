@@ -12,8 +12,8 @@
       farbe: '#7a4528', farbe2: '#4b2915', akzent: '#e7bf73', bild: 'werkstatt', inhaltBild: 'werkzeug', merkBild: 'helm', schluss: 'Viel Freude beim Werkeln!', fertig: true },
     kochen: { datei: 'kochen.html', titel: 'Das kleine Küchen-Handbuch', untertitel: 'Techniken · Vorrat · Würzen', band: 2,
       farbe: '#9c4a2c', farbe2: '#5e2614', akzent: '#f0c98a', bild: 'kueche', inhaltBild: 'pfanne', merkBild: 'kochmuetze', schluss: 'Guten Appetit!', fertig: true },
-    gesundheit: { datei: 'gesundheit.html', titel: 'Das kleine Gesundheits-Handbuch', untertitel: 'Bewegung · Ernährung · Vorsorge', band: 3,
-      farbe: '#2f5f5a', farbe2: '#183633', akzent: '#bfe0c8', bild: 'herz', schluss: 'Bleibt gesund!', fertig: false },
+    gesundheit: { datei: 'gesundheit.html', titel: 'Das kleine Gesundheits-Handbuch', untertitel: 'Ernährung · Bewegung · Erholung', band: 3,
+      farbe: '#2f5f5a', farbe2: '#183633', akzent: '#bfe0c8', bild: 'herz', inhaltBild: 'teller', merkBild: 'stethoskop', schluss: 'Bleibt gesund!', fertig: true },
     garten: { datei: 'garten.html', titel: 'Das kleine Garten-Handbuch', untertitel: 'Naturgarten · Gemüse · Tiere', band: 4,
       farbe: '#46613b', farbe2: '#25361f', akzent: '#dfe8b0', bild: 'blatt', schluss: 'Frohes Gärtnern!', fertig: false }
   };
@@ -37,6 +37,13 @@
     waage: '<ellipse cx="60" cy="66" rx="46" ry="11" class="hb-aq"/><path d="M28 30q0 14 32 14t32-14z M24 30h72"/><path d="M60 44v8 M26 52h68l-6 18H32z"/><circle cx="60" cy="61" r="5"/><path d="M60 61l3-3"/>',
     seife: '<ellipse cx="56" cy="64" rx="44" ry="11" class="hb-aq"/><path d="M24 54q0-10 10-10h34q10 0 10 10v4q0 10-10 10H34q-10 0-10-10z M30 50q4-3 10-3"/><circle cx="86" cy="34" r="7"/><circle cx="100" cy="20" r="4.5"/><circle cx="78" cy="18" r="3.5"/><circle cx="104" cy="40" r="3"/><path d="M83 31q2-2 4-1" opacity=".6"/>',
     kochmuetze: '<ellipse cx="60" cy="64" rx="40" ry="11" class="hb-aq"/><path d="M38 52q-16-2-16-15q0-13 15-13q3-12 23-12t23 12q15 0 15 13t-16 15z M40 52v16h40V52 M40 58h40"/><path d="M50 40v10 M60 38v12 M70 40v10" opacity=".55"/>',
+    personenwaage: '<ellipse cx="60" cy="66" rx="44" ry="11" class="hb-aq"/><path d="M28 28h64q6 0 6 6v32q0 6-6 6H28q-6 0-6-6V34q0-6 6-6z"/><path d="M44 36h32v12H44z M60 48l4-9"/><path d="M38 58q5-5 10 0v8H38z M72 58q5-5 10 0v8H72z"/>',
+    teller: '<ellipse cx="60" cy="62" rx="46" ry="12" class="hb-aq"/><circle cx="60" cy="42" r="24"/><circle cx="60" cy="42" r="16" opacity=".7"/><path d="M60 26v32 M60 42h16" opacity=".55"/><path d="M22 18v8q0 6 4 6t4-6v-8 M26 18v48"/><path d="M96 18q7 9 0 24v24"/>',
+    pflanze: '<ellipse cx="60" cy="66" rx="40" ry="10" class="hb-aq"/><path d="M60 66V34 M60 46q-20-2-22-20q18 0 22 20z M60 38q16-4 22-20q-18-2-22 20z"/><path d="M32 66h56"/><path d="M40 70h8 M70 70h10" opacity=".5"/>',
+    hantel: '<ellipse cx="60" cy="58" rx="48" ry="12" class="hb-aq"/><path d="M30 40h60" stroke-width="4"/><path d="M22 24h9v32h-9z M89 24h9v32h-9z M13 31h9v18h-9z M98 31h9v18h-9z"/>',
+    mond: '<circle cx="62" cy="40" r="30" class="hb-aq"/><path d="M70 14a27 27 0 1 0 22 42a21 21 0 1 1-22-42z"/><path d="M30 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z M98 22l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/><path d="M24 50h8l-8 8h8" opacity=".6"/>',
+    schuh: '<ellipse cx="58" cy="64" rx="46" ry="11" class="hb-aq"/><path d="M16 58q0-14 6-24l12 4q8 2 14 10q18 2 40 6q12 2 12 10v4H16z M16 62h84"/><path d="M38 42l6-4 M44 47l6-4 M50 51l6-4"/><path d="M60 58h30" opacity=".5"/>',
+    stethoskop: '<ellipse cx="60" cy="64" rx="42" ry="11" class="hb-aq"/><path d="M36 16v12q0 16 14 16t14-16V16 M50 44v8q0 14 14 14h6q14 0 14-14V42"/><circle cx="84" cy="35" r="7"/><circle cx="84" cy="35" r="2.5"/><circle cx="36" cy="13" r="2.5"/><circle cx="64" cy="13" r="2.5"/>',
     ende: '<path d="M14 40q16-18 32 0t32 0 32 0"/><path d="M60 40q-6-12 0-20q6 8 0 20z M46 40q-12-4-14-14q10 2 14 14z M74 40q12-4 14-14q-10 2-14 14z"/>',
     werkstatt: '<circle cx="80" cy="62" r="50" class="hb-aq"/><circle cx="80" cy="62" r="54" stroke-dasharray="2 7"/><g transform="rotate(-38 80 62)"><path d="M76 34h8v66q0 4-4 4t-4-4z"/><path d="M58 22h44q6 0 6 6v4q0 6-6 6H58l-8-5v-6z"/></g><g transform="rotate(40 80 62)"><path d="M77 46h6v42h-6z"/><path d="M74 88h12l-2 22h-8z"/><path d="M80 46v-24 M78 24h4"/></g><path d="M40 112q40 10 80 0" opacity=".5"/>',
     kueche: '<circle cx="80" cy="62" r="50" class="hb-aq"/><path d="M42 56h76v22q0 18-18 18H60q-18 0-18-18z M34 56h92 M66 46h28"/><path d="M60 36q6-8 0-16 M80 36q6-8 0-16 M100 36q6-8 0-16"/>',
@@ -49,6 +56,13 @@
   }
   function vignetteFuer(titel) {
     const t = String(titel || '').toLowerCase();
+    if (/einstieg|übergewicht/.test(t)) return 'schuh';
+    if (/abnehm|gewicht/.test(t)) return 'personenwaage';
+    if (/ernährungsweise/.test(t)) return 'pflanze';
+    if (/ernährung|mahlzeit/.test(t)) return 'teller';
+    if (/fitness|training|kraft/.test(t)) return 'hantel';
+    if (/schlaf|erholung/.test(t)) return 'mond';
+    if (/hilfe|arzt|professionell/.test(t)) return 'stethoskop';
     if (/technik|braten|garen/.test(t)) return 'pfanne';
     if (/ersetz|substitut/.test(t)) return 'ei';
     if (/einfrier|auftau|tiefkühl/.test(t)) return 'flocke';
@@ -208,8 +222,8 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
 
   // ---------------------------------------------------------------- Inhalt aus dem Modul holen
   function kapitelAusModal(modal) {
-    if (!modal) return { hinweis: '', kapitel: [] };
-    const hinweisEl = modal.querySelector('.info-disclaimer');
+    if (!modal) return { hinweis: '', hinweise: [], kapitel: [] };
+    const hinweise = [...modal.querySelectorAll('.info-disclaimer, .disclaimer-box')].filter(h => !h.closest('details')).map(h => h.innerHTML.trim()).filter(Boolean);
     const kapitel = [...modal.querySelectorAll('details.info-karte')].map(d => {
       const sum = d.querySelector('summary');
       let titel = sum ? sum.textContent.trim() : 'Kapitel';
@@ -219,7 +233,7 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
       const inhalt = d.querySelector('.info-inhalt');
       return { titel, icon, html: inhalt ? inhalt.innerHTML : '', bild: d.getAttribute('data-bild') || vignetteFuer(titel) };
     });
-    return { hinweis: hinweisEl ? hinweisEl.innerHTML.trim() : '', kapitel };
+    return { hinweis: hinweise[0] || '', hinweise, kapitel };
   }
 
   // ---------------------------------------------------------------- Das Buch
@@ -333,40 +347,35 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
   // ---------- Seiten setzen (Umbruch nach echter Höhe)
   function leereSeite(kopf) {
     const s = document.createElement('div'); s.className = 'hb-seite';
-    s.innerHTML = '<div class="hb-kopf">' + esc(kopf || '') + '</div><div class="hb-text"></div><div class="hb-fuss"></div>';
+    s.innerHTML = '<div class="hb-kopf">' + esc(kopf || '') + '</div><div class="hb-text"></div><div class="hb-fuss">&nbsp;</div>';
     return s;
   }
   function bauen(S) {
     const { daten, b } = S;
     const mess = document.createElement('div');
+    mess.className = 'hb-buch ' + (S.zwei ? 'hb-zwei' : 'hb-einzeln');  // gleiche Textregeln wie im echten Buch
     mess.style.cssText = 'position:absolute;left:-10000px;top:0;visibility:hidden;width:' + S.pw + 'px;height:' + S.ph + 'px';
     S.ov.appendChild(mess);
-    const passt = (s) => { const t = s.querySelector('.hb-text'); return t.scrollHeight <= t.clientHeight + 1; };
+    const passt = (s) => { const t = s.querySelector('.hb-text'); return t.scrollHeight <= t.clientHeight; };
     const neu = (kopf) => { const s = leereSeite(kopf); s.style.position = 'absolute'; mess.appendChild(s); return s; };
     const txt = (s) => s.querySelector('.hb-text');
+    // Passt ein einzelner Block nicht einmal auf eine leere Seite: Schrift darin etwas kleiner setzen
+    const eindampfen = (s, el) => { let g = 1; while (!passt(s) && g > 0.78) { g -= 0.04; el.style.fontSize = g.toFixed(2) + 'em'; } };
 
     const seiten = [];
     // 0 Inhalt (Platzhalter, wird unten befüllt), 1 Bevor du loslegst
     const inhalt = neu(''); seiten.push(inhalt);
-    const merk = neu(b.titel);
-    txt(merk).innerHTML = '<div class="hb-kap-kopf">' + zeichnung(b.merkBild || 'buch') + '<h2>Bevor du loslegst</h2><div class="hb-zier">~ ❦ ~</div></div>' +
-      (daten.hinweis ? '<div class="hb-merk">' + daten.hinweis + '</div>' : '') +
-      '<p class="info-tipp">Zum Umblättern über die Seite wischen oder an den Rand tippen. Das Buch merkt sich, wo du aufgehört hast.</p>';
-    seiten.push(merk);
-
-    S.kapStart = []; S.kapEnde = [];
-    daten.kapitel.forEach((k, i) => {
-      const kopf = (ROEMISCH[i + 1] || (i + 1)) + ' · ' + k.titel;
-      S.kapStart[i] = seiten.length;
+    // Text fließt Block für Block auf die Seiten; Listen werden notfalls zwischen den Punkten umbrochen
+    function fliessen(kopf, opener, html, initiale) {
       let s = neu(kopf); seiten.push(s);
-      txt(s).innerHTML = '<div class="hb-kap-kopf">' + zeichnung(k.bild) + '<div class="hb-kap-nr">Kapitel ' + (ROEMISCH[i + 1] || (i + 1)) + '</div><h2>' + esc(k.titel) + '</h2><div class="hb-zier">~ ❦ ~</div></div>';
-      const tmp = document.createElement('div'); tmp.innerHTML = k.html;
+      txt(s).innerHTML = opener;
+      const tmp = document.createElement('div'); tmp.innerHTML = html;
       const bloecke = [];
       [...tmp.childNodes].forEach(n => {
         if (n.nodeType === 1) bloecke.push(n);
         else if (n.nodeType === 3 && n.textContent.trim()) { const p = document.createElement('p'); p.textContent = n.textContent.trim(); bloecke.push(p); }
       });
-      let erster = true;
+      let erster = initiale;
       bloecke.forEach(bl => {
         if (erster && bl.tagName === 'P' && !bl.classList.contains('info-tipp')) bl.classList.add('hb-erster');
         erster = false;
@@ -382,13 +391,27 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
             if (!liste.children.length) liste.remove();
             s = neu(kopf); seiten.push(s);
             liste = bl.cloneNode(false); txt(s).appendChild(liste); liste.appendChild(li);
+            if (!passt(s)) eindampfen(s, li);
           });
         } else {
           txt(s).removeChild(bl);
-          if (!txt(s).children.length) { txt(s).appendChild(bl); return; }
+          if (!txt(s).children.length) { txt(s).appendChild(bl); eindampfen(s, bl); return; }
           s = neu(kopf); seiten.push(s); txt(s).appendChild(bl);
+          if (!passt(s)) eindampfen(s, bl);
         }
       });
+    }
+
+    const hinweise = (daten.hinweise && daten.hinweise.length) ? daten.hinweise : (daten.hinweis ? [daten.hinweis] : []);
+    fliessen(b.titel, '<div class="hb-kap-kopf">' + zeichnung(b.merkBild || 'buch') + '<h2>Bevor du loslegst</h2><div class="hb-zier">~ ❦ ~</div></div>',
+      hinweise.map(h => '<div class="hb-merk">' + h + '</div>').join('') +
+      '<p class="info-tipp">Zum Umblättern über die Seite wischen oder an den Rand tippen. Das Buch merkt sich, wo du aufgehört hast.</p>', false);
+
+    S.kapStart = []; S.kapEnde = [];
+    daten.kapitel.forEach((k, i) => {
+      const nr = ROEMISCH[i + 1] || (i + 1);
+      S.kapStart[i] = seiten.length;
+      fliessen(nr + ' · ' + k.titel, '<div class="hb-kap-kopf">' + zeichnung(k.bild) + '<div class="hb-kap-nr">Kapitel ' + nr + '</div><h2>' + esc(k.titel) + '</h2><div class="hb-zier">~ ❦ ~</div></div>', k.html, true);
       S.kapEnde[i] = seiten.length - 1;
     });
 
@@ -405,10 +428,14 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
       toc += '<a class="hb-toc" data-ziel="' + S.kapStart[i] + '"><span class="hb-tn">' + (ROEMISCH[i + 1] || (i + 1)) + '</span><span class="hb-ti">' + esc((k.icon ? k.icon + ' ' : '') + k.titel) + '</span><span class="hb-tp"></span><span class="hb-ts">' + (S.kapStart[i] + 1) + '</span></a>';
     });
     txt(inhalt).innerHTML = toc;
+    // Viele Kapitel: erst die Zeichnung weglassen, dann enger setzen
+    if (!passt(inhalt)) { const v = inhalt.querySelector('.hb-kap-kopf'); if (v) v.remove(); }
+    let tg = 1;
+    while (!passt(inhalt) && tg > 0.72) { tg -= 0.04; txt(inhalt).style.fontSize = tg.toFixed(2) + 'em'; inhalt.querySelectorAll('.hb-toc').forEach(a => { a.style.padding = (0.42 * tg * tg).toFixed(2) + 'em .2em'; }); }
 
     seiten.forEach((s, i) => {
       s.classList.add(S.zwei ? (i % 2 ? 'hb-r' : 'hb-l') : 'hb-e');
-      const f = s.querySelector('.hb-fuss'); f.textContent = i === 0 ? '' : '— ' + (i + 1) + ' —';
+      const f = s.querySelector('.hb-fuss'); f.textContent = i === 0 ? '\u00a0' : '— ' + (i + 1) + ' —';
       s.style.position = '';
       s.setAttribute('data-nr', i);
     });

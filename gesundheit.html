@@ -287,6 +287,7 @@
   .abstand-box b.warten { color: var(--terracotta-text); }
   .med-vorrat { font-size: 0.72rem; font-weight: 700; }
   .med-vorrat.knapp { color: var(--terracotta-text); }
+  .info-tipp { font-style: italic; color: var(--sky, #5b8bb5); }
   .disclaimer-box { background: var(--parchment); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.75rem; color: var(--bark); margin-top: 12px; line-height: 1.4; }
 
   /* KRAFTTRAINING */
@@ -408,6 +409,7 @@
 <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore-compat.js"></script>
 <script src="personen.js"></script>
 <script src="sync.js"></script>
+<script src="handbuch.js"></script>
 </head>
 <body>
 <div class="taschen-modus" id="taschenModus" aria-label="Gesperrt – Tracking läuft">
@@ -431,7 +433,7 @@
     <h1 style="margin:0;">🏃 Gesundheit &amp; Sport</h1>
     <div style="display:flex;align-items:center;gap:2px;">
       <button class="theme-btn" id="btnTabsAnpassen" title="Tabs anpassen">⚙️</button>
-      <button class="theme-btn" id="btnInfosModal" title="Infos">ℹ️</button>
+      <button class="theme-btn" id="btnInfosModal" title="Handbuch">ℹ️</button>
       <button class="theme-btn" id="btnNews" title="Aktuelle Fitness- &amp; Gesundheits-News">🌐</button>
       <button class="theme-btn" id="btnThemeAuswahl" title="Hintergrundmuster wählen">🎨</button>
     </div>
@@ -1424,6 +1426,7 @@
           <li><strong>Nicht nur die Waage zählt:</strong> Umfänge, Fotos, wie Kleidung sitzt oder wie man sich fühlt sagen oft mehr als die Zahl auf der Waage, die von Wasser, Verdauung und Zyklus tageweise stark schwankt.</li>
           <li>Sehr niedrige Kalorienzufuhr über längere Zeit kann Stoffwechsel, Hormonhaushalt und Energielevel negativ beeinflussen – im Zweifel lieber fachlich begleiten lassen statt selbst zu extremen Maßnahmen zu greifen.</li>
         </ul>
+        <p class="info-tipp">Wenn du dich wiegst: immer zur gleichen Zeit, z. B. morgens nach dem Aufstehen – und auf den Verlauf über Wochen schauen statt auf einzelne Tage.</p>
       </div>
     </details>
 
@@ -1468,6 +1471,7 @@
           <li><strong>Abwechslung hilft:</strong> Kraft, Ausdauer und Beweglichkeit ergänzen sich gegenseitig, keine davon ganz vernachlässigen.</li>
           <li>Realistisch starten und langsam steigern senkt das Verletzungsrisiko deutlich – lieber zu leicht als zu schwer anfangen.</li>
         </ul>
+        <p class="info-tipp">Bewegung im Alltag zählt mit: Treppe statt Aufzug, kurze Wege zu Fuß oder mit dem Rad, mit den Kindern draußen toben.</p>
       </div>
     </details>
 
@@ -1479,7 +1483,9 @@
           <li>Schlafmangel beeinflusst Hormone, die Hunger und Sättigung steuern – kann Heißhunger begünstigen.</li>
           <li>Erholsamer Schlaf unterstützt Muskelregeneration und allgemeine Leistungsfähigkeit.</li>
           <li>Chronischer Stress (unabhängig vom Schlaf) kann Stoffwechsel und Motivation ebenfalls beeinflussen – Erholungsphasen sind kein "Luxus", sondern Teil des Prozesses.</li>
+          <li>Vielen helfen feste Schlafenszeiten, ein dunkles, eher kühles Schlafzimmer und weniger Bildschirm in der letzten Stunde vor dem Schlafen.</li>
         </ul>
+        <p class="info-tipp">Kurze Pausen am Tag – ein paar Minuten an der frischen Luft – wirken oft mehr als gedacht.</p>
       </div>
     </details>
 
@@ -1500,6 +1506,7 @@
     <details class="info-karte">
       <summary>🍽️ Ernährung – Grundprinzipien statt starrer Diät</summary>
       <div class="info-inhalt">
+        <p>Statt Kalorien zu zählen, hilft vielen ein einfaches Bild vom Teller:</p>
         <ul>
           <li><strong>Moderates, nachhaltiges Kaloriendefizit</strong> statt Crash-Diät – Crash-Diäten scheitern meist und begünstigen den Jojo-Effekt.</li>
           <li><strong>Teller-Methode:</strong> die Hälfte Gemüse/Salat, ein Viertel Eiweiß (Fleisch, Fisch, Hülsenfrüchte, Ei), ein Viertel Vollkorn/Kartoffeln.</li>
@@ -3682,6 +3689,8 @@
   btnTraining.addEventListener('click', () => zeigeAnsicht('training'));
   document.querySelectorAll('[data-kind-ziel]').forEach(b => b.addEventListener('click', () => zeigeAnsicht(b.dataset.kindZiel)));
   document.getElementById('btnInfosModal').addEventListener('click', () => {
+    // 📖 Als kleines Handbuch öffnen; ohne handbuch.js wie bisher als Fenster
+    if (window.Handbuch && window.Handbuch.ausModal(document.getElementById('infosModal'), 'gesundheit')) return;
     document.getElementById('infosModal').classList.add('zeigen');
   });
   document.getElementById('btnInfosModalSchliessen').addEventListener('click', () => {

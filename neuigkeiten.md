@@ -1,6 +1,12 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-29 | ❤️ Das kleine Gesundheits-Handbuch
+- Das ℹ️ im Gesundheit-Modul öffnet jetzt Band 3 der Handbücher – mit allen acht Kapiteln zu Ernährung, Bewegung und Erholung
+- Hinweise und Datenschutz-Info stehen als Merkzettel vorne im Buch
+- Neue Zeichnungen (Waage, Teller, Hantel, Mond, Laufschuh, Stethoskop) und ein paar Tipps als Randnotiz
+- Handbücher allgemein: lange Inhaltsverzeichnisse und sehr lange Absätze werden jetzt sauber auf die Seite gesetzt
+
 ## 2026-12-29 | 🍳 Das kleine Küchen-Handbuch
 - Das ℹ️ im Kochen-Modul öffnet jetzt Band 2 der Handbücher – mit Umschlag, Inhaltsverzeichnis, Zeichnungen und Lesezeichen
 - Vier neue Kapitel: 🔪 Messer & Schneiden, ⚖️ Mengen pro Person, 🥫 Reste & Haltbarkeit, 🧼 Küchenhygiene
