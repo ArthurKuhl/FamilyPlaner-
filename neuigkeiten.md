@@ -1,6 +1,12 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-29 | 🍳 Das kleine Küchen-Handbuch
+- Das ℹ️ im Kochen-Modul öffnet jetzt Band 2 der Handbücher – mit Umschlag, Inhaltsverzeichnis, Zeichnungen und Lesezeichen
+- Vier neue Kapitel: 🔪 Messer & Schneiden, ⚖️ Mengen pro Person, 🥫 Reste & Haltbarkeit, 🧼 Küchenhygiene
+- Die bisherigen Kapitel haben Einleitungen, Tipps als Randnotiz und einen Allergie-Merkzettel bekommen
+- Im 📚 Bücherregal und auf der Startseite ist das Küchenbuch jetzt aufschlagbar
+
 ## 2026-12-29 | 📚 Handbücher auf der Startseite
 - Neue Kachel „📚 Handbücher“ mit einer kleinen Bücherreihe – Buch antippen zum Aufschlagen, → öffnet das Regal
 - Steckt ein Lesezeichen, geht es mit „📑 Weiterlesen“ direkt an der richtigen Seite weiter

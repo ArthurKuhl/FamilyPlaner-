@@ -9,9 +9,9 @@
 
   const BUECHER = {
     handwerk: { datei: 'handwerk.html', titel: 'Das kleine Werkstatt-Handbuch', untertitel: 'Werkzeug · Sicherheit · Reparaturen', band: 1,
-      farbe: '#7a4528', farbe2: '#4b2915', akzent: '#e7bf73', bild: 'werkstatt', schluss: 'Viel Freude beim Werkeln!', fertig: true },
-    kochen: { datei: 'kochen.html', titel: 'Das kleine Küchen-Handbuch', untertitel: 'Grundlagen · Vorrat · Tricks', band: 2,
-      farbe: '#9c4a2c', farbe2: '#5e2614', akzent: '#f0c98a', bild: 'kueche', schluss: 'Guten Appetit!', fertig: false },
+      farbe: '#7a4528', farbe2: '#4b2915', akzent: '#e7bf73', bild: 'werkstatt', inhaltBild: 'werkzeug', merkBild: 'helm', schluss: 'Viel Freude beim Werkeln!', fertig: true },
+    kochen: { datei: 'kochen.html', titel: 'Das kleine Küchen-Handbuch', untertitel: 'Techniken · Vorrat · Würzen', band: 2,
+      farbe: '#9c4a2c', farbe2: '#5e2614', akzent: '#f0c98a', bild: 'kueche', inhaltBild: 'pfanne', merkBild: 'kochmuetze', schluss: 'Guten Appetit!', fertig: true },
     gesundheit: { datei: 'gesundheit.html', titel: 'Das kleine Gesundheits-Handbuch', untertitel: 'Bewegung · Ernährung · Vorsorge', band: 3,
       farbe: '#2f5f5a', farbe2: '#183633', akzent: '#bfe0c8', bild: 'herz', schluss: 'Bleibt gesund!', fertig: false },
     garten: { datei: 'garten.html', titel: 'Das kleine Garten-Handbuch', untertitel: 'Naturgarten · Gemüse · Tiere', band: 4,
@@ -28,6 +28,15 @@
     rolle: '<ellipse cx="56" cy="62" rx="44" ry="14" class="hb-aq"/><rect x="22" y="16" width="58" height="20" rx="9"/><path d="M80 26h8v18H54v10"/><rect x="50" y="54" width="8" height="22" rx="3"/><path d="M34 36q0 9 3 11q3-2 3-11 M62 36q0 6 2 7q2-1 2-7"/>',
     zollstock: '<ellipse cx="60" cy="58" rx="48" ry="14" class="hb-aq"/><path d="M12 64L42 24l30 40 30-40" stroke-width="9" stroke-linejoin="round"/><path d="M12 64L42 24l30 40 30-40" stroke-width="1.4" stroke-dasharray="1.2 5" class="hb-papierstrich"/>',
     buch: '<ellipse cx="60" cy="60" rx="46" ry="14" class="hb-aq"/><path d="M60 28q-18-10-42-6v42q24-4 42 6q18-10 42-6V22q-24-4-42 6z M60 28v42"/><path d="M28 34q12-2 24 2 M28 44q12-2 24 2 M68 36q12-4 24-2 M68 46q12-4 24-2" opacity=".55"/>',
+    pfanne: '<ellipse cx="54" cy="58" rx="44" ry="13" class="hb-aq"/><path d="M14 40q0 20 36 20t36-20z M12 40h76"/><path d="M88 42l24-8" stroke-width="5"/><path d="M38 46q-6-7 3-10q12-3 15 5q-3 7-18 5z"/><circle cx="46" cy="42" r="3.2"/><path d="M36 30q-3-6 0-12 M50 28q-3-6 0-12 M64 30q-3-6 0-12" opacity=".6"/>',
+    ei: '<ellipse cx="60" cy="64" rx="46" ry="12" class="hb-aq"/><path d="M38 68q-16 0-16-18q0-26 16-30q16 4 16 30q0 18-16 18z"/><path d="M62 46h20 M76 40l6 6-6 6"/><path d="M88 52q0 14 12 14t12-14z M86 52h28"/><circle cx="95" cy="47" r="1.3"/><circle cx="101" cy="45" r="1.3"/><circle cx="106" cy="48" r="1.3"/>',
+    flocke: '<circle cx="60" cy="40" r="30" class="hb-aq"/><path d="M60 12v56 M36 26l48 28 M36 54l48-28"/><path d="M53 18l7 7 7-7 M53 62l7-7 7 7 M37 34l9-3-2-9 M83 46l-9 3 2 9 M37 46l9 3-2 9 M83 34l-9-3 2-9"/>',
+    streuer: '<ellipse cx="62" cy="66" rx="44" ry="11" class="hb-aq"/><path d="M38 32q0-12 12-12t12 12v32q0 6-6 6H44q-6 0-6-6z M38 32h24"/><circle cx="45" cy="26" r="1.2"/><circle cx="50" cy="23" r="1.2"/><circle cx="55" cy="26" r="1.2"/><path d="M78 70h18 M80 70l3-32h8l3 32 M82 38q-4-9 5-13q9 4 5 13 M87 25v-7 M84 18h6"/><path d="M24 20l3 4 M20 30l4 2 M28 12l1 4" opacity=".6"/>',
+    messer: '<ellipse cx="60" cy="62" rx="48" ry="12" class="hb-aq"/><path d="M14 50q32-2 60-20l4 4v16H14z"/><path d="M78 36h26q4 0 4 4v6q0 4-4 4H78z"/><circle cx="88" cy="43" r="1.5"/><circle cx="98" cy="43" r="1.5"/><path d="M10 62h100v8H10z" opacity=".7"/>',
+    glas: '<ellipse cx="60" cy="66" rx="40" ry="11" class="hb-aq"/><path d="M42 18h36v8H42z M44 26h32q6 4 6 12v28q0 6-6 6H44q-6 0-6-6V38q0-8 6-12z"/><path d="M38 46q11-5 22 0t22 0" opacity=".7"/><rect x="48" y="52" width="24" height="12" rx="2"/>',
+    waage: '<ellipse cx="60" cy="66" rx="46" ry="11" class="hb-aq"/><path d="M28 30q0 14 32 14t32-14z M24 30h72"/><path d="M60 44v8 M26 52h68l-6 18H32z"/><circle cx="60" cy="61" r="5"/><path d="M60 61l3-3"/>',
+    seife: '<ellipse cx="56" cy="64" rx="44" ry="11" class="hb-aq"/><path d="M24 54q0-10 10-10h34q10 0 10 10v4q0 10-10 10H34q-10 0-10-10z M30 50q4-3 10-3"/><circle cx="86" cy="34" r="7"/><circle cx="100" cy="20" r="4.5"/><circle cx="78" cy="18" r="3.5"/><circle cx="104" cy="40" r="3"/><path d="M83 31q2-2 4-1" opacity=".6"/>',
+    kochmuetze: '<ellipse cx="60" cy="64" rx="40" ry="11" class="hb-aq"/><path d="M38 52q-16-2-16-15q0-13 15-13q3-12 23-12t23 12q15 0 15 13t-16 15z M40 52v16h40V52 M40 58h40"/><path d="M50 40v10 M60 38v12 M70 40v10" opacity=".55"/>',
     ende: '<path d="M14 40q16-18 32 0t32 0 32 0"/><path d="M60 40q-6-12 0-20q6 8 0 20z M46 40q-12-4-14-14q10 2 14 14z M74 40q12-4 14-14q-10 2-14 14z"/>',
     werkstatt: '<circle cx="80" cy="62" r="50" class="hb-aq"/><circle cx="80" cy="62" r="54" stroke-dasharray="2 7"/><g transform="rotate(-38 80 62)"><path d="M76 34h8v66q0 4-4 4t-4-4z"/><path d="M58 22h44q6 0 6 6v4q0 6-6 6H58l-8-5v-6z"/></g><g transform="rotate(40 80 62)"><path d="M77 46h6v42h-6z"/><path d="M74 88h12l-2 22h-8z"/><path d="M80 46v-24 M78 24h4"/></g><path d="M40 112q40 10 80 0" opacity=".5"/>',
     kueche: '<circle cx="80" cy="62" r="50" class="hb-aq"/><path d="M42 56h76v22q0 18-18 18H60q-18 0-18-18z M34 56h92 M66 46h28"/><path d="M60 36q6-8 0-16 M80 36q6-8 0-16 M100 36q6-8 0-16"/>',
@@ -40,6 +49,14 @@
   }
   function vignetteFuer(titel) {
     const t = String(titel || '').toLowerCase();
+    if (/technik|braten|garen/.test(t)) return 'pfanne';
+    if (/ersetz|substitut/.test(t)) return 'ei';
+    if (/einfrier|auftau|tiefkühl/.test(t)) return 'flocke';
+    if (/würz|salz|kräuter/.test(t)) return 'streuer';
+    if (/messer|schneid/.test(t)) return 'messer';
+    if (/reste|haltbar|vorrat|lager/.test(t)) return 'glas';
+    if (/menge|portion|person/.test(t)) return 'waage';
+    if (/hygien|sauber/.test(t)) return 'seife';
     if (/werkzeug|ausstattung/.test(t)) return 'werkzeug';
     if (/sicher|schutz/.test(t)) return 'helm';
     if (/reparatur|tropf|wasser/.test(t)) return 'hahn';
@@ -332,7 +349,7 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
     // 0 Inhalt (Platzhalter, wird unten befüllt), 1 Bevor du loslegst
     const inhalt = neu(''); seiten.push(inhalt);
     const merk = neu(b.titel);
-    txt(merk).innerHTML = '<div class="hb-kap-kopf">' + zeichnung('helm') + '<h2>Bevor du loslegst</h2><div class="hb-zier">~ ❦ ~</div></div>' +
+    txt(merk).innerHTML = '<div class="hb-kap-kopf">' + zeichnung(b.merkBild || 'buch') + '<h2>Bevor du loslegst</h2><div class="hb-zier">~ ❦ ~</div></div>' +
       (daten.hinweis ? '<div class="hb-merk">' + daten.hinweis + '</div>' : '') +
       '<p class="info-tipp">Zum Umblättern über die Seite wischen oder an den Rand tippen. Das Buch merkt sich, wo du aufgehört hast.</p>';
     seiten.push(merk);
@@ -382,7 +399,7 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
     if (S.zwei && seiten.length % 2) { const leer = neu(''); txt(leer).innerHTML = '<div style="height:38%"></div><div class="hb-mitte hb-zier">❦</div>'; seiten.splice(seiten.length - 1, 0, leer); }
 
     // Inhaltsverzeichnis
-    let toc = '<div class="hb-kap-kopf" style="margin-bottom:.4em">' + zeichnung(b.bild === 'werkstatt' ? 'werkzeug' : 'buch') + '</div><div class="hb-toc-titel-gross">Inhalt</div>' +
+    let toc = '<div class="hb-kap-kopf" style="margin-bottom:.4em">' + zeichnung(b.inhaltBild || 'buch') + '</div><div class="hb-toc-titel-gross">Inhalt</div>' +
       '<a class="hb-toc" data-ziel="1"><span class="hb-tn"></span><span class="hb-ti">Bevor du loslegst</span><span class="hb-tp"></span><span class="hb-ts">2</span></a>';
     daten.kapitel.forEach((k, i) => {
       toc += '<a class="hb-toc" data-ziel="' + S.kapStart[i] + '"><span class="hb-tn">' + (ROEMISCH[i + 1] || (i + 1)) + '</span><span class="hb-ti">' + esc((k.icon ? k.icon + ' ' : '') + k.titel) + '</span><span class="hb-tp"></span><span class="hb-ts">' + (S.kapStart[i] + 1) + '</span></a>';

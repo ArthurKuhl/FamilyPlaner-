@@ -434,6 +434,9 @@
   .info-inhalt ul { margin: 0 0 10px; padding-left: 18px; }
   .info-inhalt li { margin-bottom: 5px; }
   .info-inhalt strong { color: var(--soil); }
+  .info-tipp { font-style: italic; color: var(--sky, #5b8bb5); }
+  .info-merk { background: #fff3b8; color: #4a3b10; border-radius: 6px; padding: 10px 12px; margin: 0 0 10px; }
+  html[data-dark="1"] .info-merk { background: rgba(255,240,168,0.14); color: #f4e7b4; }
   .info-disclaimer { background: #fff3d9; border: 1px solid #e0c27a; border-radius: var(--radius-md); padding: 12px 14px; font-size: 0.78rem; color: #6b5220; margin-bottom: 14px; line-height: 1.5; }
 
   /* Kopfzeile kompakter: Modulname bleibt immer einzeilig (notfalls mit ...),
@@ -467,6 +470,7 @@
 <script src="malfilter.js"></script>
 <script src="lebensmittel.js"></script>
 <script src="rezepttext.js"></script>
+<script src="handbuch.js"></script>
 </head>
 <body>
 <div class="deko-rand links" aria-hidden="true"></div>
@@ -477,7 +481,7 @@
   <div class="titel-zeile">
     <h1>🍳 Kochen &amp; Backen <span id="sammlungAbzeichenHeader" style="font-size:0.85rem;"></span></h1>
     <button class="theme-btn" id="btnRangliste" title="Rangliste">🏆</button>
-    <button class="theme-btn" id="btnInfosModal" title="Infos">ℹ️</button>
+    <button class="theme-btn" id="btnInfosModal" title="Handbuch">ℹ️</button>
     <button class="theme-btn" id="btnNews" title="Aktuelle Rezept-Ideen">🌐</button>
     <button class="theme-btn" id="btnThemeAuswahl" title="Hintergrundmuster wählen">🎨</button>
     <button class="add-btn" id="btnNeu">＋ Neu</button>
@@ -596,6 +600,7 @@
     <details class="info-karte" open>
       <summary>🔥 Grundtechniken kurz erklärt</summary>
       <div class="info-inhalt">
+        <p>Die meisten Rezepte bauen auf einer Handvoll Garmethoden auf. Wer sie kennt, kann vieles auch ohne Rezept zubereiten:</p>
         <ul>
           <li><strong>Anbraten/Braten:</strong> hohe Hitze, wenig Fett – für Röstaromen, kurz und nicht zu oft wenden</li>
           <li><strong>Dünsten:</strong> wenig Flüssigkeit, geschlossener Topf, niedrige bis mittlere Hitze – schont Vitamine, gut für Gemüse</li>
@@ -603,12 +608,14 @@
           <li><strong>Schmoren:</strong> erst anbraten, dann bei niedriger Hitze lange in Flüssigkeit garen – macht zähes Fleisch zart</li>
           <li><strong>Sous-vide (ohne Spezialgerät):</strong> nicht nötig für die meisten Hobbyköche – gutes Timing und Thermometer reichen für die meisten Rezepte völlig aus</li>
         </ul>
+        <p class="info-tipp">Die Pfanne erst richtig heiß werden lassen und nicht zu voll legen – sonst kocht das Fleisch im eigenen Saft, statt zu bräunen.</p>
       </div>
     </details>
 
     <details class="info-karte">
       <summary>🔄 Zutaten ersetzen (Substitutionen)</summary>
       <div class="info-inhalt">
+        <p>Etwas fehlt, und der Laden hat zu? Oft lässt sich eine Zutat gut ersetzen:</p>
         <ul>
           <li><strong>1 Ei</strong> (zum Binden) → ca. 1 EL gemahlene Leinsamen + 3 EL Wasser (kurz quellen lassen), oder ½ zerdrückte Banane in süßen Speisen</li>
           <li><strong>Buttermilch</strong> → 1 Tasse Milch + 1 EL Zitronensaft/Essig, kurz stehen lassen</li>
@@ -617,29 +624,95 @@
           <li><strong>Zucker</strong> → Honig oder Ahornsirup (etwas weniger Menge nehmen, da süßer)</li>
           <li><strong>Frische Kräuter</strong> → getrocknete Kräuter in ca. ⅓ der Menge (getrocknet ist intensiver)</li>
         </ul>
+        <div class="info-merk">Bei Allergien in der Familie: Ersatzprodukte (z. B. Pflanzendrinks, Fertigmischungen) können selbst Allergene wie Nüsse, Soja oder Gluten enthalten – Zutatenliste prüfen.</div>
       </div>
     </details>
 
     <details class="info-karte">
       <summary>🧊 Einfrieren &amp; Auftauen</summary>
       <div class="info-inhalt">
+        <p>Der Gefrierschrank ist die einfachste Vorratskammer – wenn man ein paar Dinge beachtet:</p>
         <ul>
           <li>Am besten portionsweise einfrieren, luftdicht verpackt, mit Datum beschriftet – siehe auch Vorratskammer-Modul.</li>
           <li>Suppen, Eintöpfe, gekochtes Fleisch, Brot: friert meist sehr gut ein.</li>
           <li>Rohes Blattgemüse, gekochte Kartoffeln, Saucen mit Sahne: eher ungeeignet (Konsistenz leidet).</li>
           <li>Am schonendsten im Kühlschrank auftauen (langsam, über Nacht) statt bei Raumtemperatur – das reduziert das Risiko von Keimwachstum.</li>
+          <li>Aufgetautes nicht roh wieder einfrieren – erst durchgaren, dann geht es wieder.</li>
         </ul>
+        <p class="info-tipp">Flach in Gefrierbeuteln eingefroren tauen Suppen und Soßen viel schneller auf – und stapeln sich platzsparend.</p>
       </div>
     </details>
 
     <details class="info-karte">
       <summary>🧂 Würzen – ein paar Grundregeln</summary>
       <div class="info-inhalt">
+        <p>Gutes Würzen ist weniger eine Frage der Menge als des richtigen Zeitpunkts:</p>
         <ul>
           <li>Lieber schrittweise salzen und zwischendurch probieren, statt alles auf einmal – zu viel Salz lässt sich kaum rückgängig machen.</li>
           <li>Kräftige, holzige Kräuter (Rosmarin, Thymian, Lorbeer) vertragen längeres Mitkochen gut.</li>
           <li>Zarte Kräuter (Petersilie, Basilikum, Schnittlauch) am besten erst kurz vor dem Servieren dazugeben – sonst verlieren sie Aroma und Farbe.</li>
           <li>Säure (Zitrone, Essig) am Ende hinzufügen bringt oft mehr "Frische" als zusätzliches Salz.</li>
+          <li>Ganze Gewürze (Kreuzkümmel, Koriander, Senfsaat) kurz trocken in der Pfanne rösten – das weckt die Aromen.</li>
+        </ul>
+        <p class="info-tipp">Für die Kinder milder würzen und Chili oder Pfeffer erst am Tisch für die Großen dazugeben.</p>
+      </div>
+    </details>
+
+    <details class="info-karte">
+      <summary>🔪 Messer &amp; Schneiden</summary>
+      <div class="info-inhalt">
+        <p>Ein scharfes Messer ist sicherer als ein stumpfes – es rutscht weniger ab und braucht weniger Kraft.</p>
+        <ul>
+          <li><strong>Krallengriff:</strong> Die Finger der Haltehand leicht einkrümmen, die Fingerknöchel führen die Klinge – die Fingerspitzen bleiben dahinter.</li>
+          <li><strong>Rutschfest arbeiten:</strong> Ein feuchtes Tuch unter dem Brett verhindert, dass es wegrutscht.</li>
+          <li><strong>Runde Sachen</strong> (Zwiebel, Kartoffel) erst halbieren und auf die flache Seite legen – dann rollt nichts weg.</li>
+          <li><strong>Pflege:</strong> Gute Messer nicht in die Spülmaschine, regelmäßig mit dem Wetzstahl abziehen und ab und zu schleifen lassen.</li>
+        </ul>
+        <p class="info-tipp">Kinder können mit einem kleinen, gut schneidenden Kindermesser und weichen Zutaten (Banane, Gurke, Pilze) gut mithelfen.</p>
+      </div>
+    </details>
+
+    <details class="info-karte">
+      <summary>⚖️ Mengen pro Person</summary>
+      <div class="info-inhalt">
+        <p>Grobe Richtwerte für eine Hauptmahlzeit pro Erwachsenem – für Kinder reicht meist etwa die Hälfte:</p>
+        <ul>
+          <li><strong>Nudeln:</strong> 100–125 g roh als Hauptgericht, etwa 60 g als Beilage</li>
+          <li><strong>Reis:</strong> 60–80 g roh</li>
+          <li><strong>Kartoffeln:</strong> 200–250 g</li>
+          <li><strong>Fleisch oder Fisch:</strong> 150–200 g ohne Knochen</li>
+          <li><strong>Gemüse:</strong> 200–250 g als Beilage</li>
+          <li><strong>Suppe:</strong> etwa 250 ml als Vorspeise, 400–500 ml als Hauptgericht</li>
+        </ul>
+        <p class="info-tipp">Im Rezept lässt sich die Personenzahl ändern – die Mengen rechnen sich dann von selbst um.</p>
+      </div>
+    </details>
+
+    <details class="info-karte">
+      <summary>🥫 Reste &amp; Haltbarkeit</summary>
+      <div class="info-inhalt">
+        <p>Weniger wegwerfen beginnt beim richtigen Lagern:</p>
+        <ul>
+          <li><strong>Mindesthaltbarkeitsdatum (MHD)</strong> heißt „mindestens haltbar bis“ – danach oft noch gut. Anschauen, riechen, probieren.</li>
+          <li><strong>Verbrauchsdatum</strong> („zu verbrauchen bis“, z. B. bei Hackfleisch, frischem Geflügel) ist ernst gemeint – danach nicht mehr essen.</li>
+          <li><strong>Kühlschrank:</strong> oben Gekochtes und Reste, in der Mitte Milchprodukte, unten über dem Gemüsefach (kälteste Zone) rohes Fleisch und Fisch, im Fach Obst und Gemüse.</li>
+          <li><strong>Reste</strong> zügig abkühlen lassen und innerhalb von etwa zwei Stunden in den Kühlschrank stellen, dann in 2–3 Tagen aufbrauchen.</li>
+          <li><strong>Gekochten Reis</strong> nicht stundenlang warm stehen lassen – schnell abkühlen, kühlen und beim Aufwärmen gut durcherhitzen.</li>
+        </ul>
+        <p class="info-tipp">Was bald weg muss, nach vorne stellen – und in der 🥫 Vorratskammer im Blick behalten.</p>
+      </div>
+    </details>
+
+    <details class="info-karte">
+      <summary>🧼 Küchenhygiene</summary>
+      <div class="info-inhalt">
+        <p>Ein paar einfache Gewohnheiten halten Keime fern:</p>
+        <ul>
+          <li><strong>Hände waschen</strong> vor dem Kochen und nach dem Anfassen von rohem Fleisch, Geflügel oder Eiern.</li>
+          <li><strong>Getrennte Bretter</strong> für rohes Fleisch und für Gemüse oder Brot – oder dazwischen heiß abwaschen.</li>
+          <li><strong>Geflügel nicht waschen</strong> – das verspritzt Keime in der Spüle. Gründliches Durchgaren macht es sicher.</li>
+          <li><strong>Spültücher und Schwämme</strong> oft wechseln und bei 60 °C oder mehr waschen.</li>
+          <li><strong>Kühlschrank</strong> auf höchstens 7 °C, besser etwa 4–5 °C einstellen.</li>
         </ul>
       </div>
     </details>
@@ -3373,6 +3446,8 @@
   }
 
   document.getElementById('btnInfosModal').addEventListener('click', () => {
+    // 📖 Als kleines Handbuch öffnen; ohne handbuch.js wie bisher als Fenster
+    if (window.Handbuch && window.Handbuch.ausModal(document.getElementById('infosModal'), 'kochen')) return;
     document.getElementById('infosModal').classList.add('zeigen');
   });
   document.getElementById('btnInfosModalSchliessen').addEventListener('click', () => {
