@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neustart – Kleines Handbuch für den Wiederaufbau</title>
+<!--
+  📖 Inhalt für das Handbuch „Neustart“ (Band 6) – Aufbau siehe handarbeit.html.
+  Zusätzlich:  .info-vorwort (data-titel) → erste Seite  ·  .info-warn → Warnkasten  ·  ul.info-check → Abhakliste
+               data-nummer="Anhang" → Kapitel ohne Nummer  ·  Tabellen werden zeilenweise umbrochen
+  Stand: 29.12.2026 (PDF-Version 10)
+-->
+<style>
+  body { font-family: Georgia, serif; max-width: 680px; margin: 20px auto; padding: 0 16px; line-height: 1.55; color: #2b2f31; background: #f7f4ec; }
+  summary { font-weight: 700; cursor: pointer; padding: 6px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .9em; } th, td { border-bottom: 1px solid #ccc; padding: 4px; text-align: left; vertical-align: top; }
+  .info-disclaimer, .info-merk { background: #fff3b8; padding: 10px 12px; border-radius: 6px; margin: 10px 0; }
+  .info-warn { border: 1.5px solid #b5483a; background: #fbeeea; padding: 8px 10px; border-radius: 6px; margin: 10px 0; }
+  .info-tipp { font-style: italic; color: #2f5d8a; }
+</style>
+</head>
+<body>
+<div id="infosModal">
+  <h1>🌱 Neustart – Kleines Handbuch für den Wiederaufbau</h1>
+
+  <div class="info-vorwort" data-titel="Kein Start bei null">
+    <p>Selbst nach einer großen Katastrophe beginnt niemand wirklich in der Steinzeit. Stahl, Glas, Werkzeug, Kabel und Bücher liegen weiterhin herum. Knapp sind Menschen, Nahrung und Wissen.</p>
+    <p>Dieses Handbuch beschreibt die Grundlagen in der Reihenfolge, in der man sie braucht:</p>
+    <ol>
+      <li><strong>Tage bis Wochen:</strong> Schutz, Wasser, Wärme</li>
+      <li><strong>Monate:</strong> andere Menschen finden, Saatgut, Werkzeug und Bücher sichern</li>
+      <li><strong>Jahr 1 bis 5:</strong> Nahrung anbauen und haltbar machen, Hygiene aufbauen</li>
+      <li><strong>Jahre bis Jahrzehnte:</strong> Holzkohle, Kalk, Ziegel, Schmieden</li>
+      <li><strong>Erste bis zweite Generation:</strong> Wasserkraft und einfacher Strom</li>
+      <li><strong>Danach:</strong> Stahl, Säuren, Dünger, Motoren, Medikamente</li>
+    </ol>
+    <p>Vieles davon lässt sich heute schon üben, etwa Garten, Fermentieren und Erste Hilfe.</p>
+    <p class="hb-klein">Stand: 29. Dezember 2026 · Arthur</p>
+  </div>
+
+  <div class="info-disclaimer">
+    📖 <strong>Ein Überblick, kein Fachbuch.</strong> Das Handbuch ersetzt weder Kurse noch Fachbücher. Solange es Behörden, Ärzte und sauberes Leitungswasser gibt, gehen deren Hinweise vor. Angaben ohne Quelle – etwa zu Flächen, Temperaturen, Mengen, Drehzahlen und Leistungen – sind Näherungswerte: vor dem Nachmachen mit einem Fachbuch abgleichen.
+  </div>
+
+  <!-- ============================ 1 ============================ -->
+  <details class="info-karte" data-bild="schild">
+    <summary>🏠 Die ersten Tage und Wochen</summary>
+    <div class="info-inhalt">
+      <p>Nach einer Atomexplosion schützt vor allem eines: schnell in ein massives Gebäude und dort bleiben. Bis der Fallout eintrifft, bleiben oft nur 10 Minuten oder etwas mehr.</p>
+      <ol>
+        <li><strong>Keller, Tiefgarage oder Gebäudemitte aufsuchen.</strong> Abstand zu Dach, Fenstern und Außenwänden halten.</li>
+        <li><strong>Mindestens 24, besser 48 Stunden drinnen bleiben.</strong> Die deutsche Strahlenschutzkommission nennt 24 bis 48 Stunden. Nur bei Feuer, Einsturzgefahr oder schweren Verletzungen früher hinausgehen.</li>
+        <li><strong>Staub loswerden.</strong> Oberbekleidung vor dem Betreten ablegen, Haut und Haare waschen.</li>
+        <li><strong>Bei einem Gang nach draußen</strong> FFP2- oder FFP3-Maske tragen.</li>
+        <li><strong>Nur geschützte Vorräte nutzen.</strong> Verschlossenes Wasser und verpackte Lebensmittel sind die erste Wahl, nichts Frisches aus dem Garten.</li>
+      </ol>
+      <div class="info-merk">Jodtabletten empfiehlt die Strahlenschutzkommission beim Einsatz von Kernwaffen ausdrücklich nicht.</div>
+      <h3>Wie schnell die Strahlung abnimmt</h3>
+      <p>Als Faustregel gilt: Bei jeder Versiebenfachung der Zeit sinkt die Dosisleistung etwa auf ein Zehntel.</p>
+      <table>
+        <thead><tr><th>Zeit nach der Explosion</th><th>Dosisleistung (1 Stunde = 100 %)</th></tr></thead>
+        <tbody>
+          <tr><td>1 Stunde</td><td>100 %</td></tr>
+          <tr><td>7 Stunden</td><td>etwa 10 %</td></tr>
+          <tr><td>2 Tage</td><td>etwa 1 %</td></tr>
+          <tr><td>2 Wochen</td><td>etwa 0,1 %</td></tr>
+        </tbody>
+      </table>
+      <p>Die Regel gilt nur grob und nur, wenn kein neuer Fallout dazukommt. Nahe am Einschlag kann auch 1 % noch gefährlich sein. Nur ein Messgerät gibt Sicherheit.</p>
+      <h3>Danach</h3>
+      <ul>
+        <li>Andere Menschen suchen und Aufgaben verteilen</li>
+        <li>Medikamente, Saatgut, Handwerkzeug und Fachbücher sichern</li>
+        <li>Mit Holz heizen, aber nie einen Grill oder offenes Feuer im geschlossenen Raum betreiben: Kohlenmonoxid ist geruchlos und tödlich</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ============================ 2 ============================ -->
+  <details class="info-karte" data-bild="tropfen">
+    <summary>💧 Sauberes Trinkwasser</summary>
+    <div class="info-inhalt">
+      <p>Abkochen ist die sicherste einfache Methode gegen Keime. Es entfernt aber keine Schwermetalle, Salze und die meisten Chemikalien, und auch keine radioaktiven Stoffe.</p>
+      <h3>Die richtige Quelle</h3>
+      <p>Am besten ist tiefes Brunnen- oder Quellwasser, danach Regenwasser, zuletzt Flüsse und Seen. Regenwasser scheidet nach frischem Fallout aus. Wasser mit Ölfilm, dunkler Farbe oder auffälligem Geruch nicht verwenden.</p>
+      <h3>In drei Schritten</h3>
+      <ol>
+        <li><strong>Absetzen lassen:</strong> Trübes Wasser einige Stunden stehen lassen und den klaren Teil abgießen.</li>
+        <li><strong>Filtern:</strong> Durch ein sauberes Tuch oder einen Filter aus Kies, Sand und Holzkohle laufen lassen. Das macht Wasser klarer, aber noch nicht keimfrei.</li>
+        <li><strong>Entkeimen:</strong> Eine der folgenden Methoden anwenden.</li>
+      </ol>
+      <table>
+        <thead><tr><th>Methode</th><th>So geht es</th><th>Grenze</th></tr></thead>
+        <tbody>
+          <tr><td>Abkochen</td><td>Mindestens 1 Minute sprudelnd kochen, ab 1.000 m Höhe 3 Minuten</td><td>Braucht Brennstoff</td></tr>
+          <tr><td>Chlorbleiche (6 bis 8,25 %)</td><td>2 Tropfen je Liter, 30 Minuten warten; bei trübem oder sehr kaltem Wasser doppelt</td><td>Wirkt schlecht gegen manche Parasiten</td></tr>
+          <tr><td>Sonne</td><td>Klares Wasser in durchsichtigen PET-Flaschen, 6 Stunden volle Sonne, bei Wolken 2 Tage</td><td>Nur klares Wasser, Flaschen bis etwa 2 Liter</td></tr>
+        </tbody>
+      </table>
+      <p>Nach der Wartezeit soll das Wasser leicht nach Chlor riechen. Wenn nicht, Dosis wiederholen und weitere 15 Minuten warten.</p>
+      <div class="info-warn"><strong>Achtung bei der Bleiche:</strong> Nur reine Bleiche ohne Duftstoffe, Tenside oder andere Zusätze verwenden. Deutsche Haushaltsprodukte sind oft schwächer als die amerikanischen, für die diese Tropfenzahl gilt. Deshalb den Natriumhypochlorit-Gehalt auf dem Etikett prüfen; bei etwa 3 % wäre rechnerisch die doppelte Tropfenzahl nötig. Bleiche niemals mit Säure mischen, sonst entsteht giftiges Chlorgas.</div>
+      <h3>Auf Dauer</h3>
+      <p>Ein Langsamsandfilter versorgt eine ganze Gruppe: ein hoher Behälter mit feinem Sand, der ständig unter Wasser steht. Nach einigen Wochen bildet sich oben eine biologische Schicht, die viele Keime zurückhält. Zur Sicherheit trotzdem abkochen.</p>
+    </div>
+  </details>
+
+  <!-- ============================ 3 ============================ -->
+  <details class="info-karte" data-bild="korb">
+    <summary>🥔 Nahrung anbauen und haltbar machen</summary>
+    <div class="info-inhalt">
+      <p>Kartoffeln liefern im Hausgarten mit die meisten Kalorien pro Fläche und brauchen kaum Technik. Ein Mensch benötigt etwa 800.000 kcal im Jahr. Das entspräche rund 1.000 kg Kartoffeln oder grob 350 bis 500 m² bei guter Ernte.</p>
+      <p>In der Praxis sollte man mit mindestens 1.000 m² pro Person planen. Darin stecken Fruchtwechsel, Pflanzgut, Missernten und abwechslungsreichere Kost.</p>
+      <h3>Was anbauen?</h3>
+      <table>
+        <thead><tr><th>Kultur</th><th>Wozu</th><th>Lagerung</th></tr></thead>
+        <tbody>
+          <tr><td>Kartoffeln</td><td>Kalorien, Vitamin C</td><td>Dunkel, kühl, frostfrei</td></tr>
+          <tr><td>Getreide</td><td>Kalorien, Brot, Stroh</td><td>Trocken, vor Mäusen sicher</td></tr>
+          <tr><td>Bohnen und Erbsen</td><td>Eiweiß, Stickstoff für den Boden</td><td>Getrocknet jahrelang</td></tr>
+          <tr><td>Kohl und Rüben</td><td>Vitamine im Winter</td><td>Sauerkraut, Erdmiete</td></tr>
+          <tr><td>Lein, Sonnenblumen</td><td>Öl</td><td>Trockene Samen</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Saatgut:</strong> Nur samenfeste Sorten lassen sich zuverlässig weitervermehren, F1-Hybriden nicht.</li>
+        <li><strong>Fruchtwechsel:</strong> Kartoffeln erst nach etwa vier Jahren wieder auf dieselbe Fläche.</li>
+        <li><strong>Dünger:</strong> Kompost, Mist und Hülsenfrüchte. Frischen Mist nicht an Gemüse geben, das roh gegessen wird.</li>
+        <li><strong>Giftig:</strong> Grüne Kartoffelstellen und Keime wegschneiden, stark grüne Knollen wegwerfen. Gartenbohnen nie roh essen.</li>
+      </ul>
+      <h3>Haltbar machen</h3>
+      <p>Trocknen eignet sich für Obst, Kräuter, Pilze und Hülsenfrüchte.</p>
+      <p><strong>Milchsauer einlegen</strong> braucht nur Gemüse und Salz:</p>
+      <ol>
+        <li>Kohl fein schneiden und mit 20 g Salz je Kilogramm kneten, bis Saft austritt.</li>
+        <li>Fest in ein sauberes Gefäß drücken, alles muss unter der Lake bleiben.</li>
+        <li>Abdecken, sodass Gärgas entweichen kann, und einige Tage bei Zimmertemperatur gären lassen.</li>
+        <li>Kühl stellen und vier bis sechs Wochen reifen lassen. Bei Schimmel oder fauligem Geruch wegwerfen.</li>
+      </ol>
+      <div class="info-warn"><strong>Einkochen</strong> ist bei saurem Obst einfach. Bei Bohnen, anderem Gemüse und Fleisch droht Botulismus, eine lebensgefährliche Vergiftung, die man weder riecht noch schmeckt.</div>
+      <p>Das Bundesinstitut für Risikobewertung rät bei säurearmen Lebensmitteln:</p>
+      <ul>
+        <li>Möglichst unter Druck auf 121 °C erhitzen.</li>
+        <li>Ohne Druckgerät zweimal auf 100 °C erhitzen, mit ein bis zwei Tagen Abstand bei Raumtemperatur.</li>
+        <li>Den Inhalt vor dem Essen zusätzlich auf 100 °C erhitzen.</li>
+        <li>Aufgewölbte Gläser oder Dosen nicht öffnen, sondern vernichten.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ============================ 4 ============================ -->
+  <details class="info-karte" data-bild="seife">
+    <summary>🧼 Seife und Hygiene</summary>
+    <div class="info-inhalt">
+      <p>Saubere Hände und eine Latrine weit weg vom Brunnen retten mehr Leben als fast jede Technik. Seife lässt sich aus Asche, Kalk und Fett herstellen.</p>
+      <div class="info-warn"><strong>Warnung:</strong> Dabei entsteht Kalilauge, die Haut und Augen schwer verätzt. Schutzbrille und Handschuhe tragen, draußen arbeiten, Kinder fernhalten. Kein Aluminium verwenden, sonst entsteht brennbarer Wasserstoff. Spritzer sofort lange mit viel Wasser spülen.</div>
+      <h3>Das Prinzip</h3>
+      <ul>
+        <li>Asche liefert Pottasche (K₂CO₃).</li>
+        <li>Gelöschter Kalk macht daraus starke Lauge: K₂CO₃ + Ca(OH)₂ → 2 KOH + CaCO₃</li>
+        <li>Fett und Lauge reagieren zu Seife und Glycerin.</li>
+      </ul>
+      <h3>Anleitung</h3>
+      <ol>
+        <li><strong>Kalk brennen:</strong> Kalkstein oder Muschelschalen mehrere Stunden bei etwa 900 °C glühen.</li>
+        <li><strong>Kalk löschen:</strong> Den Branntkalk in kleinen Portionen ins Wasser geben, nie umgekehrt. Die Mischung wird sehr heiß und kann spritzen.</li>
+        <li><strong>Asche auslaugen:</strong> Weiße Laubholzasche in ein Holzfass mit Strohfilter füllen und langsam Regenwasser durchlaufen lassen.</li>
+        <li><strong>Lauge schärfen:</strong> Gelöschten Kalk in die warme Aschenlauge rühren, absetzen lassen und die klare Lauge vorsichtig abgießen.</li>
+        <li><strong>Fett reinigen:</strong> Talg oder Schmalz mit Wasser auskochen, abkühlen lassen und die feste Schicht abheben.</li>
+        <li><strong>Sieden:</strong> Lauge nach und nach ins warme Fett rühren und einige Stunden sanft köcheln.</li>
+        <li><strong>Aussalzen:</strong> Kochsalz zugeben. Festere Seife schwimmt auf und lässt sich abschöpfen, formen und trocknen.</li>
+      </ol>
+      <h3>Mengen für 1 kg Fett</h3>
+      <table>
+        <thead><tr><th>Stoff</th><th>Menge</th></tr></thead>
+        <tbody>
+          <tr><td>Kaliumhydroxid (KOH), rein</td><td>etwa 200 g</td></tr>
+          <tr><td>oder dafür Pottasche, rein</td><td>etwa 250 g</td></tr>
+          <tr><td>und gelöschter Kalk</td><td>etwa 130 g</td></tr>
+          <tr><td>Laubholzasche</td><td>grob 2,5 bis 5 kg</td></tr>
+        </tbody>
+      </table>
+      <p>Die Stärke selbst gemachter Lauge schwankt stark. Fertige Seife liegt etwa bei pH 9 bis 10. Liegt sie deutlich darüber, ist vermutlich noch freie Lauge enthalten: nicht auf die Haut geben, sondern mit etwas Fett weiterkochen.</p>
+      <p class="info-tipp">Zum Üben sind gekauftes Natriumhydroxid und ein Seifenrechner zuverlässiger.</p>
+      <h3>Hygieneregeln</h3>
+      <ul>
+        <li>Latrine mindestens 30 m vom Brunnen entfernt und hangabwärts anlegen</li>
+        <li>Hände nach der Toilette und vor dem Essen mit Seife waschen</li>
+        <li>Kranke getrennt versorgen, ihr Geschirr und ihre Wäsche auskochen</li>
+        <li>Abfälle vergraben oder kompostieren, damit keine Ratten kommen</li>
+      </ul>
+      <h3>Durchfall: Flüssigkeit ersetzen</h3>
+      <p>Durchfall tötet vor allem durch Austrocknung. Dagegen hilft eine einfache Trinklösung: 1 Liter sauberes Wasser, 6 gestrichene Teelöffel Zucker, ein halber gestrichener Teelöffel Salz. Genau abmessen und in kleinen Schlucken trinken.</p>
+      <div class="info-merk">Zu viel Zucker verschlimmert den Durchfall, zu viel Salz ist besonders für Kinder gefährlich. Solange es Ärzte und Apotheken gibt, sind fertige Elektrolytpulver besser, und Babys, Blut im Stuhl oder starke Schwäche gehören in ärztliche Hand.</div>
+    </div>
+  </details>
+
+  <!-- ============================ 5 ============================ -->
+  <details class="info-karte" data-bild="amboss">
+    <summary>🔨 Holzkohle und Schmieden</summary>
+    <div class="info-inhalt">
+      <p>Mit Holzkohle und Luftzufuhr wird ein Feuer heiß genug, um Stahl zu formen. Erz verhütten muss lange niemand, denn Schrott gibt es genug.</p>
+      <div class="info-warn"><strong>Warnung:</strong> Holzkohle und Schmiedefeuer erzeugen Kohlenmonoxid. Nur im Freien oder unter einem offenen Dach arbeiten. Verzinkte Teile nicht erhitzen, denn Zinkrauch macht krank. Geschlossene Hohlkörper können im Feuer platzen.</div>
+      <h3>Holzkohle herstellen</h3>
+      <ol>
+        <li>Trockenes Laubholz in gleich große Stücke spalten.</li>
+        <li>In ein Stahlfass mit Deckel und einigen kleinen Löchern im Boden füllen. Es darf nie dicht verschlossen sein, und es dürfen keine Chemikalien darin gewesen sein.</li>
+        <li>Ringsum ein kräftiges Feuer machen. Aus den Löchern treten brennbare Gase aus und verbrennen mit.</li>
+        <li>Wenn nach einigen Stunden kaum noch Gas austritt, die Löcher mit Erde abdichten.</li>
+        <li>Mindestens einen Tag abkühlen lassen. Zu früh geöffnet, entzündet sich die Kohle wieder.</li>
+      </ol>
+      <p>Aus 100 kg trockenem Holz werden grob 20 bis 25 kg Holzkohle.</p>
+      <h3>Eine einfache Schmiede</h3>
+      <ul>
+        <li><strong>Esse:</strong> Mulde aus Lehm oder Schamottsteinen mit einem Stahlrohr für die Luft</li>
+        <li><strong>Gebläse:</strong> Blasebalg, Handkurbel oder Lüfter</li>
+        <li><strong>Amboss:</strong> Stück Eisenbahnschiene oder ein schwerer Stahlblock</li>
+        <li><strong>Werkzeug:</strong> Hammer, lange Zange, Schutzbrille, Lederhandschuhe, Baumwollkleidung</li>
+      </ul>
+      <h3>Glutfarben lesen</h3>
+      <table>
+        <thead><tr><th>Farbe</th><th>Temperatur</th><th>Bedeutung</th></tr></thead>
+        <tbody>
+          <tr><td>Dunkelrot</td><td>etwa 700 °C</td><td>Zu kalt zum Schmieden, Risse drohen</td></tr>
+          <tr><td>Orange</td><td>etwa 950 bis 1.050 °C</td><td>Gut zum Formen</td></tr>
+          <tr><td>Gelb</td><td>etwa 1.150 bis 1.250 °C</td><td>Starke Verformung</td></tr>
+          <tr><td>Weiß mit Funken</td><td>über 1.300 °C</td><td>Stahl verbrennt</td></tr>
+        </tbody>
+      </table>
+      <h3>Eine Klinge härten</h3>
+      <ol>
+        <li>Kohlenstoffreichen Stahl nehmen, zum Beispiel eine alte Blattfeder oder Feile. Baustahl härtet kaum.</li>
+        <li>Gleichmäßig erhitzen, bis ein Magnet nicht mehr haftet (etwa 770 °C), dann noch etwas heißer.</li>
+        <li>In warmem Pflanzenöl abschrecken. Das Öl kann brennen, daher Metallbehälter mit Deckel und niemals mit Wasser löschen.</li>
+        <li>Bei etwa 200 bis 230 °C anlassen, bis blanker Stahl strohgelb wird. Ohne diesen Schritt bricht die Klinge wie Glas.</li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- ============================ 6 ============================ -->
+  <details class="info-karte" data-bild="blitz">
+    <summary>⚡ Strom aus der Autolichtmaschine</summary>
+    <div class="info-inhalt">
+      <p>Eine Autolichtmaschine macht aus Drehung geregelten 14-Volt-Gleichstrom und lädt damit eine 12-Volt-Batterie. Noch einfacher sind geborgene Solarmodule mit Laderegler, solange es sie gibt.</p>
+      <div class="info-warn"><strong>Warnung:</strong> Eine Autobatterie liefert bei Kurzschluss sehr hohe Ströme und kann Brände auslösen. Beim Laden entsteht Wasserstoff, also lüften und Funken fernhalten. Batterie enthält Schwefelsäure: Schutzbrille tragen. Nie an das Hausnetz anschließen.</div>
+      <h3>Was man braucht</h3>
+      <ul>
+        <li>Lichtmaschine mit eingebautem Regler, am besten aus einem älteren Auto; bei neueren steuert oft das Motorsteuergerät mit</li>
+        <li>12-Volt-Batterie, die auch den Strom für die Erregung liefert</li>
+        <li>Sicherung, dicke Kabel, Kontrolllampe (etwa 2 bis 5 Watt)</li>
+        <li>Antrieb mit Riemen: Wasserrad, Windrad oder Fahrrad</li>
+      </ul>
+      <h3>Anschluss</h3>
+      <ol>
+        <li>Gehäuse der Lichtmaschine mit dem Minuspol verbinden.</li>
+        <li>Klemme B+ über eine Sicherung nahe an der Batterie mit dem Pluspol verbinden.</li>
+        <li>Klemme D+ über Kontrolllampe und Schalter mit dem Pluspol verbinden.</li>
+        <li>Antreiben. Erlischt die Lampe, lädt die Maschine.</li>
+        <li>Spannung an der Batterie messen: etwa 13,8 bis 14,4 Volt sind richtig.</li>
+      </ol>
+      <div class="info-merk">Die Batterie nie bei laufender Maschine abklemmen, sonst können Spannungsspitzen den Regler zerstören. Bei Stillstand den Schalter öffnen.</div>
+      <h3>Die Drehzahl ist das Problem</h3>
+      <p>Eine Lichtmaschine lädt erst ab grob 1.000 bis 1.500 Umdrehungen pro Minute und braucht für viel Strom deutlich mehr. Ein Wasserrad schafft vielleicht 10. Deshalb sind mehrere Riemenstufen nötig, und jede kostet Leistung.</p>
+      <h3>Was herauskommt</h3>
+      <p>Bei Wasserkraft gilt ungefähr: Leistung in Watt = 9,81 × Liter pro Sekunde × Fallhöhe in Metern × Wirkungsgrad. Mit Riemen und Lichtmaschine sind etwa 30 % realistisch.</p>
+      <p>Beispiel: 10 Liter pro Sekunde und 3 Meter Fallhöhe ergeben rund 90 Watt, rund um die Uhr also etwa 2 kWh am Tag. Das reicht für LED-Licht, Funkgerät, Handys und einen sparsamen Laptop.</p>
+      <p>Ein Mensch auf dem Fahrrad leistet auf Dauer nur etwa 50 bis 100 Watt an der Kurbel, davon kommt vielleicht die Hälfte an.</p>
+      <p class="info-tipp">Eine Bleibatterie hält länger, wenn sie höchstens zur Hälfte entladen wird, also in Ruhe nicht unter etwa 12,1 Volt.</p>
+    </div>
+  </details>
+
+  <!-- ============================ 7 ============================ -->
+  <details class="info-karte" data-bild="menschen">
+    <summary>👥 Wissen und Gemeinschaft</summary>
+    <div class="info-inhalt">
+      <p>Der heikelste Moment kommt mit der zweiten Generation. Wenn alle nur auf dem Feld arbeiten, lernt niemand mehr Lesen, Chemie oder Medizin.</p>
+      <ul>
+        <li><strong>Schule von Anfang an:</strong> Schon wenige Stunden pro Woche Lesen, Rechnen und Naturkunde halten das Wissen am Leben.</li>
+        <li><strong>Lehrlinge:</strong> Jede wichtige Fähigkeit sollte mindestens zwei Menschen beherrschen.</li>
+        <li><strong>Bücher retten:</strong> Bibliotheken vor Nässe und Feuer schützen, vor allem Medizin, Landwirtschaft, Chemie und Maschinenbau.</li>
+        <li><strong>Aufschreiben:</strong> Ernten, Wetter, Rezepte und Fehler notieren. So muss niemand denselben Fehler zweimal machen.</li>
+        <li><strong>Regeln:</strong> Gemeinsame Vorräte, klare Aufgaben und ein fairer Weg, Streit zu lösen.</li>
+        <li><strong>Handel:</strong> Mit Nachbargruppen tauschen. Keine kleine Gruppe kann alles selbst herstellen.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ============================ 8 ============================ -->
+  <details class="info-karte" data-bild="kreuz">
+    <summary>🩹 Erste Hilfe und Heilpflanzen</summary>
+    <div class="info-inhalt">
+      <p>Blutungen stoppen, Wunden sauber halten und Kranke warm und mit Flüssigkeit versorgen: Das rettet ohne Klinik die meisten Leben. Heilpflanzen lindern leichte Beschwerden, ersetzen aber weder Antibiotika noch Operationen.</p>
+      <div class="info-warn"><strong>Warnung:</strong> Solange es Rettungsdienst gibt, gilt bei Lebensgefahr zuerst der Notruf 112. Dieses Kapitel ersetzt keinen Erste-Hilfe-Kurs.</div>
+      <h3>Starke Blutung</h3>
+      <ol>
+        <li>Sofort mit einem sauberen Tuch oder der Hand fest auf die Wunde drücken. Handschuhe tragen, wenn vorhanden.</li>
+        <li>Verletzten hinlegen, Arm oder Bein hochhalten.</li>
+        <li>Druckverband anlegen: Wundauflage, festes Polster darüber, straff umwickeln. Blutet er durch, einen zweiten darüber.</li>
+        <li>Hört eine lebensbedrohliche Blutung an Arm oder Bein nicht auf, ein Tourniquet anlegen: etwa eine Handbreit oberhalb der Wunde, nicht über einem Gelenk und niemals am Hals. Festziehen, bis die Blutung steht, und die Uhrzeit notieren.</li>
+      </ol>
+      <div class="info-merk">Ein Tourniquet kann das Bein oder den Arm kosten und ist nur das letzte Mittel gegen Verbluten. Nicht wieder öffnen, solange ärztliche Hilfe erreichbar ist.</div>
+      <h3>Bewusstlos</h3>
+      <ul>
+        <li><strong>Atmet normal:</strong> Stabile Seitenlage, warm halten, Atmung immer wieder prüfen.</li>
+        <li><strong>Atmet nicht normal:</strong> Mitte des Brustkorbs 30-mal drücken, 5 bis 6 cm tief, 100 bis 120-mal pro Minute, dann 2-mal beatmen, immer im Wechsel. Wer das Beatmen nicht gelernt hat, drückt durchgehend. Die Tiefe gilt für Erwachsene.</li>
+      </ul>
+      <h3>Wunden sauber halten</h3>
+      <ol>
+        <li>Hände mit Seife waschen.</li>
+        <li>Verschmutzte Wunden mit reichlich Wasser in Trinkwasserqualität ausspülen, im Zweifel abgekocht und abgekühlt.</li>
+        <li>Sauber abdecken. Tücher vorher auskochen und trocknen.</li>
+        <li>Verband alle ein bis zwei Tage wechseln, bei Nässe oder Schmutz sofort.</li>
+      </ol>
+      <p>Tiefe, verschmutzte Wunden und Bisse nicht zunähen, weil sich darunter leicht Eiter sammelt. Tief steckende Gegenstände nicht herausziehen, sondern abpolstern.</p>
+      <div class="info-warn"><strong>Zeichen einer Infektion:</strong> zunehmende Schmerzen, Rötung, Schwellung, Eiter, übler Geruch, Fieber. Breitet sich die Rötung aus oder kommen Schüttelfrost, schneller Atem oder Verwirrtheit dazu, besteht Lebensgefahr. Dann helfen nur Arzt und Antibiotika.</div>
+      <p>Gegen Wundstarrkrampf schützt nur die Impfung. Erwachsene sollten sie alle zehn Jahre auffrischen.</p>
+      <h3>Weitere Notfälle</h3>
+      <table>
+        <thead><tr><th>Notfall</th><th>Tun</th><th>Nicht tun</th></tr></thead>
+        <tbody>
+          <tr><td>Kleine Verbrennung</td><td>Bis zu 10 Minuten mit kühlem Wasser (etwa 20 °C) kühlen, sauber abdecken</td><td>Eis, Mehl, Butter, Blasen öffnen</td></tr>
+          <tr><td>Große Verbrennung</td><td>Sauber abdecken, warm halten, sofort ärztliche Hilfe</td><td>Kühlen, denn es droht Unterkühlung</td></tr>
+          <tr><td>Knochenbruch</td><td>In vorgefundener Stellung schienen und polstern, Finger oder Zehen auf Wärme und Gefühl prüfen</td><td>Selbst einrenken</td></tr>
+          <tr><td>Unterkühlung</td><td>Nasse Kleidung ausziehen, Rumpf langsam wärmen, bei klarem Bewusstsein warm und süß trinken</td><td>Alkohol, Glieder reiben</td></tr>
+          <tr><td>Säure oder Lauge auf Haut oder im Auge</td><td>Sofort lange mit viel Wasser spülen</td><td>Neutralisieren</td></tr>
+          <tr><td>Vergiftung</td><td>Giftnotruf oder 112, Pflanze oder Packung aufheben</td><td>Erbrechen auslösen</td></tr>
+        </tbody>
+      </table>
+      <h3>Bewährte Heilpflanzen</h3>
+      <p>Diese Pflanzen lassen sich im Garten anbauen. Das ist sicherer als wild zu sammeln. Die meisten Anwendungen beruhen auf langer Tradition, nicht auf starken Studien.</p>
+      <table>
+        <thead><tr><th>Pflanze</th><th>Wofür</th><th>Vorsicht</th></tr></thead>
+        <tbody>
+          <tr><td>Kamille</td><td>Tee bei leichten Magenbeschwerden, Spülung bei gereiztem Mund</td><td>Allergie gegen Korbblütler, nicht ins Auge</td></tr>
+          <tr><td>Thymian</td><td>Tee bei Husten mit Schleim</td><td>Allergie gegen Lippenblütler</td></tr>
+          <tr><td>Salbei</td><td>Gurgeln bei Halsschmerzen</td><td>Nicht dauerhaft oder in großer Menge trinken, nicht in Schwangerschaft und Stillzeit</td></tr>
+          <tr><td>Spitzwegerich</td><td>Tee bei Reizhusten</td><td>Nur sicher bestimmte Blätter</td></tr>
+          <tr><td>Ringelblume</td><td>Salbe bei kleinen, oberflächlichen Wunden</td><td>Allergie gegen Korbblütler, nicht auf tiefe Wunden</td></tr>
+          <tr><td>Pfefferminze</td><td>Tee bei Blähungen und leichten Krämpfen</td><td>Kann Sodbrennen verstärken, kein Minzöl für kleine Kinder</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Tee zubereiten:</strong> Etwa 1 bis 2 Teelöffel getrocknete Pflanze mit 150 bis 250 ml kochendem Wasser übergießen, 10 Minuten zugedeckt ziehen lassen, abseihen. Bei Kindern, in der Schwangerschaft und zusammen mit Medikamenten vorher in Apotheke oder Arztpraxis fragen.</p>
+      <p><strong>Trocknen:</strong> Bei trockenem Wetter ernten, luftig und schattig trocknen, dunkel und trocken lagern, mit Name und Datum beschriften. Etwa nach einem Jahr ersetzen.</p>
+      <div class="info-warn"><strong>Giftige Doppelgänger:</strong> Nie essen, was man nicht sicher kennt. Bärlauch wird jedes Jahr mit Maiglöckchen und Herbstzeitlose verwechselt, teils mit tödlichem Ausgang. Der Geruchstest täuscht, sobald Knoblauchgeruch an den Fingern haftet. Fingerhut und Tollkirsche gehören trotz ihrer Wirkstoffe nie in die Hausapotheke.</div>
+      <h3>Hausapotheke für heute</h3>
+      <ul class="info-check">
+        <li>Verbandpäckchen, sterile Kompressen, Mullbinden, Dreiecktücher</li>
+        <li>Tourniquet, dessen Anwendung im Kurs geübt wurde</li>
+        <li>Einmalhandschuhe, Schere, Pinzette, Fieberthermometer</li>
+        <li>Wunddesinfektion, Elektrolytpulver</li>
+        <li>Eigene Dauermedikamente mit Reserve nach Absprache mit der Arztpraxis</li>
+        <li>Tetanusschutz im Impfpass prüfen</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ============================ 9 ============================ -->
+  <details class="info-karte" data-bild="feuer">
+    <summary>🔥 Unterkunft, Heizen und Feuer</summary>
+    <div class="info-inhalt">
+      <p>Im Winter ist ein kleiner, trockener und beheizter Raum wichtiger als ein ganzes Haus. Alle ziehen in ein Zimmer, der Rest bleibt kalt.</p>
+      <div class="info-warn"><strong>Warnung:</strong> Kohlenmonoxid ist unsichtbar, geruchlos und tödlich. Grill, Campingkocher, Feuerschale und Stromgenerator gehören nur ins Freie. Bei Kopfschmerzen, Übelkeit oder Schwindel am Feuer sofort alle nach draußen bringen und den Notruf wählen.</div>
+      <h3>Ein Gebäude auswählen</h3>
+      <ul>
+        <li>Dach dicht, Mauern ohne große Risse, kein Gasgeruch</li>
+        <li>Kamin oder Ofen vorhanden, Wald und Wasser in der Nähe</li>
+        <li>Nicht in einer Senke mit Hochwassergefahr</li>
+        <li>Ältere, massive Häuser mit Ofen eignen sich besser als moderne, die ohne Strom nicht heizen und lüften</li>
+      </ul>
+      <h3>Einen Raum warm halten</h3>
+      <ol>
+        <li>Das kleinste Zimmer mit Ofen wählen, möglichst nach Süden und umgeben von anderen Räumen.</li>
+        <li>Fenster nachts mit Decken oder Matratzen dämmen, Türspalten abdichten.</li>
+        <li>Teppiche und Decken auf den Boden legen und nie direkt auf kaltem Boden schlafen.</li>
+        <li>Zuluft für den Ofen immer frei lassen und mehrmals täglich kurz stoßlüften.</li>
+        <li>Bei Frost die Wasserleitungen in unbeheizten Räumen entleeren.</li>
+      </ol>
+      <p class="info-tipp">Mehrere dünne Kleidungsschichten wärmen besser als eine dicke. Nasse Kleidung sofort wechseln.</p>
+      <h3>Notunterkunft im Freien</h3>
+      <p>Ein kleines Schrägdach aus Ästen, dick mit Laub, Reisig oder einer Plane gedeckt, schützt vor Wind und Regen. Am wichtigsten ist die Isolierung nach unten: mindestens 20 cm trockenes Laub oder Reisig. Nicht unter toten Ästen oder in Senken lagern. Im Laubunterstand kein Feuer machen.</p>
+      <h3>Feuer machen</h3>
+      <p>Feuer braucht Brennstoff, Luft und Hitze. Fast immer scheitert es an feuchtem Holz oder zu dickem Material am Anfang.</p>
+      <ol>
+        <li>Boden im Umkreis von etwa 2 m von Laub befreien, Löschwasser bereitstellen.</li>
+        <li>Zunder auslegen: Birkenrinde, trockenes Gras, Watte oder harzige Späne.</li>
+        <li>Anzündholz darüberstapeln: erst streichholzdünn, dann bleistiftdick.</li>
+        <li>Anzünden und erst dann dickeres Holz nachlegen.</li>
+        <li>Zum Löschen Wasser darübergießen und rühren, bis nichts mehr dampft.</li>
+      </ol>
+      <p>Feuerzeuge und Streichhölzer trocken lagern. Ein Feuerstahl funktioniert auch nass. Niemals Benzin oder Spiritus in ein Feuer gießen.</p>
+      <div class="info-merk">In der heutigen Zeit gelten Waldgesetze und Feuerverbote.</div>
+      <h3>Brennholz</h3>
+      <p>Frisches Holz besteht zu 45 bis 60 % aus Wasser und heizt kaum. Gespalten, luftig und regengeschützt gelagert sinkt der Anteil in ein bis zwei Jahren auf 15 bis 20 %. Deshalb zuerst stehend abgestorbene, trockene Bäume nutzen und sofort Holz für den nächsten Winter schlagen.</p>
+      <table>
+        <thead><tr><th>Holz</th><th>Eigenschaft</th></tr></thead>
+        <tbody>
+          <tr><td>Buche, Eiche, Esche</td><td>Brennt lange, viel Glut</td></tr>
+          <tr><td>Birke</td><td>Brennt leicht an, auch als Zunder nützlich</td></tr>
+          <tr><td>Fichte, Kiefer</td><td>Schnell heiß, gut zum Anzünden, Funkenflug</td></tr>
+          <tr><td>Lackiert, imprägniert, Spanplatte</td><td>Giftiger Rauch, nie verbrennen</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Bedarf für einen Raum:</strong> Bei etwa 2 kW Wärmebedarf, 16 Stunden am Tag und einem Ofen mit 70 % Wirkungsgrad sind es rund 11 kg trockenes Holz täglich. Für 150 Heiztage ergibt das etwa 1,7 Tonnen oder knapp 4 Raummeter Buche.</p>
+      <h3>Ofen sicher betreiben</h3>
+      <ul>
+        <li>Nur mit dichtem Rauchrohr und freiem Kamin heizen. Vor dem Anfeuern prüfen, ob Rauch nach oben abzieht.</li>
+        <li>Holz locker stapeln und von oben anzünden, das raucht weniger.</li>
+        <li>Luftzufuhr nie ganz schließen, solange Glut da ist.</li>
+        <li>Brennbares weit genug entfernt halten, vor dem Ofen Blech oder Stein auslegen.</li>
+        <li>Kamin regelmäßig kehren. Glanzruß kann einen Kaminbrand auslösen. Einen Kaminbrand nie mit Wasser löschen, denn der Dampf kann den Kamin sprengen. Ofentür und Luft schließen und die Feuerwehr rufen.</li>
+        <li>Asche in einem Metalleimer mit Deckel im Freien lagern, sie kann noch nach Tagen glühen. Reine Holzasche wird später für die Seife gebraucht.</li>
+      </ul>
+      <div class="info-merk">Ein selbst gebauter Ofen gehört nur dann in einen Wohnraum, wenn ein Fachmann ihn abgenommen hat. Solange es Schornsteinfeger gibt, ist das Pflicht. Ein Kohlenmonoxid-Melder mit Batterie rettet Leben.</div>
+    </div>
+  </details>
+
+  <!-- ============================ 10 ============================ -->
+  <details class="info-karte" data-bild="streuer">
+    <summary>🧂 Salz, Zucker, Öl und Essig</summary>
+    <div class="info-inhalt">
+      <p>Salz ist von den vieren am wichtigsten und am schwersten selbst herzustellen. Zucker, Öl und Essig liefert der eigene Acker.</p>
+      <h3>Salz</h3>
+      <p>Pro Person reichen etwa 5 kg im Jahr: knapp 2 kg zum Essen, der Rest für Sauerkraut, Fleisch und Seife. Salz verdirbt nicht. Trocken gelagerte Säcke aus Supermarkt, Streusalzlager oder Wasserenthärtung sind daher ein Schatz, wobei nur Speisesalz auf den Teller gehört. Streusalz kann Zusätze enthalten und taugt allenfalls für Seife.</p>
+      <p><strong>Wo es Salz gibt:</strong> Baden-Württemberg hat große Steinsalzlager, unter anderem bei Heilbronn, Schwäbisch Hall und Haigerloch. Solebrunnen wurden dort schon in keltischer Zeit genutzt.</p>
+      <div class="info-warn">Stillgelegte Bergwerke nie betreten: Einsturz, Wasser und schlechte Luft sind tödlich.</div>
+      <p><strong>Salz sieden:</strong></p>
+      <ol>
+        <li>Sole absetzen lassen und durch ein Tuch filtern.</li>
+        <li>In einer flachen, breiten Pfanne aus Edelstahl oder Eisen langsam eindampfen. Kein Aluminium, Kupfer oder verzinktes Blech.</li>
+        <li>Den ersten feinen Schlamm (Gips und Kalk) abschöpfen.</li>
+        <li>Wenn sich Kristalle bilden, das Salz herausschöpfen und abtropfen lassen. Den bitteren Rest nicht ganz eintrocknen.</li>
+        <li>Salz trocknen und luftdicht lagern.</li>
+      </ol>
+      <table>
+        <thead><tr><th>Ausgangsstoff</th><th>Salz je Liter</th><th>Flüssigkeit für 1 kg Salz</th><th>Brennholz für 1 kg Salz</th></tr></thead>
+        <tbody>
+          <tr><td>Meerwasser</td><td>etwa 35 g</td><td>etwa 29 Liter</td><td>etwa 17 kg</td></tr>
+          <tr><td>Gesättigte Sole</td><td>etwa 310 g</td><td>etwa 3 Liter</td><td>etwa 2 kg</td></tr>
+        </tbody>
+      </table>
+      <p>Starke Sole spart also fast das ganze Holz. Schwache Sole zuerst von Sonne und Wind eindicken lassen.</p>
+      <div class="info-merk"><strong>Jod fehlt:</strong> Selbst gewonnenes Salz enthält kaum Jod. Ohne Jod drohen Kropf und bei Kindern schwere Entwicklungsschäden. Jodsalz deshalb für Schwangere, Stillende und Kinder aufheben, dazu Seefisch, Milch und Eier essen. Kein Jod aus der Wundapotheke schlucken.</div>
+      <h3>Zucker und Süßes</h3>
+      <p>Zuckerrüben enthalten 16 bis 20 % Zucker. Weißer Zucker ist aufwendig, Sirup dagegen gelingt in jeder Küche.</p>
+      <ol>
+        <li>Rüben gründlich waschen, schälen und klein schneiden.</li>
+        <li>Knapp mit Wasser bedecken und etwa 1 bis 2 Stunden weich kochen.</li>
+        <li>In einem Tuch kräftig auspressen, Saft nochmals filtern.</li>
+        <li>Saft unter Rühren einkochen, bis er dick vom Löffel läuft. Am Ende die Hitze senken, denn er brennt schnell an.</li>
+        <li>Heiß in saubere Gläser füllen.</li>
+      </ol>
+      <p>Aus 10 kg Rüben werden grob 1,5 bis 2 kg Sirup. Der Pressrest ist gutes Viehfutter. Heißer Sirup klebt auf der Haut und verbrennt sie tief: lange Kleidung tragen, Kinder fernhalten.</p>
+      <p>Honig liefern Bienen, die zugleich Obst und Raps bestäuben. Kinder unter einem Jahr dürfen keinen Honig bekommen, weil er Botulismus auslösen kann.</p>
+      <h3>Öl</h3>
+      <p>Fett ist in Notzeiten oft das Erste, was fehlt. Ein Kilogramm Öl liefert fast 9.000 kcal.</p>
+      <table>
+        <thead><tr><th>Pflanze</th><th>Ausbeute mit Handpresse je 10 kg</th><th>Hinweis</th></tr></thead>
+        <tbody>
+          <tr><td>Sonnenblume</td><td>etwa 2,5 bis 3 Liter</td><td>Einfach anzubauen, Samen vorher schälen</td></tr>
+          <tr><td>Raps</td><td>etwa 3 Liter</td><td>Nur Speisesorten, alte Sorten enthalten viel Erucasäure</td></tr>
+          <tr><td>Walnusskerne</td><td>etwa 4 bis 5 Liter</td><td>Wird schnell ranzig</td></tr>
+          <tr><td>Leinsamen</td><td>etwa 2,5 bis 3 Liter</td><td>Zum Essen frisch, sonst für Holz und Farbe</td></tr>
+        </tbody>
+      </table>
+      <ol>
+        <li>Samen reinigen und gut trocknen. Schimmlige Ware wegwerfen, Schimmelgifte gehen durch Kochen nicht weg.</li>
+        <li>Schälen, grob zerstoßen und leicht erwärmen, höchstens handwarm.</li>
+        <li>In einem festen Tuch langsam pressen, mit Spindelpresse oder Wagenheber in einem stabilen Rahmen. Nicht vor der Presse stehen, sie steht unter hoher Spannung.</li>
+        <li>Einige Tage absetzen lassen, klares Öl abgießen.</li>
+        <li>Dunkel, kühl und randvoll lagern, innerhalb weniger Monate verbrauchen.</li>
+      </ol>
+      <div class="info-warn"><strong>Brandgefahr:</strong> Mit Leinöl getränkte Lappen können sich von selbst entzünden. Ausgebreitet auf nicht brennbarem Boden trocknen, nie zusammengeknüllt liegen lassen. Brennendes Öl niemals mit Wasser löschen, sondern mit einem Deckel ersticken.</div>
+      <h3>Essig</h3>
+      <p>Essig entsteht in zwei Schritten: Hefe macht aus Zucker Alkohol, danach machen Bakterien daraus mit Luft Essigsäure.</p>
+      <ol>
+        <li><strong>Apfelsaft vergären:</strong> Saft in ein sauberes Gefäß füllen, nur mit Gäraufsatz oder lose verschließen. Nach zwei bis vier Wochen steigen keine Blasen mehr auf. Nie dicht verschließen, sonst platzt das Gefäß.</li>
+        <li><strong>Zu Essig werden lassen:</strong> In ein weites Glas- oder Keramikgefäß umfüllen, etwas unpasteurisierten Essig oder Essigmutter zugeben und mit einem Tuch gegen Fliegen abdecken.</li>
+        <li>Bei etwa 20 bis 28 °C vier bis zwölf Wochen stehen lassen, bis der Alkoholgeruch weg ist.</li>
+        <li>Filtern und in volle, geschlossene Flaschen füllen.</li>
+      </ol>
+      <p>Eine glatte, gallertige Haut ist normal. Pelziger, farbiger Schimmel bedeutet: alles wegwerfen. Essig nicht in Kupfer, Zink oder bleihaltiger Keramik aufbewahren.</p>
+      <div class="info-warn"><strong>Vorsicht beim Einlegen:</strong> Üblicher Speiseessig hat 5 bis 6 % Säure, selbst gemachter oft weniger. Ist die Säure zu schwach, droht Botulismus. Selbst gemachten Essig nur mit gemessenem Säuregehalt zum Haltbarmachen verwenden, sonst zum Würzen und Putzen. Das fertige Einmachgut muss auch im Inneren des Gemüses deutlich unter pH 4,6 liegen.</div>
+      <p><strong>Säure messen:</strong> 10 ml Essig mit etwas Wasser und Phenolphthalein versetzen und Natronlauge (1 mol pro Liter) zutropfen, bis die Farbe bleibend rosa wird. Verbrauchte Milliliter mal 0,6 ergibt den Säuregehalt in Gramm je 100 ml. Bei 5 % sind das rund 8,3 ml.</p>
+    </div>
+  </details>
+
+  <!-- ============================ 11 ============================ -->
+  <details class="info-karte" data-bild="fisch">
+    <summary>🐔 Tiere und Fischfang</summary>
+    <div class="info-inhalt">
+      <p>Tiere lohnen sich, wenn sie fressen, was Menschen nicht essen können: Gras, Laub, Insekten und Abfälle. Getreide sättigt mehr Menschen, wenn man es selbst isst.</p>
+      <p>Die beste Reihenfolge für Anfänger ist: erst Hühner, dann Kaninchen, dann Bienen und zuletzt Ziegen.</p>
+      <table>
+        <thead><tr><th>Tier</th><th>Futter</th><th>Platz</th><th>Ertrag im Jahr</th></tr></thead>
+        <tbody>
+          <tr><td>Huhn</td><td>etwa 120 g Körner am Tag, also rund 44 kg im Jahr</td><td>Stall 3 Tiere je m², Auslauf mindestens 10 m² je Tier</td><td>180 bis 220 Eier, mit einfachem Futter weniger</td></tr>
+          <tr><td>Kaninchen (1 Häsin mit Nachwuchs)</td><td>Gras, Heu, Laub, Gemüsereste</td><td>Großer Stall mit Auslauf</td><td>grob 25 kg Fleisch</td></tr>
+          <tr><td>Ziege</td><td>1,5 bis 2,5 kg Trockenfutter am Tag</td><td>grob 1.500 m² Wiese je Tier</td><td>300 bis 500 Liter Milch bei einfacher Haltung</td></tr>
+          <tr><td>Bienenvolk</td><td>Blüten, dazu 15 bis 20 kg Wintervorrat</td><td>Standplatz mit Morgensonne</td><td>20 bis 30 kg Honig</td></tr>
+        </tbody>
+      </table>
+      <p class="hb-klein">Zahlen aus Merkblättern und Fachstellen: Hühnerfutter, Hühnerstall, Eier, Ziegenfutter, Honigertrag. Fleischertrag, Wiesenfläche und Ziegenmilch sind eigene Schätzungen.</p>
+      <h3>Hühner</h3>
+      <ol>
+        <li>Mindestens drei Hennen halten. Für Küken braucht es zusätzlich einen Hahn, für Eier nicht.</li>
+        <li>Der Stall ist trocken, zugfrei und nachts fest verschlossen. Marder kommen durch sehr kleine Öffnungen, Füchse graben sich unter dem Zaun durch.</li>
+        <li>Sitzstangen, dunkle Legenester und ein trockenes Staubbad gegen Milben einrichten.</li>
+        <li>Körner, Grünes, Insekten und zerstoßene Muschel- oder gebackene Eierschalen als Kalkquelle geben. Immer frisches Wasser.</li>
+        <li>Im Winter legen Hennen wenig oder gar nicht. Eier vorher einplanen und lagern.</li>
+      </ol>
+      <p><strong>Nicht verfüttern:</strong> Verschimmeltes, rohe Bohnen, grüne Kartoffeln, Avocado und stark Gesalzenes.</p>
+      <p class="info-tipp">Frischetest für Eier: In kaltem Wasser bleibt ein frisches Ei am Boden liegen, ein altes schwimmt auf. Schwimmende Eier nicht essen. Angeknackste Eier gut durchgaren.</p>
+      <h3>Kaninchen</h3>
+      <p>Kaninchen fressen fast nur Grünzeug und vermehren sich schnell. Die Tragzeit beträgt etwa 31 Tage.</p>
+      <ul>
+        <li>Rammler und Häsinnen getrennt halten, außer zum Decken. Geschwister rechtzeitig trennen.</li>
+        <li>Heu muss immer verfügbar sein, sonst werden Zähne und Verdauung krank.</li>
+        <li>Frisches Gras langsam steigern und nie erhitzt oder nass gelagert füttern.</li>
+        <li>Hitze ist gefährlicher als Kälte: Schatten und Wasser sicherstellen.</li>
+        <li>Giftig sind unter anderem Eibe, Maiglöckchen, Herbstzeitlose und Fingerhut.</li>
+      </ul>
+      <div class="info-merk">Kaninchenfleisch ist sehr mager. Wer fast nur mageres Fleisch isst, wird trotz vollem Magen krank. Deshalb immer mit Fett, Öl oder Kartoffeln und Getreide kombinieren.</div>
+      <h3>Ziegen</h3>
+      <ul>
+        <li>Mindestens zwei Tiere halten, allein leiden sie.</li>
+        <li>Milch gibt es erst, wenn die Ziege Junge bekommen hat, danach zweimal täglich melken.</li>
+        <li>Für den Winter je Ziege rund 400 kg Heu einlagern.</li>
+        <li>Der Zaun muss hoch und stabil sein. Obstbäume schützen, denn Ziegen schälen die Rinde.</li>
+        <li>Klauen mindestens zweimal im Jahr kontrollieren und bei Bedarf schneiden.</li>
+        <li>Eibe, Rhododendron, Kirschlorbeer und Buchsbaum sind für Ziegen giftig.</li>
+      </ul>
+      <h3>Bienen</h3>
+      <p>Bienen liefern Honig und Wachs. Noch wertvoller ist, dass sie Obst, Raps und Gemüse bestäuben.</p>
+      <ul>
+        <li>Mit zwei Völkern anfangen, dann lässt sich eines mit dem anderen retten.</li>
+        <li>Nie den ganzen Honig ernten. Ein Volk braucht 15 bis 20 kg Futter für den Winter.</li>
+        <li>Die Varroamilbe tötet viele unbehandelte Völker. Üblich sind Ameisen- und Oxalsäure, beide ätzend: nur mit Schulung, Schutzbrille und Säurehandschuhen.</li>
+        <li>Wer nach einem Stich Atemnot, Schwindel oder Ausschlag am ganzen Körper bekommt, ist in Lebensgefahr: sofort 112.</li>
+      </ul>
+      <h3>Fische fangen</h3>
+      <p>Fisch liefert Eiweiß, Fett und etwas Jod ohne eigenes Futter.</p>
+      <ul>
+        <li><strong>Angel:</strong> Haken, Schnur und Köder wie Würmer, Maden oder Teig. Morgens und abends beißen Fische am besten.</li>
+        <li><strong>Grundschnur und Reuse:</strong> Sie fischen allein, müssen aber mindestens täglich kontrolliert werden.</li>
+        <li><strong>Teich:</strong> Ein Karpfenteich bringt ohne viel Zufutter grob 50 g Fisch je Quadratmeter und Jahr.</li>
+        <li>Nur so viel entnehmen, dass genug Fische zum Laichen übrig bleiben.</li>
+      </ul>
+      <div class="info-warn">Fische aus Gewässern unterhalb von Fabriken, Tanklagern oder nach frischem Fallout meiden. Tote oder träge treibende Fische nie essen. Süßwasserfisch immer durchgaren, weil er Bandwürmer übertragen kann. Aalblut ist roh giftig.</div>
+      <h3>Schlachten und Hygiene</h3>
+      <p>Schlachten muss man bei einem Metzger oder erfahrenen Halter lernen. Das Tier muss vorher sicher betäubt sein und darf nicht leiden.</p>
+      <ol>
+        <li>Nur gesunde Tiere schlachten. Magen und Darm nicht verletzen, sonst gelangen Keime ans Fleisch.</li>
+        <li>Leber und andere Organe ansehen. Bei Knoten, Eiter, Würmern oder auffälligem Geruch das ganze Tier nicht essen.</li>
+        <li>Fleisch schnell kühlen und bald verbrauchen, räuchern, pökeln oder trocknen. Kaninchen und Geflügel am besten am selben Tag kochen.</li>
+        <li>Fleisch im Kern mindestens 2 Minuten auf 70 °C erhitzen. Bei Schwein und Wildschwein drohen sonst auch Trichinen.</li>
+        <li>Rohmilch immer abkochen, auch für Käse. Kinder, Schwangere, Alte und Kranke sind besonders gefährdet.</li>
+        <li>Hände, Messer und Bretter danach mit heißem Wasser und Seife waschen.</li>
+      </ol>
+      <div class="info-warn">Sterben mehrere Tiere plötzlich, nichts davon essen und Abstand halten. Manche Tierseuchen gehen auf Menschen über. Kadaver mit Handschuhen tief vergraben, weit weg vom Brunnen.</div>
+      <h3>Was heute gilt</h3>
+      <ul>
+        <li>Hühner müssen ab dem ersten Tier beim Veterinäramt und bei der Tierseuchenkasse gemeldet werden. Auch Ziegen und Bienen sind meldepflichtig.</li>
+        <li>Zum Angeln braucht man in der Regel Fischereischein und Erlaubnis für das Gewässer. Reusen und Netze sind meist verboten.</li>
+        <li>Jagd und Fallen sind ohne Jagdschein strafbar.</li>
+        <li>Schlachten ohne Sachkunde und Betäubung ist verboten. Für Ziegen und Schweine gilt zusätzlich die Pflicht zur amtlichen Untersuchung.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ============================ 12 ============================ -->
+  <details class="info-karte" data-bild="giesskanne">
+    <summary>🌱 Das Gartenjahr</summary>
+    <div class="info-inhalt">
+      <p>Wer im Winter essen will, muss im März anfangen. Dieser Plan gilt für das Gebiet um Pforzheim in etwa 250 bis 400 m Höhe. In höheren Lagen des Nordschwarzwalds alles rund zwei Wochen später beginnen.</p>
+      <div class="info-merk"><strong>Die wichtigste Regel:</strong> Tomaten, Bohnen, Kürbis, Gurken und Mais erst nach den Eisheiligen Mitte Mai ins Freie. Bei angesagtem Frost Pflanzen mit Vlies, Stroh oder Eimern abdecken.</div>
+      <h3>Monat für Monat</h3>
+      <table>
+        <thead><tr><th>Monat</th><th>Säen und pflanzen</th><th>Ernten</th><th>Sonst zu tun</th></tr></thead>
+        <tbody>
+          <tr><td>Januar</td><td>Nichts</td><td>Grünkohl, Lauch, Feldsalat</td><td>Saatgut prüfen, Beete planen, Werkzeug schärfen</td></tr>
+          <tr><td>Februar</td><td>Paprika im Haus vorziehen, Ende des Monats Dicke Bohnen</td><td>Grünkohl, Lauch, Pastinaken</td><td>Obstbäume bei frostfreiem Wetter schneiden, Hecken bis Monatsende</td></tr>
+          <tr><td>März</td><td>Tomaten und Kohl vorziehen; ins Beet: Möhren, Pastinaken, Spinat, Zwiebeln, Radieschen</td><td>Feldsalat, letzter Lauch</td><td>Kompost ausbringen, Kartoffeln vorkeimen</td></tr>
+          <tr><td>April</td><td>Kartoffeln, Erbsen, Mangold, Salat, Rote Bete</td><td>Spinat, Radieschen</td><td>Frühe Saaten nachts schützen</td></tr>
+          <tr><td>Mai</td><td>Nach den Eisheiligen: Bohnen, Mais, Kürbis, Zucchini, Gurken, Tomaten; Kohl auspflanzen</td><td>Salat, Spinat, Radieschen</td><td>Kartoffeln anhäufeln, Unkraut klein halten</td></tr>
+          <tr><td>Juni</td><td>Steckrüben, Grünkohl, Möhren für den Winter, zweite Bohnensaat</td><td>Erbsen, Salat, Erdbeeren</td><td>Mulchen, Schnecken absammeln</td></tr>
+          <tr><td>Juli</td><td>Lauch und Grünkohl auspflanzen, Chinakohl</td><td>Frühkartoffeln, Bohnen, Möhren, Beeren</td><td>Morgens kräftig gießen, Kräuter trocknen</td></tr>
+          <tr><td>August</td><td>Feldsalat, Spinat, Winterzwiebeln</td><td>Tomaten, Gurken, Zwiebeln, Getreide</td><td>Einkochen, Trocknen, Saatgut sammeln</td></tr>
+          <tr><td>September</td><td>Feldsalat, Spinat bis Monatsmitte</td><td>Lagerkartoffeln, Kürbis, Äpfel, Mais</td><td>Lager säubern und lüften, Apfelsaft pressen</td></tr>
+          <tr><td>Oktober</td><td>Knoblauch, Wintergetreide</td><td>Möhren, Rote Bete, Kohl, Walnüsse</td><td>Sauerkraut ansetzen, Erdmiete anlegen</td></tr>
+          <tr><td>November</td><td>Obstbäume und Beerensträucher</td><td>Grünkohl, Rosenkohl, Lauch</td><td>Beete mit Laub abdecken, Wasserleitungen leeren</td></tr>
+          <tr><td>Dezember</td><td>Nichts</td><td>Grünkohl, Rosenkohl, Pastinaken</td><td>Vorräte wöchentlich auf Faules prüfen</td></tr>
+        </tbody>
+      </table>
+      <p class="hb-klein">Die Termine folgen gängigen Richtwerten, etwa der Tabelle des Bundeszentrums für Ernährung und dem Merkblatt der bayerischen Landesanstalt für Gartenbau. Das Wetter im jeweiligen Jahr zählt mehr als das Datum.</p>
+      <h3>Die Natur als Kalender</h3>
+      <p>Ohne Kalender und Wetterbericht helfen Zeigerpflanzen:</p>
+      <ul>
+        <li><strong>Haselblüte:</strong> Der Vorfrühling beginnt, Beete vorbereiten.</li>
+        <li><strong>Forsythienblüte:</strong> Zeit für Möhren, Zwiebeln und Spinat.</li>
+        <li><strong>Apfelblüte:</strong> Kartoffeln sollten spätestens jetzt in der Erde sein.</li>
+        <li><strong>Holunderblüte:</strong> Der Frühsommer ist da, Bohnen und Kürbis wachsen sicher.</li>
+        <li><strong>Reife Holunderbeeren:</strong> Der Herbst beginnt, letzte Aussaat von Feldsalat.</li>
+      </ul>
+      <h3>Vier Beete im Wechsel</h3>
+      <p>Jede Gruppe wandert jedes Jahr ein Beet weiter. So kehrt sie erst nach vier Jahren zurück, und Krankheiten im Boden sterben ab.</p>
+      <table>
+        <thead><tr><th>Beet</th><th>1. Jahr</th><th>2. Jahr</th><th>3. Jahr</th><th>4. Jahr</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>Kartoffeln, Kürbis</td><td>Kohl, Lauch</td><td>Möhren, Zwiebeln, Rote Bete</td><td>Bohnen, Erbsen</td></tr>
+          <tr><td>B</td><td>Kohl, Lauch</td><td>Möhren, Zwiebeln, Rote Bete</td><td>Bohnen, Erbsen</td><td>Kartoffeln, Kürbis</td></tr>
+          <tr><td>C</td><td>Möhren, Zwiebeln, Rote Bete</td><td>Bohnen, Erbsen</td><td>Kartoffeln, Kürbis</td><td>Kohl, Lauch</td></tr>
+          <tr><td>D</td><td>Bohnen, Erbsen</td><td>Kartoffeln, Kürbis</td><td>Kohl, Lauch</td><td>Möhren, Zwiebeln, Rote Bete</td></tr>
+        </tbody>
+      </table>
+      <p>Kompost und reifen Mist bekommen vor allem Kartoffeln, Kürbis und Kohl. Bohnen und Erbsen brauchen keinen zusätzlichen Stickstoff. Tomaten gehören zur Kartoffelfamilie und sollten nicht direkt neben oder nach Kartoffeln stehen.</p>
+      <h3>Zum Üben: vier Beete mit je 5 m²</h3>
+      <p>Schon 20 m² reichen, um alles einmal durchzuspielen. Bei ordentlicher Pflege sind grob 40 bis 60 kg Gemüse im Jahr möglich. Das ersetzt keinen Supermarkt, bringt aber die Erfahrung, die sich nicht aus Büchern lernen lässt.</p>
+      <ul>
+        <li><strong>Kartoffeln:</strong> 60 cm Reihenabstand, 30 cm in der Reihe</li>
+        <li><strong>Möhren:</strong> 25 cm Reihenabstand, auf 2 bis 4 cm vereinzeln</li>
+        <li><strong>Buschbohnen:</strong> 40 cm Reihenabstand, alle 8 cm ein Korn</li>
+        <li><strong>Kopfkohl:</strong> 50 × 50 cm</li>
+      </ul>
+      <p class="info-tipp">Die Beete lassen sich im Garten-Modul anlegen – der Anbaurechner und der Beet-Steckbrief helfen beim Planen.</p>
+      <h3>Einlagern</h3>
+      <table>
+        <thead><tr><th>Gemüse</th><th>Lagerung</th><th>Hält etwa</th></tr></thead>
+        <tbody>
+          <tr><td>Kartoffeln</td><td>Dunkel, luftig, 4 bis 8 °C</td><td>Bis April</td></tr>
+          <tr><td>Möhren, Rote Bete</td><td>Ungewaschen in feuchtem Sand, 0 bis 4 °C</td><td>4 bis 6 Monate</td></tr>
+          <tr><td>Weiß- und Rotkohl</td><td>Kühl und feucht, einzeln auf Regalen</td><td>3 bis 5 Monate</td></tr>
+          <tr><td>Zwiebeln, Knoblauch</td><td>Trocken und luftig, als Zopf aufgehängt</td><td>6 Monate</td></tr>
+          <tr><td>Kürbis</td><td>Trocken, 10 bis 15 °C, mit Stiel</td><td>3 bis 6 Monate</td></tr>
+          <tr><td>Äpfel (Lagersorten)</td><td>Kühl, einzeln nebeneinander</td><td>Bis März</td></tr>
+          <tr><td>Trockenbohnen, Getreide</td><td>Knochentrocken in Blech oder Glas</td><td>1 bis 2 Jahre und länger</td></tr>
+        </tbody>
+      </table>
+      <p>Äpfel nie neben Kartoffeln lagern, denn ihr Reifegas lässt die Knollen keimen. Nur unbeschädigte Ware einlagern. Eine faule Knolle steckt die anderen an.</p>
+      <p><strong>Erdmiete:</strong> Eine etwa 40 cm tiefe Grube an einer trockenen Stelle ausheben und zum Schutz vor Mäusen mit engem Draht auskleiden. Gemüse schichtweise mit Sand oder Stroh einlegen, dick mit Stroh abdecken und Erde darüberhäufen. Ein Strohbüschel nach oben hinausragen lassen, damit Feuchtigkeit entweicht.</p>
+      <h3>Eigenes Saatgut</h3>
+      <ul>
+        <li><strong>Einfach:</strong> Bohnen, Erbsen, Tomaten und Salat. Sie bestäuben sich meist selbst.</li>
+        <li><strong>Zweijährig:</strong> Möhren, Kohl, Zwiebeln und Rote Bete blühen erst im zweiten Jahr. Die schönsten Exemplare überwintern und wieder auspflanzen.</li>
+        <li><strong>Vorsicht bei Kürbis und Zucchini:</strong> Sie kreuzen sich mit Zierkürbissen und werden dann giftig. Schmeckt eine Frucht bitter, sofort ausspucken und wegwerfen. Kochen hilft nicht.</li>
+        <li>Samen gut trocknen, beschriften und kühl, trocken und dunkel lagern. Immer Reserve für ein zweites Jahr behalten.</li>
+      </ul>
+      <div class="info-merk"><strong>Heute beachten:</strong> Hecken und Sträucher dürfen vom 1. März bis 30. September nicht stark zurückgeschnitten werden.</div>
+    </div>
+  </details>
+
+  <!-- ============================ 13 ============================ -->
+  <details class="info-karte" data-bild="ziegel">
+    <summary>🧱 Bauen mit Lehm, Ziegel und Kalk</summary>
+    <div class="info-inhalt">
+      <p>Reparieren geht vor Neubauen. Ein vorhandenes Haus mit dichtem Dach zu erhalten kostet einen Bruchteil der Arbeit eines neuen. Erst wenn Dachziegel, Steine und Balken aus Ruinen knapp werden, lohnt sich die eigene Herstellung.</p>
+      <div class="info-warn"><strong>Warnung:</strong> Einstürzende Mauern und Stürze vom Dach sind auf dem Bau die größte Gefahr. Nie allein arbeiten, Helm und feste Schuhe tragen. Tragende Wände, Balken oder Stützen nie entfernen, ohne die Last vorher abzufangen.</div>
+      <h3>Material aus alten Gebäuden</h3>
+      <ul>
+        <li><strong>Ziegel:</strong> Alte Ziegel mit Kalkmörtel lassen sich sauber klopfen und wiederverwenden. Zementmörtel sitzt meist zu fest.</li>
+        <li><strong>Balken:</strong> Mit einem Messer einstechen. Gutes Holz ist hart und klingt beim Klopfen hell. Weiches, bröseliges Holz ist verfault.</li>
+        <li><strong>Nägel und Schrauben:</strong> Gerade klopfen und aufheben.</li>
+        <li><strong>Alte Farben und Bahnschwellen:</strong> Sie können Blei oder Teeröl enthalten. Nicht schleifen, nicht verbrennen, nicht im Wohnraum nutzen.</li>
+      </ul>
+      <div class="info-warn"><strong>Asbest:</strong> Gebäude von vor Oktober 1993 können ihn enthalten, zum Beispiel in grauen Wellplatten, Putz, Bodenbelägen und Fliesenkleber. Diese Teile nicht bohren, sägen, brechen oder bürsten. Solange sie heil sind und in Ruhe gelassen werden, ist die Gefahr gering. Müssen sie weg, dann nass, am Stück und mit FFP3-Maske.</div>
+      <h3>Lehm</h3>
+      <p>Lehm liegt fast überall unter dem Mutterboden. Er braucht kein Feuer und lässt sich mit Wasser immer wieder neu formen. Deshalb verträgt er aber auch keine dauerhafte Nässe.</p>
+      <p><strong>Lehm prüfen:</strong></p>
+      <ol>
+        <li><strong>Kugelprobe:</strong> Feuchten Lehm zu einer faustgroßen Kugel formen und aus etwa 1,5 m fallen lassen. Zerfällt sie, ist zu wenig Ton enthalten. Wird sie nur platt ohne Risse, ist er sehr fett.</li>
+        <li><strong>Glasprobe:</strong> Lehm mit Wasser im Glas schütteln und absetzen lassen. Unten liegt der Sand, darüber der Schluff, oben der Ton.</li>
+        <li><strong>Trockenprobe:</strong> Einen kleinen Probestein trocknen. Starke Risse bedeuten: mehr Sand oder Stroh zugeben. Bröselt er, fehlt Ton.</li>
+      </ol>
+      <p><strong>Lehmsteine herstellen:</strong></p>
+      <ol>
+        <li>Lehm ohne Humus und Wurzeln über Nacht einweichen.</li>
+        <li>Je nach Probe Sand und gehäckseltes Stroh zugeben und mit den Füßen durchkneten.</li>
+        <li>In eine nasse oder mit Sand bestreute Holzform drücken, abstreichen und sofort herauslösen.</li>
+        <li>Langsam im Schatten trocknen, nach einigen Tagen auf die Kante stellen. Je nach Wetter dauert das Tage bis Wochen.</li>
+        <li>Mit Lehmmörtel vermauern.</li>
+      </ol>
+      <p class="info-tipp">Die Grundregel für Lehmhäuser lautet: gute Stiefel und ein guter Hut. Das heißt, ein Sockel aus Stein oder Ziegel mindestens 30 cm über dem Boden und ein weit überstehendes Dach. Außen schützt ein Kalkputz.</p>
+      <h3>Kalk</h3>
+      <p>Kalk ist das wichtigste Bindemittel: für Mörtel, Putz, weiße Farbe und für die Seife aus Kapitel IV.</p>
+      <div class="info-warn"><strong>Warnung:</strong> Branntkalk und gelöschter Kalk verätzen Haut und Lunge und können blind machen. Dicht schließende Schutzbrille, Handschuhe und Staubmaske tragen. Bei Kalk im Auge sofort mindestens 15 Minuten mit viel Wasser spülen und ärztliche Hilfe holen. Am Brennofen entstehen Kohlenmonoxid und Kohlendioxid: nie hineinbeugen und nie daneben schlafen.</div>
+      <ol>
+        <li><strong>Brennen:</strong> Faustgroße Kalksteine bei 800 bis 1.000 °C mehrere Stunden bis Tage glühen. Der Stein muss durchgehend hell glühen und danach deutlich leichter sein.</li>
+        <li><strong>Löschen:</strong> Branntkalk in kleinen Portionen ins Wasser geben und rühren. Es kocht und spritzt.</li>
+        <li><strong>Einsumpfen:</strong> Den Kalkbrei unter Wasser in einer abgedeckten Grube lagern, mindestens einige Wochen. Je länger, desto besser. Grube gegen Hineinfallen sichern.</li>
+        <li><strong>Verarbeiten:</strong> Mit Sand mischen. Der Mörtel härtet, indem er über Wochen und Monate Kohlendioxid aus der Luft aufnimmt.</li>
+      </ol>
+      <p>Aus 100 kg reinem Kalkstein werden 56 kg Branntkalk und daraus 74 kg gelöschter Kalk (trocken gerechnet).</p>
+      <table>
+        <thead><tr><th>Zweck</th><th>Mischung nach Volumen</th></tr></thead>
+        <tbody>
+          <tr><td>Mauermörtel</td><td>1 Teil Kalkbrei, 3 Teile Sand</td></tr>
+          <tr><td>Putz</td><td>1 Teil Kalkbrei, 2,5 bis 3,5 Teile Sand</td></tr>
+          <tr><td>Mörtel für feuchte Stellen</td><td>1 Teil Kalkbrei, 2 Teile Sand, 1 Teil Ziegelmehl</td></tr>
+          <tr><td>Weiße Wandfarbe</td><td>1 Teil Kalkbrei, etwa 3 bis 5 Teile Wasser, dünn in mehreren Schichten</td></tr>
+        </tbody>
+      </table>
+      <p>Reiner Kalkmörtel braucht Luft. Unter Wasser oder tief im Fundament härtet er nicht. Dort hilft fein gemahlener, gebrannter Ziegel, wie ihn schon die Römer verwendeten. Mörtel die ersten Tage feucht halten und vor Frost schützen.</p>
+      <h3>Ziegel brennen</h3>
+      <p>Ziegel sind gebrannter Ton. Sie vertragen Regen und Hitze, kosten aber viel Holz und Erfahrung.</p>
+      <ol>
+        <li>Lehm mit gutem Tonanteil kneten, Steine und Kalkstückchen aussortieren. Kalk im Ziegel quillt später und sprengt ihn.</li>
+        <li>Etwa 8 bis 10 % größer formen als gewünscht, denn sie schrumpfen.</li>
+        <li>Mehrere Wochen vollständig trocknen. Feuchte Rohlinge platzen im Feuer.</li>
+        <li>Mit Abstand zu einem Stapel aufschichten, dabei unten Feuergänge frei lassen. Außen mit Lehm verschmieren.</li>
+        <li>Einen Tag lang nur schwach heizen, dann über ein bis zwei Tage auf rund 900 °C oder mehr steigern.</li>
+        <li>Mehrere Tage langsam abkühlen lassen. Zu frühes Öffnen lässt die Steine reißen.</li>
+      </ol>
+      <p>Gut gebrannte Ziegel klingen beim Anschlagen hell. Dumpf klingende taugen nur für Innenwände. Fehlbrände zu Ziegelmehl mahlen. Für einen Quadratmeter einer 24 cm dicken Wand braucht man rund 100 Ziegel im heutigen Normalformat.</p>
+      <h3>Mauern</h3>
+      <ol>
+        <li>Fundament frostfrei gründen, in Deutschland etwa 80 cm tief, auf festem Boden.</li>
+        <li>Eine Sperrschicht gegen aufsteigende Feuchtigkeit einlegen, zum Beispiel Dachpappe, Schiefer oder Kunststofffolie.</li>
+        <li>Ecken zuerst hochmauern, dazwischen eine Schnur spannen.</li>
+        <li>Fugen jeder Reihe versetzen, mindestens um ein Viertel der Steinlänge.</li>
+        <li>Jede Reihe mit Wasserwaage und Lot prüfen. Ein Lot ist nur ein Gewicht an einer Schnur.</li>
+        <li>Über Tür und Fenster einen Balken, Stahlträger oder gemauerten Bogen setzen.</li>
+      </ol>
+      <p class="info-tipp">Rechter Winkel ohne Werkzeug: Eine Schnur mit 12 gleichen Abständen zum Dreieck mit den Seiten 3, 4 und 5 spannen. Die Ecke zwischen 3 und 4 ist genau 90 Grad.</p>
+      <h3>Dach</h3>
+      <p>Das Dach entscheidet, ob ein Haus überlebt. Schon wenige fehlende Ziegel können es in einigen Jahren zerstören.</p>
+      <ul>
+        <li>Fehlende Ziegel sofort ersetzen, notfalls mit Blech oder Plane. Reserveziegel von Ruinen sammeln.</li>
+        <li>Dachrinnen freihalten und Regenwasser vom Haus wegleiten.</li>
+        <li>Ein Strohdach braucht mindestens 45 Grad Neigung und brennt leicht. Der Kamin muss deutlich darüber hinausragen.</li>
+        <li>Auf dem Dach immer mit Seil sichern, nie bei Nässe, Wind oder Frost.</li>
+      </ul>
+      <div class="info-merk"><strong>Heute beachten:</strong> Bauen, Abreißen und Feuer im Freien brauchen oft eine Genehmigung. Zum Üben eignen sich ein kleiner Lehmofen im Garten, eine Handvoll Lehmsteine und gekaufter Sumpfkalk.</div>
+    </div>
+  </details>
+
+  <!-- ============================ 14 ============================ -->
+  <details class="info-karte" data-bild="garnrolle">
+    <summary>🧵 Kleidung und Leder</summary>
+    <div class="info-inhalt">
+      <p>Kleidung ist jahrelang reichlich vorhanden, wenn man sie pflegt und flickt. Knapp werden zuerst feste Schuhe, warme Winterjacken, Nadeln und Garn. Eigene Stoffe braucht erst die nächste Generation, das Wissen dazu aber schon die erste.</p>
+      <h3>Zuerst sammeln und erhalten</h3>
+      <ul>
+        <li><strong>Mitnehmen:</strong> Schuhe in allen Größen, Kinderkleidung, Wolle, Decken, Leder, Nähnadeln, Garn, Scheren, mechanische Nähmaschinen</li>
+        <li><strong>Lagern:</strong> sauber, trocken und dunkel. Motten mögen getragene Wolle, deshalb vorher waschen und regelmäßig auslüften.</li>
+        <li><strong>Pflegen:</strong> Löcher sofort stopfen, solange sie klein sind. Leder reinigen und dünn einfetten, nie am Ofen trocknen.</li>
+        <li><strong>Weiterverwenden:</strong> Alte Pullover aufribbeln und neu stricken, Hosen zu Kinderkleidung, Reste zu Decken und Verbänden</li>
+      </ul>
+      <p>Drei Handgriffe genügen für den Anfang: Knöpfe annähen, eine Naht mit Rückstich schließen und einen Flicken aufsetzen. Beim Rückstich sticht die Nadel jedes Mal ein Stück zurück, das hält fast wie eine Maschinennaht.</p>
+      <p class="info-tipp">Mehr dazu steht in Band 5, dem Handarbeits-Handbuch.</p>
+      <h3>Warm bleiben</h3>
+      <p>Wärme entsteht durch eingeschlossene Luft. Mehrere Schichten sind besser als eine dicke:</p>
+      <ol>
+        <li><strong>Innen:</strong> Wolle oder Kunstfaser, die Schweiß abführt. Baumwolle bleibt nass und kühlt.</li>
+        <li><strong>Mitte:</strong> Wolle, Fleece oder Daunen zum Wärmen.</li>
+        <li><strong>Außen:</strong> Dicht gewebter Stoff oder Leder gegen Wind und Regen.</li>
+      </ol>
+      <p>Mütze, Handschuhe und trockene Socken nicht vergessen. Wolle wärmt auch feucht noch etwas.</p>
+      <h3>Wolle</h3>
+      <p>Ein gewöhnliches Schaf liefert im Jahr etwa 3 kg Wolle oder mehr. Nach dem Waschen bleibt oft nur gut die Hälfte übrig. Das reicht für etwa vier Pullover.</p>
+      <ol>
+        <li><strong>Scheren:</strong> Einmal im Jahr im Frühling, wenn es nicht mehr friert. Vorher bei einem Schäfer lernen, Schnittwunden entzünden sich leicht.</li>
+        <li><strong>Sortieren:</strong> Verschmutzte Bauch- und Beinwolle für Dämmung oder Mulch verwenden.</li>
+        <li><strong>Waschen:</strong> In lauwarmem Wasser mit etwas Seife einweichen, nicht reiben. Hitze, Reibung und plötzliche Temperaturwechsel lassen Wolle verfilzen.</li>
+        <li><strong>Kardieren:</strong> Trockene Wolle zwischen zwei Bürsten mit Drahthäkchen auflockern, bis die Fasern gleichmäßig liegen.</li>
+        <li><strong>Spinnen:</strong> Fasern langsam ausziehen und mit einer Handspindel verdrehen. Eine Spindel ist nur ein Stab mit einem Schwunggewicht am unteren Ende.</li>
+        <li><strong>Zwirnen:</strong> Zwei Fäden in Gegenrichtung zusammendrehen. Das macht das Garn fest und gleichmäßig.</li>
+        <li><strong>Stricken</strong> für Pullover, Socken und Mützen, <strong>Weben</strong> für Decken und Stoffe.</li>
+      </ol>
+      <p><strong>Filz</strong> ist die schnellste Lösung ganz ohne Garn: Wolllagen kreuzweise auslegen, mit heißem Seifenwasser benetzen und lange drücken und rollen. Daraus werden Einlegesohlen, Hüte, Hausschuhe und Dämmung.</p>
+      <h3>Leinen aus Flachs</h3>
+      <p>Flachs wächst gut im kühlen, feuchten Klima und war früher auch im Nordschwarzwald verbreitet. Er liefert Fasern, essbare Samen und Leinöl. Für ein Hemd braucht man grob geschätzt 5 bis 8 m².</p>
+      <ol>
+        <li><strong>Säen:</strong> Ab April sehr dicht, damit lange, unverzweigte Stiele wachsen.</li>
+        <li><strong>Raufen:</strong> Nach rund 100 Tagen, wenn die Stiele unten gelb werden, mit der Wurzel ausreißen und trocknen.</li>
+        <li><strong>Riffeln:</strong> Samenkapseln durch einen groben Kamm abstreifen.</li>
+        <li><strong>Rotten:</strong> Stiele mehrere Wochen auf der Wiese im Tau liegen lassen und wenden. Fertig sind sie, wenn sich die Fasern leicht vom Holzkern lösen. Zu langes Rotten macht sie brüchig.</li>
+        <li><strong>Brechen:</strong> Trockene Stiele knicken, bis der Holzkern zerbröselt.</li>
+        <li><strong>Schwingen:</strong> Holzreste mit einem stumpfen Holzmesser abstreifen.</li>
+        <li><strong>Hecheln:</strong> Durch immer feinere Nagelkämme ziehen, bis lange, glänzende Fasern bleiben. Die kurzen Reste ergeben Seile, Säcke und Zunder.</li>
+        <li><strong>Spinnen:</strong> Mit leicht feuchten Fingern, dann wird der Faden glatt.</li>
+      </ol>
+      <div class="info-warn">Flachsstaub reizt die Lunge und brennt sehr leicht. Draußen oder mit Maske arbeiten, fern von offenem Feuer. Flachs nicht in Bächen oder Teichen rotten, denn das tötet Fische.</div>
+      <p>Brennnesseln liefern ähnliche Fasern, aber weniger davon.</p>
+      <h3>Ein einfacher Webrahmen</h3>
+      <ol>
+        <li>Aus vier Latten einen stabilen Rahmen bauen und oben und unten im Abstand von etwa 5 mm Nägel einschlagen.</li>
+        <li>Festes Garn längs darüber spannen. Das ist die Kette.</li>
+        <li>Ein weiteres Garn abwechselnd über und unter den Kettfäden durchführen. In der nächsten Reihe versetzt.</li>
+        <li>Jede Reihe mit einem Kamm fest anschlagen.</li>
+      </ol>
+      <p>So entstehen Decken, Gürtel und Taschen. Für Kleidungsstoffe lohnt sich später ein richtiger Webstuhl. In Heimatmuseen stehen oft noch funktionierende.</p>
+      <h3>Leder gerben</h3>
+      <p>Rohe Haut fault oder wird steif wie Holz. Gerben verbindet Gerbstoffe oder Fette mit der Haut und macht sie dauerhaft.</p>
+      <div class="info-warn"><strong>Warnung:</strong> Rohe Häute können Krankheiten übertragen. Nur Häute gesunder, frisch geschlachteter Tiere verwenden, Handschuhe tragen und Wunden abdecken. Kalkbrühe ist stark ätzend: Schutzbrille und lange Gummihandschuhe tragen. Abwasser weit weg von Brunnen und Bächen halten.</div>
+      <p><strong>Pflanzliche Gerbung für Schuhe und Gürtel:</strong></p>
+      <ol>
+        <li>Haut sofort nach dem Schlachten kühlen oder dick mit Salz einreiben.</li>
+        <li>Fleisch- und Fettreste mit einem stumpfen Schaber entfernen.</li>
+        <li>Einige Tage in dünne Kalkmilch legen, bis sich die Haare leicht lösen. Dann Haare abschaben.</li>
+        <li>Gründlich mehrmals spülen, zum Schluss mit etwas Essig im Wasser, um Kalkreste zu neutralisieren.</li>
+        <li>In eine schwache Brühe aus zerkleinerter, ausgekochter Eichenrinde legen. Alle ein bis zwei Wochen stärkere Brühe nehmen und täglich bewegen.</li>
+        <li>Fertig ist das Leder, wenn ein Schnitt durchgehend braun ist. Dünne Häute brauchen Wochen, dicke früher sechs Monate bis drei Jahre.</li>
+        <li>Spülen, langsam im Schatten trocknen, dabei immer wieder dehnen und mit Talg oder Öl einfetten.</li>
+      </ol>
+      <p>Eichenrinde nur von gefällten Bäumen nehmen, sonst stirbt der Baum. Nur Kunststoff, Holz oder Edelstahl verwenden, denn Eisen färbt die Brühe schwarz.</p>
+      <p><strong>Fettgerbung für weiches Leder:</strong> Die gereinigte, enthaarte Haut mit Öl oder Eigelb einreiben, lange walken und dehnen, bis sie trocken und weich ist. Danach über kaltem Rauch räuchern. Das macht sie haltbarer gegen Nässe. Gehirn wurde früher ebenfalls verwendet, wegen möglicher Krankheitserreger ist davon abzuraten.</p>
+      <h3>Schuhe</h3>
+      <p>Gute Schuhe entscheiden, ob jemand arbeiten kann. Eine kleine Wunde am Fuß kann ohne Antibiotika tödlich enden.</p>
+      <ul>
+        <li><strong>Sohlen erneuern:</strong> Aus alten Autoreifen geschnittene Sohlen mit starkem Garn aufnähen. Reifen ohne Stahlgewebe wählen, etwa vom Fahrrad oder aus der Seitenwand.</li>
+        <li><strong>Holzschuhe:</strong> Aus Pappel, Weide oder Erle schnitzen, mit dicken Socken tragen.</li>
+        <li><strong>Bundschuhe:</strong> Ein Stück Leder um den Fuß legen und mit einem Riemen durch Löcher am Rand zusammenziehen.</li>
+        <li><strong>Nähgarn für Leder:</strong> Mehrere Leinenfäden verdrehen und durch Bienenwachs ziehen.</li>
+      </ul>
+      <p class="info-tipp">Zum Üben eignen sich heute ein Stopfpilz, eine Handspindel und ein kleiner Webrahmen. Alle drei kosten wenig und passen auf den Küchentisch.</p>
+    </div>
+  </details>
+
+  <!-- ============================ 15 ============================ -->
+  <details class="info-karte" data-bild="kompass">
+    <summary>🧭 Messen, Orientieren und Funk</summary>
+    <div class="info-inhalt">
+      <p>Ohne gemeinsame Maße, Kalender und Nachrichten bleibt jede Gruppe allein. Zum Glück stecken genaue Vergleichsgrößen in fast jeder Schublade.</p>
+      <h3>Maße aus dem Alltag</h3>
+      <table>
+        <thead><tr><th>Größe</th><th>Vergleich</th></tr></thead>
+        <tbody>
+          <tr><td>Länge</td><td>Blatt A4: 21,0 × 29,7 cm; Bankkarte: 8,56 cm breit; 1-Euro-Münze: 23,25 mm Durchmesser</td></tr>
+          <tr><td>Gewicht</td><td>1-Euro-Münze: 7,5 g; 2-Euro-Münze: 8,5 g; Blatt A4 (80 g/m²): 5 g</td></tr>
+          <tr><td>Volumen</td><td>1 Liter Wasser füllt einen Würfel von 10 cm und wiegt 1 kg</td></tr>
+          <tr><td>Temperatur</td><td>Schmelzendes Eis: 0 °C; kochendes Wasser: 100 °C auf Meereshöhe, je 300 m Höhe etwa 1 °C weniger</td></tr>
+          <tr><td>Zeit</td><td>Ein Pendel von 99,4 cm Länge braucht für jeden Schwung von Seite zu Seite 1 Sekunde</td></tr>
+        </tbody>
+      </table>
+      <p>Jede Gruppe sollte einen Maßstab, ein Kilogramm und ein Liter festlegen, gut aufbewahren und alles andere danach kopieren.</p>
+      <p><strong>Eine Balkenwaage bauen:</strong> Eine gerade Latte genau in der Mitte aufhängen, an beide Enden gleich schwere Schalen hängen und ausbalancieren. Als Gewichte dienen Münzen oder abgemessenes Wasser. Für Medikamente ist das zu ungenau.</p>
+      <h3>Strecken und Höhen schätzen</h3>
+      <ul>
+        <li><strong>Schritte:</strong> Eigene Schrittlänge auf 100 m auszählen. Bei Erwachsenen sind es meist 65 bis 80 cm.</li>
+        <li><strong>Daumensprung:</strong> Arm ausstrecken, Daumen erst mit dem einen, dann mit dem anderen Auge anpeilen. Die seitliche Strecke, die der Daumen in der Landschaft springt, mal 10 ergibt ungefähr die Entfernung.</li>
+        <li><strong>Gewitter:</strong> Sekunden zwischen Blitz und Donner durch 3 teilen ergibt die Entfernung in Kilometern. Unter 10 Sekunden sofort Schutz suchen.</li>
+        <li><strong>Höhe eines Baums:</strong> Wenn der eigene Schatten so lang ist wie man selbst, ist auch der Schatten des Baums so lang wie der Baum.</li>
+      </ul>
+      <h3>Zeit und Kalender</h3>
+      <p>Ein Kalender entscheidet über die Aussaat. Deshalb ab dem ersten Tag jeden Tag einen Strich machen.</p>
+      <ol>
+        <li><strong>Mittag finden:</strong> Einen geraden Stab senkrecht in die Erde stecken. Der Schatten ist mittags am kürzesten und zeigt nach Norden. In Pforzheim ist das im Schnitt gegen 12:25 Uhr Winterzeit.</li>
+        <li><strong>Sonnenwenden bestimmen:</strong> Jeden Mittag die Schattenlänge markieren. Der kürzeste Schatten fällt um den 21. Juni an, der längste um den 21. Dezember.</li>
+        <li><strong>Jahr zählen:</strong> 365 Tage, jedes vierte Jahr einen Tag mehr.</li>
+      </ol>
+      <h3>Himmelsrichtungen</h3>
+      <ul>
+        <li><strong>Sonne:</strong> Aufgang ungefähr im Osten, mittags im Süden, Untergang ungefähr im Westen. Genau stimmt das nur um den 20. März und den 22. September.</li>
+        <li><strong>Uhr mit Zeigern:</strong> Stundenzeiger waagerecht auf die Sonne richten. In der Mitte zwischen ihm und der 12 liegt Süden, bei Sommerzeit statt der 12 die 1 nehmen.</li>
+        <li><strong>Schattenstab:</strong> Schattenspitze markieren, 20 bis 30 Minuten warten, wieder markieren. Die Linie von der ersten zur zweiten Marke zeigt ungefähr nach Osten.</li>
+        <li><strong>Polarstern:</strong> Die hintere Achse des Großen Wagens fünfmal verlängern. Der Stern dort steht fast genau im Norden.</li>
+        <li><strong>Kompass aus einer Nadel:</strong> Eine Nähnadel immer in dieselbe Richtung an einem Magneten entlangstreichen und auf einem Blatt oder Korken in Wasser schwimmen lassen. Sie stellt sich in Nord-Süd-Richtung ein. Welches Ende Norden ist, mit der Sonne prüfen.</li>
+      </ul>
+      <p>Moos an Bäumen ist kein verlässlicher Hinweis auf Norden.</p>
+      <p><strong>Eigener Breitengrad:</strong> Die Höhe des Polarsterns über dem Horizont in Grad entspricht dem Breitengrad. In Pforzheim sind es rund 49 Grad. Messen lässt sie sich mit einem Winkelmesser, an dem ein Lot hängt. Nie direkt in die Sonne schauen.</p>
+      <h3>Karten</h3>
+      <p>GPS-Satelliten laufen ohne Betreuung vom Boden immer ungenauer. Papierkarten sind deshalb Gold wert.</p>
+      <ul>
+        <li>Topografische Karten im Maßstab 1:25.000 oder 1:50.000 sammeln. Bei 1:25.000 sind 4 cm auf der Karte 1 km.</li>
+        <li>Karte immer nach Norden ausrichten und auffällige Punkte suchen: Kirchturm, Flusslauf, Bergkuppe.</li>
+        <li><strong>Standort bestimmen:</strong> Zwei bekannte Punkte anpeilen und beide Linien rückwärts in die Karte zeichnen. Am Schnittpunkt ist man selbst.</li>
+        <li>Quellen, Öfen, Mühlen, Lager und Gefahrenstellen eintragen und Kopien anfertigen.</li>
+        <li><strong>Verlaufen?</strong> Stehen bleiben, nachdenken, auffällige Punkte suchen. Bach- und talabwärts führt der Weg meist zu Siedlungen, im Steilgelände kann er aber tödlich enden.</li>
+      </ul>
+      <h3>Funk</h3>
+      <p>Wer funken kann, weiß von Seuchen, Überschwemmungen und Tauschpartnern, bevor sie vor der Tür stehen.</p>
+      <table>
+        <thead><tr><th>Gerät</th><th>Reichweite grob</th><th>Heute erlaubt?</th></tr></thead>
+        <tbody>
+          <tr><td>PMR446-Handfunkgerät</td><td>1 bis 3 km, vom Berg mehr</td><td>Ja, ohne Prüfung</td></tr>
+          <tr><td>Freenet (149 MHz)</td><td>2 bis 5 km, vom Berg mehr</td><td>Ja, ohne Prüfung</td></tr>
+          <tr><td>CB-Funk</td><td>5 bis 20 km mit guter Antenne</td><td>Ja, ohne Prüfung</td></tr>
+          <tr><td>Amateurfunk</td><td>Von der Stadt bis weltweit</td><td>Nur mit Prüfung und Rufzeichen, seit 2024 auch Einsteigerklasse N</td></tr>
+          <tr><td>Batterieradio</td><td>Nur Empfang</td><td>Ja</td></tr>
+        </tbody>
+      </table>
+      <p><strong>So funktioniert ein Funknetz:</strong></p>
+      <ol>
+        <li>Feste Uhrzeiten und einen Kanal vereinbaren, zum Beispiel 8, 13 und 18 Uhr. Das spart Strom.</li>
+        <li>Einen Ersatzkanal festlegen, falls der erste gestört ist.</li>
+        <li>Hoch hinaus: Die Höhe der Antenne bringt mehr als Sendeleistung.</li>
+        <li>Erst hören, dann Taste drücken, kurz warten, langsam sprechen.</li>
+        <li>Kurz melden: Wer, wo, was ist passiert, was wird gebraucht. Wichtiges wiederholen lassen.</li>
+        <li>Alles mit Uhrzeit aufschreiben.</li>
+      </ol>
+      <div class="info-merk">Jeder kann mithören. Vorräte, Standorte und Krankheiten einzelner Menschen daher nicht offen nennen.</div>
+      <p><strong>Geräte schützen:</strong> Ein Ersatzgerät mit Akkus trocken in einer dicht schließenden Metalldose lagern, innen mit Pappe isoliert. Das kann gegen den elektromagnetischen Impuls einer Atomexplosion helfen, sicher ist es nicht. Akkus einmal im Jahr nachladen.</p>
+      <div class="info-warn"><strong>Vorsicht Antenne:</strong> Nie in der Nähe von Stromleitungen aufbauen. Bei Gewitter das Gerät abziehen und Abstand halten.</div>
+      <h3>Radio ganz ohne Strom</h3>
+      <p>Ein Detektorempfänger braucht nur Draht, eine Spule, einen Drehkondensator, eine Germaniumdiode, einen hochohmigen Ohrhörer und eine lange Antenne. Er nutzt allein die Energie der Funkwellen.</p>
+      <p>Er empfängt aber nur Sender mit Amplitudenmodulation. In Deutschland sind die großen Mittelwellensender seit Ende 2015 abgeschaltet. Nützlich wäre er also erst, wenn jemand wieder so sendet, was technisch viel einfacher ist als UKW. Bis dahin ist ein UKW-Kurbelradio die bessere Wahl.</p>
+      <h3>Morsen und Lichtsignale</h3>
+      <p>Morsezeichen funktionieren mit Funk, Taschenlampe, Spiegel oder Klopfen, auch wenn Sprache nicht mehr zu verstehen ist. Ein Strich ist dreimal so lang wie ein Punkt.</p>
+      <table class="hb-morse">
+        <thead><tr><th>A–G</th><th>H–N</th><th>O–U</th><th>V–Z</th></tr></thead>
+        <tbody>
+          <tr><td>A ·−</td><td>H ····</td><td>O −−−</td><td>V ···−</td></tr>
+          <tr><td>B −···</td><td>I ··</td><td>P ·−−·</td><td>W ·−−</td></tr>
+          <tr><td>C −·−·</td><td>J ·−−−</td><td>Q −−·−</td><td>X −··−</td></tr>
+          <tr><td>D −··</td><td>K −·−</td><td>R ·−·</td><td>Y −·−−</td></tr>
+          <tr><td>E ·</td><td>L ·−··</td><td>S ···</td><td>Z −−··</td></tr>
+          <tr><td>F ··−·</td><td>M −−</td><td>T −</td><td></td></tr>
+          <tr><td>G −−·</td><td>N −·</td><td>U ··−</td><td></td></tr>
+        </tbody>
+      </table>
+      <p><strong>Notruf SOS:</strong> ··· −−− ··· ohne Pause als ein Zeichen, dann wiederholen.</p>
+      <p><strong>Alpines Notsignal:</strong> Sechsmal pro Minute ein Licht- oder Tonsignal geben, eine Minute Pause, wiederholen. Die Antwort sind drei Signale pro Minute.</p>
+      <p class="info-tipp">Zum Üben reichen heute zwei PMR-Handfunkgeräte, eine Wanderkarte und ein Sonntagsspaziergang ohne Handy. Notrufzeichen nur im echten Notfall verwenden.</p>
+    </div>
+  </details>
+
+  <!-- ============================ 16 ============================ -->
+  <details class="info-karte" data-bild="feder">
+    <summary>📜 Papier, Tinte und Druck</summary>
+    <div class="info-inhalt">
+      <p>Wissen überlebt nur, wenn es mehrfach aufgeschrieben und an mehreren Orten gelagert ist. Papier ist dafür zuverlässiger als jeder Datenträger.</p>
+      <h3>Wie lange hält was?</h3>
+      <table>
+        <thead><tr><th>Speicher</th><th>Hält etwa</th></tr></thead>
+        <tbody>
+          <tr><td>USB-Stick, SSD</td><td>3 bis 10 Jahre</td></tr>
+          <tr><td>Selbst gebrannte CD oder DVD</td><td>5 bis 30 Jahre</td></tr>
+          <tr><td>Festplatte (gelagert)</td><td>sehr unterschiedlich, etwa 5 bis 30 Jahre</td></tr>
+          <tr><td>Buch</td><td>über 100 Jahre</td></tr>
+          <tr><td>Säurefreies Papier, richtig gelagert</td><td>mehrere hundert Jahre</td></tr>
+          <tr><td>Steintafel</td><td>über 1.000 Jahre</td></tr>
+        </tbody>
+      </table>
+      <p class="hb-klein">Die meisten Werte stammen aus einer Übersicht der Universität Hamburg, andere Quellen weichen davon ab. Digitale Speicher brauchen außerdem Strom und ein passendes Gerät.</p>
+      <p>Zuerst also drucken, solange Drucker laufen. Laserausdrucke halten besser als Tintenstrahl, weil der Toner nicht verläuft.</p>
+      <h3>Bücher erhalten</h3>
+      <ul>
+        <li>Trocken, kühl und dunkel aufstellen, nicht im Keller und nicht an Außenwänden</li>
+        <li>Nasse Bücher aufgefächert im Luftzug trocknen, nie am Ofen</li>
+        <li>Schimmlige Bücher getrennt lagern, nur mit Maske und Handschuhen anfassen und im Freien trocken abbürsten</li>
+        <li>Kein Klebeband verwenden. Risse mit dünnem Papier und Stärkekleister flicken.</li>
+        <li>Wichtige Bücher mindestens dreimal vorhalten, an verschiedenen Orten</li>
+      </ul>
+      <div class="info-merk"><strong>Diese Bücher zuerst sichern:</strong> Medizin und Hebammenkunde, Gemüsebau und Tierhaltung, Schulbücher für Mathematik, Physik und Chemie, Tabellenbücher für Metall, Elektro und Bau, Wörterbücher, Karten sowie Kinderbücher zum Lesenlernen.</div>
+      <h3>Papier schöpfen</h3>
+      <p>Altpapier reicht für viele Jahre. Danach liefern Leinen- und Baumwolllumpen, Flachsreste und Hanf die besten Fasern.</p>
+      <ol>
+        <li><strong>Einweichen:</strong> Papier in kleine Stücke reißen und über Nacht in warmes Wasser legen.</li>
+        <li><strong>Zerfasern:</strong> Zu einem feinen Brei stampfen oder schlagen. Lumpen vorher mehrere Stunden in schwacher Aschenlauge kochen, gut ausspülen und lange stampfen.</li>
+        <li><strong>Verdünnen:</strong> Den Brei in einer Wanne mit viel Wasser verrühren. Je dünner der Brei, desto dünner das Blatt.</li>
+        <li><strong>Schöpfen:</strong> Einen mit feinem Fliegengitter bespannten Rahmen senkrecht eintauchen, waagerecht drehen, anheben und leicht rütteln.</li>
+        <li><strong>Gautschen:</strong> Das nasse Blatt auf ein feuchtes Tuch stürzen und mit einem weiteren Tuch bedecken.</li>
+        <li><strong>Pressen:</strong> Den ganzen Stapel zwischen zwei Brettern kräftig auspressen.</li>
+        <li><strong>Trocknen:</strong> Blätter einzeln aufhängen oder glatt auf ein Brett legen.</li>
+        <li><strong>Leimen:</strong> Mit dünner Gelatine- oder Stärkelösung bestreichen, sonst verläuft die Tinte. Danach mit einem glatten Stein polieren.</li>
+      </ol>
+      <div class="info-warn"><strong>Warnung:</strong> Aschenlauge ätzt. Schutzbrille und Handschuhe tragen und nicht in Aluminiumtöpfen kochen.</div>
+      <p>Etwas Schlämmkreide im Brei macht das Papier weißer und schützt es vor Säure, damit hält es länger. Zeitungspapier vergilbt und zerfällt schnell, es taugt nur für Notizen.</p>
+      <h3>Schreiben</h3>
+      <p>Bleistifte sind die einfachste Lösung: Sie verblassen nicht, laufen nicht aus und schreiben bei Frost.</p>
+      <p><strong>Rußtinte</strong> ist seit rund 5.000 Jahren bekannt und verblasst kaum:</p>
+      <ol>
+        <li>Feinen Ruß über einer Kerzen- oder Ölflamme an einem Blech auffangen.</li>
+        <li>Mit etwas Gummi arabicum, Kirschbaumharz oder Knochenleim zu einer Paste reiben.</li>
+        <li>Tropfenweise Wasser zugeben, bis sie gut fließt.</li>
+      </ol>
+      <p>Sie ist nicht wasserfest und muss vor dem Schreiben umgerührt werden.</p>
+      <p><strong>Eisengallustinte</strong> dringt ins Papier ein und ist wasserfest. Ein altes Rezept nimmt 3 Teile Galläpfel, 2 Teile Eisenvitriol, 1 Teil Gummi arabicum und 30 Teile Regenwasser:</p>
+      <ol>
+        <li>Galläpfel von Eichenblättern sammeln und zerstoßen.</li>
+        <li>Alles mit dem Wasser ansetzen, ein bis zwei Wochen stehen lassen und täglich umrühren.</li>
+        <li>Durch ein Tuch filtern.</li>
+      </ol>
+      <div class="info-merk">Eisenvitriol ist Eisen(II)-sulfat, das es als Moosvernichter gibt. Es ist gesundheitsschädlich beim Verschlucken und reizt die Augen. Zu viel davon zerfrisst mit der Zeit das Papier. Für sehr wichtige Schriften ist Rußtinte daher sicherer.</div>
+      <p><strong>Federkiel schneiden:</strong> Eine große Gänsefeder in heißem Sand härten, das Ende schräg anschneiden und die Spitze in der Mitte ein kleines Stück einschlitzen.</p>
+      <h3>Vervielfältigen</h3>
+      <table>
+        <thead><tr><th>Verfahren</th><th>Auflage</th><th>Aufwand</th></tr></thead>
+        <tbody>
+          <tr><td>Abschreiben</td><td>1</td><td>Zeit, Fehler schleichen sich ein</td></tr>
+          <tr><td>Schreibmaschine mit Kohlepapier</td><td>3 bis 5</td><td>Gering, Farbband nötig</td></tr>
+          <tr><td>Gelatineplatte (Hektograf)</td><td>20 bis 50</td><td>Gering</td></tr>
+          <tr><td>Holz- oder Linolschnitt</td><td>Hunderte</td><td>Hoch, gut für Bilder</td></tr>
+          <tr><td>Bewegliche Lettern</td><td>Tausende</td><td>Sehr hoch, dann schnell</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Gelatineplatte:</strong> Etwa 1 Teil Gelatine in 2 Teilen Wasser quellen lassen, mit 6 Teilen Glycerin vorsichtig erwärmen und in eine flache Schale gießen. Das Original mit Kopierstift oder Hektografentinte schreiben und einige Minuten auf die feste Platte drücken. Danach leere Blätter auflegen und abziehen. Glycerin fällt bei der Seifenherstellung aus Kapitel IV an, muss dafür aber erst gereinigt und eingedickt werden.</p>
+      <p><strong>Holzschnitt:</strong></p>
+      <ol>
+        <li>Das Bild spiegelverkehrt auf ein glattes Brett aus Birne, Kirsche oder Linde zeichnen.</li>
+        <li>Alles wegschneiden, was weiß bleiben soll. Immer vom Körper weg schneiden.</li>
+        <li>Farbe dünn mit einer Walze oder einem Stoffballen auftragen.</li>
+        <li>Leicht feuchtes Papier auflegen und mit einem Löffelrücken anreiben oder in einer Presse drucken.</li>
+      </ol>
+      <div class="info-warn"><strong>Druckfarbe:</strong> Ruß mit eingedicktem Leinöl zu einer zähen Paste reiben. Zum Eindicken das Öl in einem flachen Gefäß wochenlang in die Sonne stellen. Heißes Öl kann sich entzünden, deshalb nicht kochen. Ölgetränkte Lappen ausgebreitet trocknen, sie können sich selbst entzünden.</div>
+      <p><strong>Lettern:</strong> Museen und alte Druckereien haben oft vollständige Schriften und Handpressen. Lettern bestehen meist aus einer Bleilegierung: Hände waschen, dabei nicht essen und Kinder fernhalten. Blei nicht ohne Fachwissen und Abzug schmelzen. Buchstaben aus Hartholz sind die ungiftige Alternative.</p>
+      <p>Eine Obst- oder Spindelpresse lässt sich zur Druckerpresse umbauen. Schon Gutenberg nutzte das Prinzip der Weinpresse.</p>
+      <h3>Ein Heft binden</h3>
+      <ol>
+        <li>Vier bis acht Blätter gemeinsam in der Mitte falten. Das ist eine Lage.</li>
+        <li>In den Falz drei oder fünf Löcher stechen.</li>
+        <li>Mit gewachstem Leinenfaden durch die Löcher nähen und innen verknoten.</li>
+        <li>Mehrere Lagen am Rücken miteinander vernähen und mit Knochenleim oder Kleister bestreichen.</li>
+        <li>Einen Einband aus Pappe und Stoff oder Leder ankleben und unter Gewicht trocknen lassen.</li>
+      </ol>
+      <p><strong>Stärkekleister:</strong> 1 Teil Mehl oder Stärke in 5 Teilen kaltem Wasser glatt rühren, unter Rühren aufkochen, bis es dick wird. Hält nur wenige Tage.</p>
+      <h3>Was aufgeschrieben werden sollte</h3>
+      <ul>
+        <li><strong>Gemeindebuch:</strong> Geburten, Todesfälle, Krankheiten, Absprachen und Tauschhandel</li>
+        <li><strong>Gartenbuch:</strong> Aussaat, Wetter, Ernte, Sorten und Schädlinge</li>
+        <li><strong>Werkstattbuch:</strong> Rezepte, Mischungen, Maße und vor allem Fehlschläge</li>
+        <li><strong>Lehrbuch:</strong> Lesen, Rechnen und das Wichtigste aus diesem Handbuch in einfacher Sprache</li>
+      </ul>
+      <p>Immer Datum, Ort und Namen dazuschreiben. Vermutungen als Vermutungen kennzeichnen, damit später niemand einen Irrtum für gesichert hält.</p>
+      <p class="info-tipp">Zum Üben eignen sich Papierschöpfen und ein selbst genähtes Heft. Beides gelingt an einem Wochenende in der Küche, auch mit Kindern.</p>
+    </div>
+  </details>
+
+  <!-- ============================ 17 ============================ -->
+  <details class="info-karte" data-bild="zahn">
+    <summary>👶 Geburt, Säuglinge und Zähne</summary>
+    <div class="info-inhalt">
+      <p>Die meisten Geburten verlaufen gut, wenn alle ruhig und sauber arbeiten und niemand unnötig eingreift. Manche Komplikationen sind ohne Klinik aber tödlich. Eine Hebamme gehört deshalb zu den wichtigsten Menschen jeder Gruppe.</p>
+      <div class="info-warn"><strong>Warnung:</strong> Dieses Kapitel ist nur für den Fall gedacht, dass keine Hilfe erreichbar ist. Es ersetzt keine Hebamme und keinen Arzt. Heute gilt: Kommt ein Kind überraschend schnell, sofort 112 wählen und am Telefon bleiben.</div>
+      <h3>Schwangerschaft</h3>
+      <p>Genug essen, sauberes Wasser, Ruhe und Jodsalz helfen Mutter und Kind. Kein Alkohol, kein Tabak, kein rohes Fleisch, keine Rohmilch und kein Umgang mit Giften. Heilkräuter nur nach Rücksprache nehmen.</p>
+      <p><strong>Sofort in ärztliche Hände bei:</strong></p>
+      <ul>
+        <li>starken oder zunehmenden Kopfschmerzen, Sehstörungen, Ohnmacht oder Fieber ab 38 °C</li>
+        <li>plötzlich geschwollenem Gesicht und Händen oder Schmerzen im Oberbauch</li>
+        <li>Blutungen oder starken Bauchschmerzen</li>
+        <li>abgehendem Fruchtwasser, das grün ist, übel riecht oder vor der 37. Woche kommt</li>
+        <li>deutlich weniger Kindsbewegungen</li>
+        <li>Krampfanfällen oder Atemnot</li>
+      </ul>
+      <h3>Wenn das Kind kommt</h3>
+      <p><strong>Bereitlegen:</strong> viele saubere, warme Tücher, Seife und abgekochtes Wasser, Handschuhe, eine Lampe, eine Mütze für das Kind. Der Raum sollte warm sein, etwa 25 °C, und ohne Zugluft.</p>
+      <ol>
+        <li>Hände und Unterarme gründlich mit Seife waschen.</li>
+        <li>Die Mutter wählt die Haltung, die ihr guttut, etwa Seitenlage oder Vierfüßler. Nicht allein lassen.</li>
+        <li>Nicht drängen und nicht am Kind oder an der Nabelschnur ziehen. Meist kommt mit einer Wehe der Kopf und mit der nächsten der Körper. Das Kind nur sanft halten, es ist sehr glitschig.</li>
+        <li>Das Kind sofort gründlich abtrocknen, nackt auf die Brust der Mutter legen, beide zudecken und dem Kind eine Mütze aufsetzen. Die WHO zählt Abtrocknen, Hautkontakt und frühes Stillen zur Grundversorgung.</li>
+        <li>Uhrzeit notieren und das Kind innerhalb der ersten Stunde anlegen. Das hilft auch der Gebärmutter, sich zusammenzuziehen.</li>
+      </ol>
+      <div class="info-warn"><strong>Das Kind atmet nicht:</strong> Abtrocknen und den Rücken kräftig reiben. Atmet es nach etwa einer Minute immer noch nicht, den Kopf in gerader Haltung lagern, Mund und Nase mit dem eigenen Mund umschließen und fünfmal sanft beatmen. Nur so viel Luft, wie in die Backen passt, bis sich der Brustkorb hebt. Danach etwa 30-mal pro Minute weiter beatmen, bis es selbst atmet. Das muss man vorher in einem Kurs geübt haben.</div>
+      <h3>Nabelschnur und Nachgeburt</h3>
+      <ul>
+        <li>Die Nabelschnur muss nicht eilig durchtrennt werden. Kommt bald Hilfe, bleibt sie dran, das Kind liegt dabei warm auf dem Bauch der Mutter.</li>
+        <li>Nur wenn auf lange Zeit keine Hilfe kommt: warten, bis sie nicht mehr pulsiert, mindestens 1 bis 3 Minuten. Dann mit zwei ausgekochten Fäden fest abbinden und dazwischen mit einer ausgekochten Klinge durchtrennen. Der erste Faden sitzt mehrere Zentimeter vom Bauch des Kindes entfernt.</li>
+        <li>Den Nabelrest sauber und trocken halten. Nichts darauf streichen, vor allem keine Erde, Asche oder Kräuter, denn sie können Wundstarrkrampf auslösen.</li>
+        <li>Die Nachgeburt kommt meist innerhalb einer halben Stunde von selbst. Nie an der Schnur ziehen. Aufheben, damit eine Fachkraft prüfen kann, ob sie vollständig ist.</li>
+      </ul>
+      <h3>Gefahr für die Mutter</h3>
+      <p>Starke Blutung ist die häufigste lebensbedrohliche Gefahr. Rinnt das Blut ohne Pause oder sind Binden stündlich durchtränkt, zählt jede Minute:</p>
+      <ol>
+        <li>Hilfe holen.</li>
+        <li>Wenn die Nachgeburt draußen ist: den Unterbauch unterhalb des Nabels kräftig kreisend reiben, bis sich die Gebärmutter hart anfühlt.</li>
+        <li>Das Kind anlegen und die Mutter die Blase leeren lassen.</li>
+        <li>Flach hinlegen, warm halten, nicht allein lassen.</li>
+      </ol>
+      <p><strong>In den ersten sechs Wochen sofort Hilfe holen bei:</strong> Fieber, übel riechendem Ausfluss, neuer starker Blutung, starken Bauch- oder Kopfschmerzen, Atemnot, einem geschwollenen, schmerzenden Bein oder einer harten, roten Brust mit Fieber.</p>
+      <div class="info-merk">Tiefe Traurigkeit, große Angst oder Verwirrung nach der Geburt sind eine Krankheit und keine Schwäche. Die Mutter braucht dann Schlaf, Essen, Menschen um sich und ärztliche Hilfe.</div>
+      <h3>Das erste Jahr</h3>
+      <ul>
+        <li>Stillen ist die sicherste Nahrung, besonders ohne sauberes Wasser. In den ersten vier bis sechs Monaten braucht ein Baby nichts anderes, auch kein Wasser und keinen Tee.</li>
+        <li>Stillende Mütter brauchen mehr Essen und reichlich zu trinken. Sie bekommen die ersten Portionen.</li>
+        <li>Säuglingsmilch bevorraten. Genau nach Packung mit abgekochtem Wasser zubereiten, nie strecken. Flaschen auskochen.</li>
+        <li>Selbst gemischte Babymilch aus Kuh-, Ziegen- oder Pflanzenmilch ist gefährlich, weil Nährstoffe fehlen und die Nieren überlastet werden. Kein Honig im ersten Jahr.</li>
+        <li><strong>Schlafen:</strong> Auf dem Rücken, auf fester Unterlage, ohne Kissen und Decke über dem Gesicht, nicht neben dem Ofen, rauchfrei.</li>
+        <li><strong>Brei</strong> ab dem fünften bis siebten Monat zusätzlich geben: weich gekochtes Gemüse, Getreide, Ei und Fleisch, immer frisch gekocht.</li>
+        <li>Impfen, solange es Impfstoffe gibt.</li>
+      </ul>
+      <p><strong>Sofort in ärztliche Hände bei:</strong></p>
+      <ul>
+        <li>Fieber ab 38 °C in den ersten drei Monaten oder einem auffallend kühlen Baby</li>
+        <li>Trinkschwäche, Schläfrigkeit, schlaffem Körper oder schrillem Schreien</li>
+        <li>schneller, stöhnender Atmung oder eingezogenen Rippen</li>
+        <li>blauen Lippen oder Krämpfen</li>
+        <li>wiederholtem Erbrechen, wenigen nassen Windeln oder eingesunkener Fontanelle</li>
+        <li>gelber Haut am ersten Tag oder gelber Haut an Armen und Beinen</li>
+        <li>rotem, nässendem oder übel riechendem Nabel</li>
+      </ul>
+      <div class="info-warn">Neugeborene können schwer krank sein, ohne Fieber zu haben. Medikamente für Erwachsene nie nach Gefühl verkleinern.</div>
+      <h3>Zähne</h3>
+      <p>Ein vereiterter Zahn kann ohne Behandlung töten. Vorbeugen ist die einzige einfache Medizin.</p>
+      <ul>
+        <li>Zweimal täglich mit fluoridhaltiger Zahnpasta putzen. Zahnbürsten, Zahnseide und Zahnpasta gehören in den Vorrat.</li>
+        <li>Ohne Zahnpasta trotzdem putzen, mit sauberem Wasser. Notfalls reicht ein weich gekauter Zweig von Hasel oder Weide.</li>
+        <li>Süßes und Sirup nur zu den Mahlzeiten, danach Wasser trinken.</li>
+        <li>Nicht mit Asche, Sand, Kohle oder Zitronensaft putzen, das zerstört den Zahnschmelz.</li>
+        <li>Kindern bis etwa acht Jahre nachputzen.</li>
+      </ul>
+      <table>
+        <thead><tr><th>Problem</th><th>Was tun</th></tr></thead>
+        <tbody>
+          <tr><td>Zahnschmerzen</td><td>Mit lauwarmem Salzwasser spülen (1 Teelöffel auf ein Glas), Speisereste mit Zahnseide entfernen, außen kühlen</td></tr>
+          <tr><td>Füllung verloren</td><td>Loch sauber halten, mit provisorischem Zahnzement aus der Apotheke verschließen</td></tr>
+          <tr><td>Bleibender Zahn ausgeschlagen</td><td>Nur an der Krone anfassen, nicht säubern, in Zahnrettungsbox oder kalter H-Milch aufbewahren, sofort zum Zahnarzt</td></tr>
+          <tr><td>Blutendes Zahnfleisch</td><td>Weiter sanft und gründlich putzen, Obst und Gemüse essen</td></tr>
+        </tbody>
+      </table>
+      <div class="info-warn"><strong>Lebensgefahr:</strong> Schwillt Wange, Hals oder Mundboden an oder kommen Fieber, Schluckbeschwerden, Atemnot oder eine Kieferklemme dazu, breitet sich die Entzündung aus. Dann braucht es sofort eine Klinik.</div>
+      <p>Zähne nie ohne Ausbildung ziehen. Abgebrochene Wurzeln, Blutungen und Entzündungen können schlimmer sein als der Zahn selbst.</p>
+      <h3>Bücher, die in jede Gruppe gehören</h3>
+      <ul>
+        <li>David Werner: Wo es keinen Arzt gibt</li>
+        <li>Hesperian Health Guides: A Book for Midwives (Englisch)</li>
+        <li>Hesperian Health Guides: Where There Is No Dentist (Englisch)</li>
+      </ul>
+      <p class="info-tipp">Heute sinnvoll: ein Kurs „Erste Hilfe am Kind“, ein Zahnarzttermin und eine Zahnrettungsbox im Schrank.</p>
+    </div>
+  </details>
+
+  <!-- ============================ Anhang ============================ -->
+  <details class="info-karte" data-bild="anleitung" data-nummer="Anhang">
+    <summary>✅ Heute schon üben</summary>
+    <div class="info-inhalt">
+      <p>Vieles aus diesem Handbuch lässt sich schon heute ausprobieren – im Garten, in der Küche und am Wochenende mit den Kindern.</p>
+      <ul class="info-check">
+        <li>Dieses Handbuch ausdrucken und offline speichern</li>
+        <li>Erste-Hilfe-Kurs auffrischen, auch am Kind</li>
+        <li>Trinkwasser und Lebensmittel für einige Tage einlagern</li>
+        <li>Eine Sorte Gemüse aus eigenem, samenfestem Saatgut ziehen</li>
+        <li>Ein Glas Sauerkraut ansetzen</li>
+        <li>Seife mit gekauftem Natriumhydroxid und Seifenrechner herstellen</li>
+        <li>Wikipedia mit der App Kiwix offline speichern</li>
+      </ul>
+      <h3>Zum Weiterlesen</h3>
+      <ul>
+        <li>Lewis Dartnell: Das Handbuch für den Neustart der Welt</li>
+        <li>John Seymour: Das neue Buch vom Leben auf dem Lande</li>
+        <li>Ryan North: How to Invent Everything (auch auf Deutsch erschienen)</li>
+      </ul>
+      <h3>Quellen</h3>
+      <ul>
+        <li>Strahlenschutzkommission: Schutzstrategien bei Nuklearwaffeneinsatz (2024)</li>
+        <li>Ready.gov: Radiation Emergencies</li>
+        <li>EPA: Emergency Disinfection of Drinking Water</li>
+        <li>BfR: Lebensmittelvergiftungen vermeiden</li>
+        <li>Rehydration Project: Trinklösung</li>
+      </ul>
+      <p class="hb-klein">Die Quellen zu den Kapiteln VIII bis XVII sind in der PDF-Fassung direkt im Text verlinkt. Angaben ohne Link, etwa zu Flächen, Temperaturen, Mengen, Drehzahlen und Leistungen, sind Näherungswerte aus Allgemeinwissen und eigener Rechnung. Vor dem praktischen Nachmachen mit einem Fachbuch abgleichen.</p>
+    </div>
+  </details>
+</div>
+</body>
+</html>
