@@ -1,6 +1,13 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-30 | 🌱 Band 6: Neustart – Kleines Handbuch für den Wiederaufbau
+- Arthurs Handbuch mit allen 17 Kapiteln und dem Anhang „Heute schon üben“ steht jetzt im 📚 Regal
+- Warnungen als rot umrandete Kästen, Hinweise als Merkzettel, Hausapotheke und Übungsliste zum Abhaken
+- Alle Tabellen (Gartenjahr, Glutfarben, Funk, Morsealphabet …) werden sauber über mehrere Seiten umbrochen
+- Eigene Zeichnungen zu jedem Kapitel, Umschlag mit Zahnrad und Keimling
+- Handbücher allgemein: lange Inhaltsverzeichnisse laufen über mehrere Seiten, nummerierte Schritte bleiben beim Umblättern richtig gezählt
+
 ## 2026-12-30 | 🧶 Band 5: Das kleine Handarbeits-Handbuch
 - Neues Buch im 📚 Regal und auf der Startseite – ganz ohne eigenes Modul
 - Drei Teile mit eigenem Zwischenblatt: Nähen, Stricken, Häkeln – elf Kapitel von der Grundausstattung bis zu ersten Projekten

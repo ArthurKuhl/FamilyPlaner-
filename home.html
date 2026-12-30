@@ -2960,13 +2960,13 @@
   function renderBuecher() {
     const box = document.getElementById('buecherInhalt'), H = window.Handbuch;
     if (!box || !H) { const k = document.getElementById('kachelBuecher'); if (k) k.style.display = 'none'; return; }
-    const EM = { werkstatt: '🔨', kueche: '🍳', herz: '❤️', blatt: '🌿', handarbeit: '🧶' };
+    const EM = { werkstatt: '🔨', kueche: '🍳', herz: '❤️', blatt: '🌿', handarbeit: '🧶', neustart: '🌱' };
     const ids = Object.keys(H.BUECHER);
     let weiter = null;
     ids.forEach(id => { const l = H.lesezeichen(id); if (l && H.BUECHER[id].fertig && (!weiter || (l.zeit || 0) > (weiter.l.zeit || 0))) weiter = { id, l }; });
     box.innerHTML = '<div class="buch-reihe">' + ids.map(id => { const b = H.BUECHER[id];
       return '<button type="button" class="buch-mini' + (b.fertig ? '' : ' bald') + '" data-buch="' + id + '" title="' + escapeHtml(b.titel + (b.fertig ? '' : ' – kommt bald')) + '" style="--bf1:' + b.farbe + ';--bf2:' + b.farbe2 + ';--bfa:' + b.akzent + '">' +
-        '<span class="bm-em">' + (EM[b.bild] || '📖') + '</span>' + escapeHtml(b.titel.replace(/^Das kleine /, '')) + (H.lesezeichen(id) && b.fertig ? '<span class="bm-band"></span>' : '') + '</button>'; }).join('') + '</div>' +
+        '<span class="bm-em">' + (EM[b.bild] || '📖') + '</span>' + escapeHtml(b.kurz || b.titel.replace(/^Das kleine /, '')) + (H.lesezeichen(id) && b.fertig ? '<span class="bm-band"></span>' : '') + '</button>'; }).join('') + '</div>' +
       (weiter ? '<button type="button" class="buch-weiter" data-weiter="' + weiter.id + '"><span>📑</span><span>Weiterlesen: ' + escapeHtml(weiter.l.titel || H.BUECHER[weiter.id].titel.replace(/^Das kleine /, '')) + '</span><span>S. ' + weiter.l.seite + ' von ' + weiter.l.von + '</span></button>'
         : '<div class="klein-text" style="margin-top:2px">Grundlagen zum Schmökern – tippe ein Buch an.</div>');
   }

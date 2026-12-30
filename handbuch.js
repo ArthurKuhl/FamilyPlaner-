@@ -17,7 +17,9 @@
     garten: { datei: 'garten.html', titel: 'Das kleine Garten-Handbuch', untertitel: 'Naturgarten · Gemüse · Tiere', band: 4,
       farbe: '#46613b', farbe2: '#25361f', akzent: '#dfe8b0', bild: 'blatt', inhaltBild: 'giesskanne', merkBild: 'spaten', schluss: 'Frohes Gärtnern!', fertig: true, quelle: 'tipps' },
     handarbeit: { datei: 'handbuecher/handarbeit.html', titel: 'Das kleine Handarbeits-Handbuch', untertitel: 'Nähen · Stricken · Häkeln', band: 5,
-      farbe: '#7a3b5e', farbe2: '#43203a', akzent: '#f3c6d8', bild: 'handarbeit', inhaltBild: 'garnrolle', merkBild: 'schere', schluss: 'Viel Freude beim Werkeln mit Faden und Wolle!', fertig: true }
+      farbe: '#7a3b5e', farbe2: '#43203a', akzent: '#f3c6d8', bild: 'handarbeit', inhaltBild: 'garnrolle', merkBild: 'schere', schluss: 'Viel Freude beim Werkeln mit Faden und Wolle!', fertig: true },
+    neustart: { datei: 'handbuecher/neustart.html', titel: 'Neustart – Kleines Handbuch für den Wiederaufbau', kurz: 'Neustart', untertitel: 'Wasser · Nahrung · Werkzeug · Wissen', band: 6,
+      farbe: '#3c4a4e', farbe2: '#1c2427', akzent: '#e8b45a', bild: 'neustart', inhaltBild: 'kompass', merkBild: 'pflanze', schluss: 'Wissen überlebt, wenn man es teilt.', fertig: true }
   };
 
   // ---------------------------------------------------------------- Zeichnungen (eigene, schlichte Tuschezeichnungen)
@@ -64,6 +66,19 @@
     anleitung: '<ellipse cx="60" cy="68" rx="40" ry="9" class="hb-aq"/><path d="M32 10h42l12 12v50H32z M74 10v12h12"/><path d="M40 32h36 M40 40h36 M40 48h22 M40 56h30" opacity=".7"/><path d="M66 48l3 5 3-5 M72 48l3 5 3-5"/>',
     lupe: '<circle cx="50" cy="38" r="26" class="hb-aq"/><circle cx="50" cy="38" r="18"/><path d="M63 51l22 21" stroke-width="6"/><path d="M40 34l4 7 4-7 M48 34l4 7 4-7 M56 34l4 7 4-7" opacity=".8"/>',
     handarbeit: '<circle cx="80" cy="62" r="50" class="hb-aq"/><path d="M28 92h104v8H28z M40 92V50q0-10 10-10h66q10 0 10 10v12H64v30"/><path d="M118 62v16 M115 78h6"/><circle cx="110" cy="50" r="5"/><path d="M68 32h14v8H68z M75 32v-6"/><path d="M40 70h24" opacity=".5"/>',
+    tropfen: '<ellipse cx="60" cy="68" rx="40" ry="8" class="hb-aq"/><path d="M60 10q-22 28-22 42a22 22 0 0 0 44 0q0-14-22-42z"/><path d="M50 52q0 8 6 12" opacity=".6"/><path d="M18 70q8-3 16 0 M86 70q8-3 16 0" opacity=".6"/>',
+    amboss: '<ellipse cx="60" cy="68" rx="44" ry="9" class="hb-aq"/><path d="M28 34h58q-2 8-14 10v10h8v8H40v-8h8V44q-16-2-20-10z M86 34q16 0 26 4q-10 3-26 3"/><path d="M46 26l20-16" stroke-width="3"/><path d="M60 6l12 9" stroke-width="6"/><path d="M38 26l-4-7 M32 30l-7-2 M44 22l-1-7" opacity=".7"/>',
+    blitz: '<circle cx="56" cy="40" r="30" class="hb-aq"/><path d="M64 8L40 42h16l-8 30 28-40H60z"/><path d="M84 50h24v18H84z M108 56v6 M90 59h6 M99 59h6 M102 56v6"/>',
+    menschen: '<ellipse cx="60" cy="64" rx="46" ry="10" class="hb-aq"/><circle cx="38" cy="32" r="7"/><circle cx="60" cy="25" r="8"/><circle cx="82" cy="32" r="7"/><path d="M26 62q0-17 12-17t12 17 M45 62q0-22 15-22t15 22 M70 62q0-17 12-17t12 17"/>',
+    kreuz: '<ellipse cx="60" cy="66" rx="44" ry="10" class="hb-aq"/><path d="M28 28h64v40H28z M50 28v-8h20v8"/><path d="M60 36v24 M48 48h24" stroke-width="4.5"/>',
+    feuer: '<ellipse cx="60" cy="66" rx="40" ry="10" class="hb-aq"/><path d="M60 10q16 16 16 32a16 16 0 0 1-32 0q0-9 7-15q2 9 7 9q-5-13 2-26z"/><path d="M56 48q4 6 8 0" opacity=".6"/><path d="M32 68l56-12 M32 56l56 12" stroke-width="4.5"/>',
+    fisch: '<ellipse cx="60" cy="40" rx="50" ry="22" class="hb-aq"/><path d="M16 40q24-24 58-4l20-12v32l-20-12q-34 20-58-4z"/><circle cx="32" cy="37" r="2"/><path d="M44 30q4 10 0 20"/><path d="M14 70q10-4 20 0t20 0 20 0 20 0" opacity=".55"/>',
+    ziegel: '<rect x="12" y="12" width="90" height="48" rx="4" class="hb-aq"/><rect x="16" y="16" width="26" height="12" rx="1.5"/><rect x="44" y="16" width="26" height="12" rx="1.5"/><rect x="72" y="16" width="26" height="12" rx="1.5"/><rect x="30" y="30" width="26" height="12" rx="1.5"/><rect x="58" y="30" width="26" height="12" rx="1.5"/><path d="M16 30h12v12H16z M86 30h12v12H86z"/><rect x="16" y="44" width="26" height="12" rx="1.5"/><rect x="44" y="44" width="26" height="12" rx="1.5"/><rect x="72" y="44" width="26" height="12" rx="1.5"/><path d="M84 72l18-10 M100 60l8 4-6 6" opacity=".8"/>',
+    kompass: '<circle cx="60" cy="40" r="32" class="hb-aq"/><circle cx="60" cy="40" r="26"/><path d="M60 16l7 24-7 24-7-24z"/><path d="M53 40h14" opacity=".5"/><path d="M60 8v5 M60 67v5 M28 40h5 M87 40h5"/><path d="M56 2l0-0" />',
+    feder: '<ellipse cx="62" cy="68" rx="44" ry="9" class="hb-aq"/><path d="M26 70Q38 30 96 8q-10 42-52 54z M26 70l42-40"/><path d="M40 52q8-2 14-8 M48 40q8-2 14-8" opacity=".55"/><path d="M82 58h22v12H82z M86 54h14v4H86z"/>',
+    zahn: '<ellipse cx="60" cy="40" rx="34" ry="30" class="hb-aq"/><path d="M40 18q9-5 20 2q11-7 20-2q11 6 5 25q-4 10-6 28q-2 7-7 0l-4-16q-2-5-8 0l-4 16q-5 7-7 0q-2-18-6-28q-7-19 3-25z"/><path d="M92 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".8"/>',
+    schild: '<ellipse cx="60" cy="40" rx="40" ry="32" class="hb-aq"/><path d="M60 8l30 10v22q0 22-30 34q-30-12-30-34V18z"/><path d="M46 46l14-12 14 12v14H46z M56 60v-8h8v8"/>',
+    neustart: '<circle cx="80" cy="62" r="50" class="hb-aq"/><circle cx="80" cy="78" r="28"/><circle cx="80" cy="78" r="9"/><path d="M108.0 78.0L116.0 78.0 M102.7 94.5L109.1 99.2 M88.7 104.6L91.1 112.2 M71.3 104.6L68.9 112.2 M57.3 94.5L50.9 99.2 M52.0 78.0L44.0 78.0 M57.3 61.5L50.9 56.8 M71.3 51.4L68.9 43.8 M88.7 51.4L91.1 43.8 M102.7 61.5L109.1 56.8" stroke-width="7" stroke-linecap="butt"/><path d="M80 50V20 M80 34q-18-2-22-18q18 0 22 18z M80 26q14-6 22-20q-18-2-22 20z"/><path d="M22 112q58 10 116 0" opacity=".5"/>',
     ende: '<path d="M14 40q16-18 32 0t32 0 32 0"/><path d="M60 40q-6-12 0-20q6 8 0 20z M46 40q-12-4-14-14q10 2 14 14z M74 40q12-4 14-14q-10 2-14 14z"/>',
     werkstatt: '<circle cx="80" cy="62" r="50" class="hb-aq"/><circle cx="80" cy="62" r="54" stroke-dasharray="2 7"/><g transform="rotate(-38 80 62)"><path d="M76 34h8v66q0 4-4 4t-4-4z"/><path d="M58 22h44q6 0 6 6v4q0 6-6 6H58l-8-5v-6z"/></g><g transform="rotate(40 80 62)"><path d="M77 46h6v42h-6z"/><path d="M74 88h12l-2 22h-8z"/><path d="M80 46v-24 M78 24h4"/></g><path d="M40 112q40 10 80 0" opacity=".5"/>',
     kueche: '<circle cx="80" cy="62" r="50" class="hb-aq"/><path d="M42 56h76v22q0 18-18 18H60q-18 0-18-18z M34 56h92 M66 46h28"/><path d="M60 36q6-8 0-16 M80 36q6-8 0-16 M100 36q6-8 0-16"/>',
@@ -188,6 +203,18 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
 .hb-toc.hb-toc-teil{font-variant:small-caps;letter-spacing:.08em;font-weight:700;color:var(--akzent-tinte);margin-top:.35em;padding-bottom:.15em}
 .hb-toc.hb-toc-teil .hb-tp{border-bottom-color:transparent}
 .hb-teil-titel{font-size:2em !important;font-style:italic}
+.hb-text table{width:100%;border-collapse:collapse;font-size:.82em;line-height:1.35;margin:0 0 .8em;text-align:left;-webkit-hyphens:auto;hyphens:auto}
+.hb-text th{font-weight:700;color:var(--akzent-tinte);border-bottom:1.5px solid color-mix(in srgb,var(--tinte2) 60%,transparent);padding:.3em .35em;vertical-align:bottom}
+.hb-text td{border-bottom:1px solid color-mix(in srgb,var(--tinte2) 25%,transparent);padding:.32em .35em;vertical-align:top}
+.hb-text td:first-child,.hb-text th:first-child{-webkit-hyphens:manual;hyphens:manual}
+.hb-text table.hb-morse td{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.hb-text ol{list-style:decimal;padding-left:1.5em}
+.hb-text ol>li::marker{color:var(--akzent-tinte);font-weight:700}
+.hb-text ul.info-check>li::before{content:'☐';font-size:1em;top:-.05em}
+.hb-text .info-warn{border:1.5px solid #b5483a;background:rgba(181,72,58,.07);border-radius:6px;padding:.55em .7em;margin:.3em 0 .9em;text-align:left;font-size:.92em}
+.hb-text .info-warn::before{content:'⚠️ ';}
+html[data-dark="1"] .hb-text .info-warn{border-color:#e0806f;background:rgba(224,128,111,.1)}
+.hb-text h3{margin-top:.6em}
 .hb-mitte{text-align:center} .hb-klein{font-size:.85em;color:var(--tinte2);font-style:italic;text-align:center}
 .hb-zurueck{display:inline-block;margin-top:1.2em;padding:.5em 1.1em;border:1.5px solid var(--akzent-tinte);border-radius:20px;color:var(--akzent-tinte);font:600 .85em system-ui,sans-serif;cursor:pointer}
 .hb-ende-wort{font:italic 2em Georgia,serif;text-align:center;margin:.6em 0 .2em}
@@ -212,6 +239,7 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
 .hb-umschlag::after{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.25);box-shadow:3px 0 0 rgba(255,255,255,.06)}
 .hb-umschlag.hb-auf{transform:perspective(1400px) rotateY(-115deg);opacity:0}
 .hb-u-titel{font:700 calc(var(--cw)*0.083)/1.18 Georgia,'Palatino Linotype',serif;text-shadow:0 1px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,255,255,.12);margin:.5em 0 .35em}
+.hb-u-titel.hb-u-lang{font-size:calc(var(--cw)*0.066)}
 .hb-u-unter{font:italic calc(var(--cw)*0.04) Georgia,serif;opacity:.85}
 .hb-u-bild{width:72%;max-width:260px;height:auto;margin:.5em 0}
 .hb-u-bild .hb-aq{fill:currentColor;opacity:.1}
@@ -262,9 +290,11 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
       if (m) { icon = m[1]; titel = titel.slice(m[0].length); }
       const inhalt = d.querySelector('.info-inhalt');
       return { titel, icon, html: inhalt ? inhalt.innerHTML : '', bild: d.getAttribute('data-bild') || vignetteFuer(titel),
-        teil: d.getAttribute('data-teil') || '', teilBild: d.getAttribute('data-teil-bild') || '', teilText: d.getAttribute('data-teil-text') || '' };
+        teil: d.getAttribute('data-teil') || '', teilBild: d.getAttribute('data-teil-bild') || '', teilText: d.getAttribute('data-teil-text') || '',
+        nummer: d.hasAttribute('data-nummer') ? d.getAttribute('data-nummer') : null };
     });
-    return { hinweis: hinweise[0] || '', hinweise, kapitel };
+    const vw = modal.querySelector('.info-vorwort');
+    return { hinweis: hinweise[0] || '', hinweise, kapitel, vorwort: vw ? vw.innerHTML : '', vorwortTitel: vw ? (vw.getAttribute('data-titel') || '') : '' };
   }
 
   // ---------------------------------------------------------------- Garten: Inhalt aus TIPS_TOPICS (pflanzendaten.js)
@@ -371,7 +401,7 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
     const k = lz && S.daten.kapitel[lz.kap];
     S.buehne.innerHTML = '<div class="hb-umschlag" role="button" tabindex="0" aria-label="Buch aufschlagen">' +
       zeichnung(S.b.bild, 'hb-u-bild', '0 0 160 124') +
-      '<div class="hb-u-titel">' + esc(S.b.titel) + '</div><div class="hb-u-unter">' + esc(S.b.untertitel) + '</div>' +
+      '<div class="hb-u-titel' + (S.b.titel.length > 32 ? ' hb-u-lang' : '') + '">' + esc(S.b.titel) + '</div><div class="hb-u-unter">' + esc(S.b.untertitel) + '</div>' +
       '<div class="hb-u-fuss">Familienplaner · Band ' + S.b.band + '</div>' +
       (k ? '<div class="hb-band"></div><div class="hb-weiter-knoepfe"><button class="hb-knopf" data-u="weiter">📑 Weiterlesen: ' + esc(k.titel.length > 22 ? k.titel.slice(0, 21) + '…' : k.titel) + '</button><button class="hb-knopf" data-u="vorn">Von vorn</button></div>'
         : '<div class="hb-u-tipp">Zum Aufschlagen antippen</div>') +
@@ -440,7 +470,21 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
         erster = false;
         txt(s).appendChild(bl);
         if (passt(s)) return;
-        if ((bl.tagName === 'UL' || bl.tagName === 'OL') && bl.children.length > 1) {
+        if (bl.tagName === 'TABLE' && bl.tBodies[0] && bl.tBodies[0].rows.length > 1) {
+          // Tabelle zeilenweise umbrechen, Kopfzeile wird auf der neuen Seite wiederholt
+          const zeilen = [...bl.tBodies[0].rows]; const tb = bl.tBodies[0]; tb.innerHTML = '';
+          let tab = bl, body = tb, n = 0;
+          zeilen.forEach(z => {
+            body.appendChild(z); n++;
+            if (passt(s)) return;
+            body.removeChild(z); n--;
+            if (!n) tab.remove();
+            s = neu(kopf); seiten.push(s);
+            tab = bl.cloneNode(false); if (bl.tHead) tab.appendChild(bl.tHead.cloneNode(true));
+            body = document.createElement('tbody'); tab.appendChild(body); txt(s).appendChild(tab); body.appendChild(z); n = 1;
+            if (!passt(s)) eindampfen(s, tab);
+          });
+        } else if ((bl.tagName === 'UL' || bl.tagName === 'OL') && bl.children.length > 1) {
           const lis = [...bl.children]; bl.innerHTML = '';
           let liste = bl;
           lis.forEach(li => {
@@ -450,6 +494,7 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
             if (!liste.children.length) liste.remove();
             s = neu(kopf); seiten.push(s);
             liste = bl.cloneNode(false); txt(s).appendChild(liste); liste.appendChild(li);
+            if (bl.tagName === 'OL') liste.setAttribute('start', String(lis.indexOf(li) + (+bl.getAttribute('start') || 1)));
             if (!passt(s)) eindampfen(s, li);
           });
         } else if (satzweise(s, bl)) {
@@ -485,15 +530,16 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
     }
 
     const hinweise = (daten.hinweise && daten.hinweise.length) ? daten.hinweise : (daten.hinweis ? [daten.hinweis] : []);
-    fliessen(b.titel, '<div class="hb-kap-kopf">' + zeichnung(b.merkBild || 'buch') + '<h2>Bevor du loslegst</h2><div class="hb-zier">~ ❦ ~</div></div>',
-      hinweise.map(h => '<div class="hb-merk">' + h + '</div>').join('') +
+    const vorTitel = daten.vorwortTitel || 'Bevor du loslegst';
+    fliessen(b.titel, '<div class="hb-kap-kopf">' + zeichnung(b.merkBild || 'buch') + '<h2>' + esc(vorTitel) + '</h2><div class="hb-zier">~ ❦ ~</div></div>',
+      (daten.vorwort || '') + hinweise.map(h => '<div class="hb-merk">' + h + '</div>').join('') +
       '<p class="info-tipp">Zum Umblättern über die Seite wischen oder an den Rand tippen. Das Buch merkt sich, wo du aufgehört hast.</p>', false);
 
     S.kapStart = []; S.kapEnde = []; S.teile = [];
     const TEIL_WORT = ['Erster', 'Zweiter', 'Dritter', 'Vierter', 'Fünfter', 'Sechster'];
     let letzterTeil = null;
     daten.kapitel.forEach((k, i) => {
-      const nr = ROEMISCH[i + 1] || (i + 1);
+      const nr = k.nummer != null ? k.nummer : (ROEMISCH[i + 1] || (i + 1));
       if (k.teil && k.teil !== letzterTeil) {
         // Zwischenblatt „Erster Teil · Nähen“
         letzterTeil = k.teil;
@@ -505,7 +551,7 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
         seiten.push(ts);
       }
       S.kapStart[i] = seiten.length;
-      fliessen(nr + ' · ' + k.titel, '<div class="hb-kap-kopf">' + zeichnung(k.bild) + '<div class="hb-kap-nr">Kapitel ' + nr + '</div><h2>' + esc(k.titel) + '</h2><div class="hb-zier">~ ❦ ~</div></div>', k.html, true);
+      fliessen((nr ? nr + ' · ' : '') + k.titel, '<div class="hb-kap-kopf">' + zeichnung(k.bild) + '<div class="hb-kap-nr">' + (k.nummer != null ? esc(k.nummer) : 'Kapitel ' + nr) + '</div><h2>' + esc(k.titel) + '</h2><div class="hb-zier">~ ❦ ~</div></div>', k.html, true);
       S.kapEnde[i] = seiten.length - 1;
     });
 
@@ -513,21 +559,43 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
     txt(ende).innerHTML = '<div style="height:12%"></div>' + zeichnung('ende') + '<div class="hb-ende-wort">Ende</div><p class="hb-klein">' + esc(b.schluss) + '</p>' +
       '<div class="hb-mitte"><span class="hb-zurueck" data-ziel="0">↩ Zum Inhalt</span></div>';
     seiten.push(ende);
-    if (S.zwei && seiten.length % 2) { const leer = neu(''); txt(leer).innerHTML = '<div style="height:38%"></div><div class="hb-mitte hb-zier">❦</div>'; seiten.splice(seiten.length - 1, 0, leer); }
 
-    // Inhaltsverzeichnis
-    let toc = '<div class="hb-kap-kopf" style="margin-bottom:.4em">' + zeichnung(b.inhaltBild || 'buch') + '</div><div class="hb-toc-titel-gross">Inhalt</div>' +
-      '<a class="hb-toc" data-ziel="1"><span class="hb-tn"></span><span class="hb-ti">Bevor du loslegst</span><span class="hb-tp"></span><span class="hb-ts">2</span></a>';
-    daten.kapitel.forEach((k, i) => {
-      const teil = (S.teile || []).find(t => t.vorKap === i);
-      if (teil) toc += '<a class="hb-toc hb-toc-teil" data-ziel="' + teil.seite + '"><span class="hb-ti">' + esc(teil.name) + '</span><span class="hb-tp"></span><span class="hb-ts">' + (teil.seite + 1) + '</span></a>';
-      toc += '<a class="hb-toc" data-ziel="' + S.kapStart[i] + '"><span class="hb-tn">' + (ROEMISCH[i + 1] || (i + 1)) + '</span><span class="hb-ti">' + esc((k.icon ? k.icon + ' ' : '') + k.titel) + '</span><span class="hb-tp"></span><span class="hb-ts">' + (S.kapStart[i] + 1) + '</span></a>';
-    });
-    txt(inhalt).innerHTML = toc;
-    // Viele Kapitel: erst die Zeichnung weglassen, dann enger setzen
-    if (!passt(inhalt)) { const v = inhalt.querySelector('.hb-kap-kopf'); if (v) v.remove(); }
-    let tg = 1;
-    while (!passt(inhalt) && tg > 0.72) { tg -= 0.04; txt(inhalt).style.fontSize = tg.toFixed(2) + 'em'; inhalt.querySelectorAll('.hb-toc').forEach(a => { a.style.padding = (0.42 * tg * tg).toFixed(2) + 'em .2em'; }); }
+    // Inhaltsverzeichnis – passt es nicht auf eine Seite, läuft es auf weitere Seiten
+    const tocZeilen = (versatz) => {
+      const z = ['<a class="hb-toc" data-ziel="' + (1 + versatz) + '"><span class="hb-tn"></span><span class="hb-ti">' + esc(vorTitel) + '</span><span class="hb-tp"></span><span class="hb-ts">' + (2 + versatz) + '</span></a>'];
+      daten.kapitel.forEach((k, i) => {
+        const teil = (S.teile || []).find(t => t.vorKap === i);
+        if (teil) z.push('<a class="hb-toc hb-toc-teil" data-ziel="' + (teil.seite + versatz) + '"><span class="hb-ti">' + esc(teil.name) + '</span><span class="hb-tp"></span><span class="hb-ts">' + (teil.seite + versatz + 1) + '</span></a>');
+        z.push('<a class="hb-toc" data-ziel="' + (S.kapStart[i] + versatz) + '"><span class="hb-tn">' + (k.nummer != null ? '' : (ROEMISCH[i + 1] || (i + 1))) + '</span><span class="hb-ti">' + esc((k.icon ? k.icon + ' ' : '') + k.titel) + '</span><span class="hb-tp"></span><span class="hb-ts">' + (S.kapStart[i] + versatz + 1) + '</span></a>');
+      });
+      return z;
+    };
+    const tocKopf = '<div class="hb-kap-kopf" style="margin-bottom:.4em">' + zeichnung(b.inhaltBild || 'buch') + '</div><div class="hb-toc-titel-gross">Inhalt</div>';
+    const tocSetzen = (versatz, mitBild) => {
+      const tseiten = [];
+      let t = inhalt; tseiten.push(t);
+      txt(t).innerHTML = mitBild ? tocKopf : '<div class="hb-toc-titel-gross">Inhalt</div>';
+      tocZeilen(versatz).forEach(h => {
+        const w = document.createElement('div'); w.innerHTML = h; const el = w.firstChild;
+        txt(t).appendChild(el);
+        if (passt(t)) return;
+        txt(t).removeChild(el);
+        t = neu(''); tseiten.push(t); txt(t).appendChild(el);
+      });
+      return tseiten;
+    };
+    let tocSeiten = tocSetzen(0, true);
+    if (tocSeiten.length > 1) { tocSeiten.slice(1).forEach(x => x.remove()); tocSeiten = tocSetzen(0, false); }
+    if (tocSeiten.length > 1) {
+      tocSeiten.slice(1).forEach(x => x.remove());
+      const versatz = tocSetzen(0, true).length - 1;
+      [...mess.children].forEach(x => { if (!seiten.includes(x)) x.remove(); });
+      tocSeiten = tocSetzen(versatz, true);
+      seiten.splice(1, 0, ...tocSeiten.slice(1));
+      S.kapStart = S.kapStart.map(x => x + versatz); S.kapEnde = S.kapEnde.map(x => x + versatz);
+      (S.teile || []).forEach(t => { t.seite += versatz; });
+    }
+    if (S.zwei && seiten.length % 2) { const leer = neu(''); txt(leer).innerHTML = '<div style="height:38%"></div><div class="hb-mitte hb-zier">❦</div>'; seiten.splice(seiten.length - 1, 0, leer); }
 
     seiten.forEach((s, i) => {
       s.classList.add(S.zwei ? (i % 2 ? 'hb-r' : 'hb-l') : 'hb-e');
@@ -584,7 +652,7 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
     const k = S.kapVon[S.zwei ? Math.min(S.cur + 1, n - 1) : S.cur];
     const kap = k >= 0 ? S.daten.kapitel[k] : null;
     const teilHier = (S.teile || []).find(t => t.seite === S.cur || (S.zwei && t.seite === S.cur + 1 && S.kapVon[S.cur] < t.vorKap));
-    S.ov.querySelector('.hb-leiste-titel').textContent = teilHier ? 'Teil · ' + teilHier.name : (kap ? 'Kapitel ' + (ROEMISCH[k + 1] || k + 1) + ' · ' + kap.titel : S.b.titel);
+    S.ov.querySelector('.hb-leiste-titel').textContent = teilHier ? 'Teil · ' + teilHier.name : (kap ? (kap.nummer != null ? (kap.nummer ? kap.nummer + ' · ' : '') : 'Kapitel ' + (ROEMISCH[k + 1] || k + 1) + ' · ') + kap.titel : S.b.titel);
     S.ov.querySelector('.hb-fortschritt').style.width = (n > 1 ? Math.min(100, (S.cur + schritt) / n * 100) : 100) + '%';
     // Lesezeichen
     const kk = S.kapVon[S.cur];
@@ -708,7 +776,7 @@ html[data-dark="1"] .hb-seite .hb-aq{opacity:.1}
     const buchHtml = (id) => {
       const b = BUECHER[id], l = lz[id];
       return '<button class="hb-mini' + (b.fertig ? '' : ' hb-bald') + '" data-buch="' + id + '" style="' + farbVars(b) + '"' + (b.fertig ? '' : ' aria-disabled="true"') + '>' +
-        zeichnung(b.bild, 'hb-u-bild', '0 0 160 124') + '<span class="hb-mini-titel">' + esc(b.titel) + '</span>' +
+        zeichnung(b.bild, 'hb-u-bild', '0 0 160 124') + '<span class="hb-mini-titel">' + esc(b.kurz || b.titel) + '</span>' +
         (l ? '<span class="hb-band"></span>' : '') +
         '<span class="hb-mini-info">' + (b.fertig ? (l ? '📑 Seite ' + l.seite + ' von ' + l.von : 'Band ' + b.band) : 'kommt bald') + '</span></button>';
     };
