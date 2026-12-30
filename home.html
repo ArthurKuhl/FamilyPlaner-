@@ -2960,7 +2960,7 @@
   function renderBuecher() {
     const box = document.getElementById('buecherInhalt'), H = window.Handbuch;
     if (!box || !H) { const k = document.getElementById('kachelBuecher'); if (k) k.style.display = 'none'; return; }
-    const EM = { werkstatt: '🔨', kueche: '🍳', herz: '❤️', blatt: '🌿' };
+    const EM = { werkstatt: '🔨', kueche: '🍳', herz: '❤️', blatt: '🌿', handarbeit: '🧶' };
     const ids = Object.keys(H.BUECHER);
     let weiter = null;
     ids.forEach(id => { const l = H.lesezeichen(id); if (l && H.BUECHER[id].fertig && (!weiter || (l.zeit || 0) > (weiter.l.zeit || 0))) weiter = { id, l }; });

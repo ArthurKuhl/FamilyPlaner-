@@ -1,7 +1,7 @@
 // Gartenplaner Service Worker
 // WICHTIG: CACHE_VERSION bei jedem Update der App-Datei erhöhen (z.B. 'v1' -> 'v2'),
 // sonst bekommen Nutzer weiterhin die alte, zwischengespeicherte Version ausgeliefert.
-const CACHE_VERSION = 'v535';
+const CACHE_VERSION = 'v536';
 const CACHE_NAME = 'planer-cache-' + CACHE_VERSION;
 const FOTO_CACHE = 'planer-fotos'; // Familienfotos, versionsunabhängig
 
@@ -62,6 +62,7 @@ const APP_SHELL = [
   './lebensmittel.js',
   './rezepttext.js',
   './handbuch.js',
+  './handbuecher/handarbeit.html',
   './fotosicherung.js',
   './manifest.webmanifest',
   './icon-192.png',

@@ -1,6 +1,13 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-30 | 🧶 Band 5: Das kleine Handarbeits-Handbuch
+- Neues Buch im 📚 Regal und auf der Startseite – ganz ohne eigenes Modul
+- Drei Teile mit eigenem Zwischenblatt: Nähen, Stricken, Häkeln – elf Kapitel von der Grundausstattung bis zu ersten Projekten
+- Mit eigenem Kapitel „Kinderkleidung flicken“ (Knopf, Knie-Loch, Gummizug, Hose verlängern) und „Amigurumi – kleine Häkelfiguren“
+- Neue Zeichnungen: Nähmaschine, Garnrolle, Schere, Wollknäuel, Häkelnadel, Teddy und mehr
+- Weitere Handbücher lassen sich jetzt einfach als Datei im Ordner „handbuecher“ ergänzen
+
 ## 2026-12-29 | 🌿 Das kleine Garten-Handbuch – alle vier Bände komplett
 - Unter Garten → 📖 Tipps & Tricks gibt es jetzt „📖 Als Handbuch lesen“: Naturgarten, Nützlinge & Boden, Gemüsegarten und Selbstversorgung als Buch
 - Jedes Kapitel mit Einleitung, Zeichnung (Schmetterling, Regenwurm, Möhre, Erntekorb) und einer Randnotiz
