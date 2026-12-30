@@ -1,6 +1,13 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-30 | 🧶 Handarbeits-Handbuch mit Schritt-für-Schritt-Bildern
+- Häkeln: Luftmasche, Kettmasche, feste Masche, Stäbchen und Magic Ring jeweils in 3 Bildern erklärt
+- Amigurumi: Bild zu vorderem und hinterem Maschenglied (für die unsichtbare Abnahme)
+- Stricken: rechte Masche, linke Masche und Abketten Schritt für Schritt
+- Nähen: Vorstich, Rückstich, Saumstich, Matratzenstich und Knopf mit Stiel annähen
+- Nadel grau, Faden farbig, Pfeile zeigen die Bewegung – gezeigt für Rechtshänder
+
 ## 2026-12-30 | 🌱 Band 6: Neustart – Kleines Handbuch für den Wiederaufbau
 - Arthurs Handbuch mit allen 17 Kapiteln und dem Anhang „Heute schon üben“ steht jetzt im 📚 Regal
 - Warnungen als rot umrandete Kästen, Hinweise als Merkzettel, Hausapotheke und Übungsliste zum Abhaken
