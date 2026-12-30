@@ -1,1 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Das kleine Handarbeits-Handbuch</title>
+<!--
+  📖 Inhalt für ein Handbuch ohne eigenes Modul.
+  Aufbau wie in den ℹ️-Fenstern der Module:
+    .info-disclaimer            → Merkzettel unter „Bevor du loslegst“
+    details.info-karte          → ein Kapitel (summary = Titel, .info-inhalt = Text)
+      data-bild="…"             → Zeichnung zum Kapitel (Namen siehe handbuch.js)
+      data-teil="…"             → beginnt einen neuen Teil (Zwischenblatt), data-teil-bild / data-teil-text optional
+    <p class="info-tipp">       → handschriftliche Randnotiz
+    <div class="info-merk">     → eingeklebter Merkzettel
+  Neues Buch: Datei kopieren, Inhalt ändern, in handbuch.js unter BUECHER eintragen.
+-->
+<style>
+  body { font-family: Georgia, serif; max-width: 640px; margin: 20px auto; padding: 0 16px; line-height: 1.55; color: #3b2f22; background: #faf6ec; }
+  summary { font-weight: 700; cursor: pointer; padding: 6px 0; }
+  .info-disclaimer, .info-merk { background: #fff3b8; padding: 10px 12px; border-radius: 6px; margin: 10px 0; }
+  .info-tipp { font-style: italic; color: #2f5d8a; }
+</style>
+</head>
+<body>
+<div id="infosModal">
+  <h1>🧵 Das kleine Handarbeits-Handbuch</h1>
 
+  <div class="info-disclaimer">
+    ✂️ <strong>Scharfes Werkzeug gehört nach oben.</strong> Scheren, Rollschneider, Nadeln und Stecknadeln außer Reichweite kleiner Kinder aufbewahren – Stecknadeln am besten in ein Nadelkissen oder eine Magnetschale. Das Bügeleisen nie heiß und unbeaufsichtigt stehen lassen.
+  </div>
+
+  <!-- ============================ ERSTER TEIL: NÄHEN ============================ -->
+  <details class="info-karte" data-bild="garnrolle" data-teil="Nähen" data-teil-bild="nadel" data-teil-text="Vom Knopf annähen bis zum ersten eigenen Kissen">
+    <summary>🧵 Grundausstattung zum Nähen</summary>
+    <div class="info-inhalt">
+      <p>Für den Anfang braucht es weniger, als die Regale im Stoffladen vermuten lassen:</p>
+      <ul>
+        <li><strong>Stoffschere:</strong> eine gute, scharfe Schere nur für Stoff – Papier macht sie schnell stumpf. Für Papier und Schnittmuster eine zweite Schere nehmen.</li>
+        <li><strong>Stecknadeln oder Stoffclips:</strong> Clips sind bei dicken oder dehnbaren Stoffen praktischer und hinterlassen keine Löcher.</li>
+        <li><strong>Maßband, Schneiderkreide</strong> oder ein Markierstift, der sich auswaschen lässt oder von selbst verblasst.</li>
+        <li><strong>Nahttrenner:</strong> der beste Freund jeder Näherin und jedes Nähers – Fehler gehören dazu.</li>
+        <li><strong>Handnähnadeln</strong> in verschiedenen Größen und ein <strong>Allzweck-Nähgarn</strong> aus Polyester in Schwarz, Weiß und Grau.</li>
+        <li><strong>Bügeleisen:</strong> Nähte nach dem Nähen auseinanderbügeln – das macht oft den Unterschied zwischen „selbst gemacht“ und „selbst genäht und schön“.</li>
+        <li><strong>Nähmaschine:</strong> Für den Einstieg reicht ein einfaches Modell mit Geradstich, Zickzack und einem Stretchstich.</li>
+      </ul>
+      <p class="info-tipp">Die Maschinennadel regelmäßig wechseln – grob nach jedem größeren Projekt. Viele „kaputte“ Nähmaschinen haben nur eine stumpfe oder verbogene Nadel.</p>
+    </div>
+  </details>
+
+  <details class="info-karte" data-bild="nadel">
+    <summary>🪡 Hand- und Maschinenstiche</summary>
+    <div class="info-inhalt">
+      <p>Mit einer Handvoll Stiche lässt sich fast alles flicken und zusammennähen:</p>
+      <ul>
+        <li><strong>Vorstich:</strong> einfach auf und ab – zum Heften und für lockere Nähte.</li>
+        <li><strong>Rückstich:</strong> jeder Stich geht ein Stück zurück in den vorherigen – hält fast so fest wie eine Maschinennaht.</li>
+        <li><strong>Saumstich (Blindstich):</strong> nimmt vom Oberstoff nur ein, zwei Fäden auf – von außen fast unsichtbar.</li>
+        <li><strong>Matratzenstich:</strong> schließt eine Wendeöffnung (z. B. an Kissen oder Kuscheltieren) unsichtbar von außen.</li>
+        <li><strong>Geradstich an der Maschine:</strong> Stichlänge etwa 2,5–3 mm für normale Nähte, am Anfang und Ende ein paar Stiche vor und zurück nähen („verriegeln“).</li>
+        <li><strong>Zickzackstich:</strong> zum Versäubern der Schnittkanten, damit sie nicht ausfransen.</li>
+      </ul>
+      <p class="info-tipp">Faden für Handnähte nicht zu lang nehmen – etwa so lang wie vom Finger bis zum Ellenbogen und zurück. Längere Fäden verknoten sich ständig.</p>
+    </div>
+  </details>
+
+  <details class="info-karte" data-bild="flicken">
+    <summary>🩹 Kinderkleidung flicken</summary>
+    <div class="info-inhalt">
+      <p>Kinderhosen leben gefährlich – aber ein Loch im Knie ist noch lange kein Grund, sie wegzuwerfen:</p>
+      <ul>
+        <li><strong>Knopf annähen:</strong> Knopf nicht ganz flach annähen, sondern ein Streichholz darunterlegen und beim Festknoten den Faden ein paarmal um die Stiche wickeln – dieser „Stiel“ lässt Platz für den Stoff des Knopflochs.</li>
+        <li><strong>Loch im Knie:</strong> Von innen einen Flicken aus festem Stoff gegenlegen, die Ränder des Lochs mit Zickzack oder kleinen Handstichen darauf festnähen.</li>
+        <li><strong>Aufnäher und Bügelflicken:</strong> machen aus einer Reparatur eine Verzierung – Kinder dürfen das Motiv gern selbst aussuchen.</li>
+        <li><strong>Aufgegangene Naht:</strong> Einfach von innen auf der alten Nahtlinie nachnähen, ein Stück über die heile Naht hinaus.</li>
+        <li><strong>Hose zu kurz:</strong> Den Saum auslassen und mit einem Bündchen aus Jersey verlängern – gewinnt oft noch eine Saison.</li>
+        <li><strong>Gummizug ausgeleiert:</strong> Bund an einer Stelle innen öffnen, neues Gummiband mit einer Sicherheitsnadel durchziehen, Enden übereinander festnähen.</li>
+      </ul>
+      <div class="info-merk">Bügelflicken halten auf Kinderkleidung deutlich länger, wenn man sie nach dem Aufbügeln zusätzlich rundherum festnäht – die Waschmaschine löst sie sonst gern wieder.</div>
+      <p class="info-tipp">Neue Kinderhosen gleich vorbeugend innen an den Knien mit einem Bügelflicken verstärken.</p>
+    </div>
+  </details>
+
+  <details class="info-karte" data-bild="schere">
+    <summary>📐 Stoffe &amp; Schnittmuster</summary>
+    <div class="info-inhalt">
+      <p>Bevor die Schere angesetzt wird, lohnt sich ein Blick auf Stoff und Schnitt:</p>
+      <ul>
+        <li><strong>Webware</strong> (Baumwolle, Leinen, Jeans) dehnt sich kaum – gut für den Einstieg. <strong>Jersey</strong> und andere Maschenware sind dehnbar und brauchen einen Stretchstich und eine Jersey-Nadel.</li>
+        <li><strong>Vorwaschen:</strong> Stoff vor dem Zuschneiden so waschen, wie das fertige Stück später gewaschen wird – sonst läuft es danach ein.</li>
+        <li><strong>Fadenlauf:</strong> Schnittteile parallel zur Webkante (dem festen Rand des Stoffs) auflegen, sonst verzieht sich das Teil.</li>
+        <li><strong>Nahtzugabe:</strong> Bei manchen Schnittmustern ist sie schon enthalten, bei anderen nicht – immer zuerst nachlesen.</li>
+        <li><strong>Schnittmuster abpausen</strong> statt ausschneiden – dann bleiben alle Größen erhalten, wenn die Kinder wachsen.</li>
+      </ul>
+      <p class="info-tipp">Für den ersten Versuch an einem neuen Schnitt lieber einen günstigen Reststoff nehmen.</p>
+    </div>
+  </details>
+
+  <!-- ============================ ZWEITER TEIL: STRICKEN ============================ -->
+  <details class="info-karte" data-bild="wolle" data-teil="Stricken" data-teil-bild="wolle" data-teil-text="Zwei Nadeln, ein Faden – und ganz viel Gemütlichkeit">
+    <summary>🧶 Wolle &amp; Nadeln</summary>
+    <div class="info-inhalt">
+      <p>Auf der Banderole – dem Papierstreifen um das Knäuel – steht fast alles, was man wissen muss:</p>
+      <ul>
+        <li><strong>Nadelstärke</strong> (z. B. 4–5 mm) und <strong>Lauflänge</strong> (z. B. 50 g ≈ 100 m) helfen bei der Auswahl und beim Mengenrechnen.</li>
+        <li><strong>Farbpartie:</strong> Bei mehreren Knäueln für ein Projekt auf die gleiche Partienummer achten – sonst kann es kleine Farbunterschiede geben.</li>
+        <li><strong>Material:</strong> Merino ist weich und warm, Baumwolle kühl und formstabil, Sockenwolle mit Polyamid besonders strapazierfähig.</li>
+        <li><strong>Nadeln:</strong> gerade Stricknadeln für Schals und Topflappen, Rundnadeln für große Teile und in Runden, ein Nadelspiel für Socken und Mützen.</li>
+      </ul>
+      <p class="info-tipp">Zum Lernen eine glatte, helle Wolle für Nadelstärke 4–5 nehmen. Auf dunkler, flauschiger Wolle sieht man die Maschen kaum.</p>
+    </div>
+  </details>
+
+  <details class="info-karte" data-bild="maschen">
+    <summary>🧣 Grundtechniken Stricken</summary>
+    <div class="info-inhalt">
+      <p>Mit zwei Maschen – rechts und links – lassen sich schon die meisten Muster stricken:</p>
+      <ul>
+        <li><strong>Anschlag:</strong> Der Kreuzanschlag ist der Klassiker – fest, aber dehnbar.</li>
+        <li><strong>Rechte Masche:</strong> Faden hinter der Arbeit, von vorne in die Masche stechen, Faden durchholen.</li>
+        <li><strong>Linke Masche:</strong> Faden vor der Arbeit, von hinten nach vorne einstechen, Faden durchholen.</li>
+        <li><strong>Kraus rechts:</strong> jede Reihe rechts – ergibt ein griffiges, flaches Rippenmuster, das sich nicht einrollt.</li>
+        <li><strong>Glatt rechts:</strong> Hinreihe rechts, Rückreihe links – die typische glatte Pulloveroberfläche.</li>
+        <li><strong>Bündchen:</strong> abwechselnd 1 rechts, 1 links (oder 2 rechts, 2 links) – elastisch, für Ärmel und Mützenränder.</li>
+        <li><strong>Abketten:</strong> zwei Maschen stricken, die erste über die zweite heben – wiederholen bis zur letzten Masche.</li>
+      </ul>
+      <div class="info-merk">Maschenprobe: Ein Stück von etwa 12 × 12 cm stricken und zählen, wie viele Maschen und Reihen auf 10 cm kommen. Nur so passt der Pulli am Ende wirklich.</div>
+    </div>
+  </details>
+
+  <details class="info-karte" data-bild="anleitung">
+    <summary>📖 Strickanleitungen lesen</summary>
+    <div class="info-inhalt">
+      <p>Anleitungen sehen erst wie Geheimschrift aus. Die häufigsten Abkürzungen:</p>
+      <ul>
+        <li><strong>M</strong> = Masche · <strong>R</strong> = Reihe · <strong>Rd</strong> = Runde</li>
+        <li><strong>re</strong> = rechts · <strong>li</strong> = links · <strong>U</strong> = Umschlag</li>
+        <li><strong>zus-str</strong> = zusammenstricken (z. B. 2 M re zus-str = Abnahme)</li>
+        <li><strong>zun / abn</strong> = zunehmen / abnehmen</li>
+        <li><strong>* … ab * wdh</strong> = den Teil zwischen den Sternchen wiederholen</li>
+        <li><strong>Rapport</strong> = das Stück eines Musters, das sich immer wiederholt</li>
+      </ul>
+      <p class="info-tipp">In der Anleitung mit Bleistift die gerade gestrickte Reihe abhaken – oder einen Maschenmarkierer bzw. eine Reihenzähler-App nutzen.</p>
+    </div>
+  </details>
+
+  <details class="info-karte" data-bild="lupe">
+    <summary>🩹 Typische Strickfehler retten</summary>
+    <div class="info-inhalt">
+      <p>Fast jeder Fehler lässt sich beheben – ohne alles aufzuribbeln:</p>
+      <ul>
+        <li><strong>Masche fallen gelassen:</strong> Mit einer Häkelnadel von unten die Querfäden Stufe für Stufe wieder hochholen.</li>
+        <li><strong>Plötzlich mehr Maschen:</strong> Meist liegt der Faden versehentlich über der Nadel und wurde mitgestrickt – oder es wurde in eine Masche doppelt eingestochen.</li>
+        <li><strong>Zu fest gestrickt:</strong> Locker bleiben und die Masche auf dem dicken Teil der Nadel bilden, nicht an der Spitze.</li>
+        <li><strong>Löcher am Rand:</strong> Die erste Masche jeder Reihe etwas fester anziehen.</li>
+        <li><strong>Lebensfaden:</strong> Vor schwierigen Stellen einen andersfarbigen Faden mit einer Nadel durch alle Maschen einer Reihe ziehen. Wenn etwas schiefgeht, nur bis dorthin aufribbeln.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ============================ DRITTER TEIL: HÄKELN ============================ -->
+  <details class="info-karte" data-bild="haekelnadel" data-teil="Häkeln" data-teil-bild="haekelnadel" data-teil-text="Eine Nadel, ein Haken – und Figuren, Decken, Körbchen">
+    <summary>🪝 Häkel-Grundlagen</summary>
+    <div class="info-inhalt">
+      <p>Häkeln ist schneller gelernt als Stricken, weil immer nur eine Masche auf der Nadel liegt:</p>
+      <ul>
+        <li><strong>Luftmasche (Lm):</strong> Faden durch die Schlinge auf der Nadel ziehen – die Grundlage für die erste Reihe.</li>
+        <li><strong>Kettmasche (Km):</strong> einstechen, Faden durch Masche und Schlinge zugleich ziehen – zum Verbinden und Schließen von Runden.</li>
+        <li><strong>Feste Masche (fM):</strong> einstechen, Faden holen (2 Schlingen), Faden durch beide ziehen – dicht und fest.</li>
+        <li><strong>Halbes Stäbchen (hStb)</strong> und <strong>Stäbchen (Stb):</strong> mit einem Umschlag vorher – höher und luftiger.</li>
+        <li><strong>Wendeluftmaschen:</strong> am Reihenende für feste Maschen 1, für halbe Stäbchen 2 und für Stäbchen 3 Luftmaschen häkeln.</li>
+        <li><strong>Magic Ring (MR):</strong> ein zuziehbarer Fadenring als Anfang für Runden – ohne Loch in der Mitte.</li>
+      </ul>
+      <p class="info-tipp">Die passende Nadelstärke steht auf der Banderole, oft mit einem kleinen Häkelnadel-Symbol neben dem Stricknadel-Symbol.</p>
+    </div>
+  </details>
+
+  <details class="info-karte" data-bild="teddy">
+    <summary>🧸 Amigurumi – kleine Häkelfiguren</summary>
+    <div class="info-inhalt">
+      <p>Amigurumi sind kleine gehäkelte Figuren – Tiere, Puppen, Obst. Sie werden fast immer gleich gearbeitet:</p>
+      <ul>
+        <li><strong>In Spiralrunden:</strong> Die Runden werden nicht geschlossen, sondern laufen einfach weiter. Ein Maschenmarkierer zeigt den Rundenbeginn.</li>
+        <li><strong>Feste Maschen</strong> sind die Grundmasche – dicht gehäkelt, damit die Füllwatte nicht durchscheint.</li>
+        <li><strong>Kleinere Nadel</strong> nehmen, als die Banderole angibt (etwa 0,5–1 mm dünner) – das macht das Maschenbild fest.</li>
+        <li><strong>Zunahme:</strong> 2 feste Maschen in eine Masche. <strong>Abnahme:</strong> die unsichtbare Abnahme – nur durch die vorderen Maschenglieder zweier Maschen stechen und zusammen abmaschen.</li>
+        <li><strong>Füllen:</strong> Füllwatte in kleinen Stücken nach und nach einstopfen, bevor die Öffnung zu klein wird.</li>
+        <li><strong>Gesicht:</strong> Augen und Mund mit Garn aufsticken oder Sicherheitsaugen einsetzen, bevor die Figur geschlossen wird.</li>
+      </ul>
+      <div class="info-merk">Für Kinder unter 3 Jahren: keine Sicherheitsaugen, Knöpfe oder Perlen – kleine Teile können sich lösen und verschluckt werden. Augen lieber mit Garn aufsticken und alle Teile sehr fest annähen.</div>
+      <p class="info-tipp">Ein kleiner Ball oder ein Ei ist das perfekte erste Amigurumi – daraus wird mit Ohren und Gesicht schnell ein Küken oder ein Hase.</p>
+    </div>
+  </details>
+
+  <details class="info-karte" data-bild="kissen">
+    <summary>🌱 Erste Projekte</summary>
+    <div class="info-inhalt">
+      <p>Klein anfangen, schnell fertig werden – das macht Lust auf mehr:</p>
+      <ul>
+        <li><strong>Nähen:</strong> Kissenbezug mit Hotelverschluss (ganz ohne Reißverschluss), Turnbeutel für die Kita, Stoffbeutel zum Einkaufen.</li>
+        <li><strong>Stricken:</strong> Schal kraus rechts, Topflappen, ein Stirnband mit Bündchenmuster.</li>
+        <li><strong>Häkeln:</strong> Untersetzer oder Topflappen in Runden, ein Granny Square (lässt sich später zu einer Decke zusammensetzen), ein kleiner Ball als erstes Amigurumi.</li>
+        <li><strong>Mit Kindern:</strong> Fingerhäkeln oder Fingerstricken mit dicker Wolle, Knöpfe auf Filz nähen mit einer stumpfen Kindernähnadel.</li>
+      </ul>
+      <p class="info-tipp">Ideen für die nächsten Projekte im 📝 Notizblock sammeln – und fertige Stücke fotografieren, das motiviert.</p>
+    </div>
+  </details>
+</div>
+</body>
+</html>
