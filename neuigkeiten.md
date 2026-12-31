@@ -1,6 +1,11 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-31 | 🧶 Handarbeit: So geht es los
+- Neu mit Bildern: die Anfangsschlinge – der allererste Schritt beim Stricken und Häkeln
+- Stricken: Maschen anschlagen mit dem Kreuzanschlag – Faden über Daumen und Zeigefinger, Schritt für Schritt
+- Häkeln: den Faden in der linken Hand halten – um den kleinen Finger, über den Zeigefinger
+
 ## 2026-12-31 | 🔄 Updates kommen jetzt zuverlässig an
 - Bleibt die App im Hintergrund offen, schaut sie beim Zurückkehren selbst nach einer neuen Version (höchstens alle 10 Minuten)
 - Kommt ein Update an, während die App offen ist: Hinweis „✨ Update … bereit“ mit „Jetzt neu laden“
