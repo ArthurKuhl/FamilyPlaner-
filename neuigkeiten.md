@@ -1,6 +1,11 @@
 # Neuigkeiten im Familienplaner
 # Neuer Eintrag: oben einfügen, Kopfzeile genau so:  ## JJJJ-MM-TT | Titel
 
+## 2026-12-31 | 🔄 Updates kommen jetzt zuverlässig an
+- Bleibt die App im Hintergrund offen, schaut sie beim Zurückkehren selbst nach einer neuen Version (höchstens alle 10 Minuten)
+- Kommt ein Update an, während die App offen ist: Hinweis „✨ Update … bereit“ mit „Jetzt neu laden“
+- Neu unter ⚙️ Optionen (bei der Version): „🔄 Nach Update suchen“
+
 ## 2026-12-30 | 🧶 Handarbeits-Handbuch mit Schritt-für-Schritt-Bildern
 - Häkeln: Luftmasche, Kettmasche, feste Masche, Stäbchen und Magic Ring jeweils in 3 Bildern erklärt
 - Amigurumi: Bild zu vorderem und hinterem Maschenglied (für die unsichtbare Abnahme)

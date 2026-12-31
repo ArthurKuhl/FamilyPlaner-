@@ -377,6 +377,7 @@
       <button class="btn btn-secondary" id="btnBackupSpaeter" style="display:none;">In 7 Tagen erneut erinnern</button>
       <button class="btn btn-secondary" id="btnBackupSchliessen" style="margin-top:6px;">Schließen</button>
       <div id="versionStatus" style="margin-top:12px;opacity:0.6;font-size:0.72rem;text-align:center;"></div>
+      <div style="text-align:center;margin-top:6px;"><button type="button" class="btn btn-secondary" id="btnUpdateSuchen" style="width:auto;padding:6px 14px;font-size:0.78rem;" onclick="updateSuchenKnopf()">🔄 Nach Update suchen</button></div>
       <div style="margin-top:14px;padding-top:14px;border-top:1px solid #e5ddc8;text-align:center;">
         <div style="font-size:0.7rem;color:var(--bark);margin-bottom:4px;">Euer Familien-Code (für weitere Geräte)</div>
         <div style="font-size:1.15rem;font-weight:700;letter-spacing:0.12em;color:var(--moss);" id="familienCodeAnzeige">------</div>
@@ -1958,14 +1959,37 @@
         el.className = 'update-hinweis';
         document.body.appendChild(el);
       }
-      el.innerHTML = '<span>✨ Update <b>' + sucheEsc(version) + '</b> geladen</span>' +
-        '<button type="button" id="btnUpdateNeu">Was ist neu?</button>' +
+      // Kam das Update, während die App offen war, laufen noch die alten Seiten → Neuladen anbieten
+      const laden = swNeuImLaufen;
+      el.innerHTML = '<span>✨ Update <b>' + sucheEsc(version) + '</b> ' + (laden ? 'bereit' : 'geladen') + '</span>' +
+        (laden ? '<button type="button" id="btnUpdateNeu">Jetzt neu laden</button>' : '<button type="button" id="btnUpdateNeu">Was ist neu?</button>') +
         '<button type="button" id="btnUpdateZu" aria-label="Schließen">✕</button>';
       el.classList.add('zeigen');
       const zu = () => el.classList.remove('zeigen');
-      document.getElementById('btnUpdateNeu').addEventListener('click', () => { zu(); bereichLaden('home'); });
+      document.getElementById('btnUpdateNeu').addEventListener('click', () => { zu(); if (laden) location.reload(); else bereichLaden('home'); });
       document.getElementById('btnUpdateZu').addEventListener('click', zu);
-      setTimeout(zu, 9000);
+      if (!laden) setTimeout(zu, 9000);
+    }
+
+    // ---------- 🔄 UPDATE SUCHEN ----------
+    let swReg = null, swLetztePruefung = Date.now(), swNeuImLaufen = false;
+    const swHatteController = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+    function swUpdatePruefen(sofort) {
+      if (!swReg || (!sofort && Date.now() - swLetztePruefung < 10 * 60 * 1000)) return Promise.resolve(false);
+      swLetztePruefung = Date.now();
+      return swReg.update().then(() => !!(swReg.installing || swReg.waiting)).catch(() => false);
+    }
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (swHatteController) swNeuImLaufen = true; });
+    }
+    function updateSuchenKnopf() {
+      const k = document.getElementById('btnUpdateSuchen'); if (!k) return;
+      k.disabled = true; k.textContent = '🔄 Suche …';
+      swUpdatePruefen(true).then(neu => {
+        k.disabled = false;
+        k.textContent = neu ? '⏳ Update wird geladen …' : '✅ Neueste Version installiert';
+        setTimeout(() => { k.textContent = '🔄 Nach Update suchen'; }, 4000);
+      });
     }
 
     // ---------- APP-VERSION ----------
@@ -2332,10 +2356,13 @@
     // Funktioniert nur über http(s):// oder localhost, nicht über file://
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js').catch(err => {
+        navigator.serviceWorker.register('./service-worker.js').then(reg => { swReg = reg; }).catch(err => {
           console.warn('Service Worker Registrierung fehlgeschlagen:', err);
         });
       });
+      // Bleibt die App im Hintergrund offen (Android), schaut der Browser nicht von selbst nach Updates –
+      // deshalb beim Zurückkehren in die App nachsehen (höchstens alle 10 Minuten)
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') swUpdatePruefen(false); });
     }
   </script>
 <!-- 🖼️ BILDERRAHMEN – Diashow mit Familienfotos, Uhrzeit, Wetter und Terminen, wenn das Gerät eine Weile nicht benutzt wird.
